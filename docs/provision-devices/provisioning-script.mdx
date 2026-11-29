@@ -31,10 +31,10 @@ export MIRU_API_KEY=<api-key>
     The provisioning script is a legacy method that only supports installing versions that precede `v0.9.0`. If installing Miru Agent `v0.9.0` or later, please use a different [method](/provision-devices/overview).
 </Danger>
 
-Execute the [provisioning script](https://github.com/mirurobotics/agent/blob/main/scripts/install/provision.sh) to create and provision a device using your API key.
+Execute the [provisioning script](https://github.com/mirurobotics/agent/blob/v0.13.0/scripts/install/provision.sh) to create and provision a device using your API key.
 
 ```bash wrap
-curl -fsSL https://raw.githubusercontent.com/mirurobotics/agent/main/scripts/install/provision.sh | sh -s -- \
+curl -fsSL https://raw.githubusercontent.com/mirurobotics/agent/v0.13.0/scripts/install/provision.sh | sh -s -- \
   --device-name=$HOSTNAME \
   --allow-reactivation=true
 ```
