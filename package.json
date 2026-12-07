@@ -9,10 +9,10 @@
     "test:lint": "./tests/test-lint.sh"
   },
   "devDependencies": {
-    "cspell": "10.5.2",
+    "cspell": "10.7.0",
     "eslint": "10.16.0",
     "eslint-plugin-mdx": "3.10.1",
-    "mint": "4.3.96"
+    "mint": "4.3.134"
   },
   "pnpm": {
     "overrides": {
