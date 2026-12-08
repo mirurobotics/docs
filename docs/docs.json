@@ -1954,10 +1954,6 @@
       "destination": "/getting-started/quick-start/provision-device"
     },
     {
-      "source": "/admin/users/roles",
-      "destination": "/admin/users/access-control"
-    },
-    {
       "source": "/fundamentals/:slug*",
       "destination": "/concepts/:slug*"
     },
@@ -2072,6 +2068,10 @@
     {
       "source": "/learn/schemas/overview",
       "destination": "/cfg-mgmt/concepts/schemas/overview"
+    },
+    {
+      "source": "/admin/users/roles",
+      "destination": "/admin/users/access-control"
     },
     {
       "source": "/docs/:slug*",
