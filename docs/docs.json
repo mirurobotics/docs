@@ -1898,6 +1898,10 @@
       "destination": "/data-uploads/connect-a-bucket/aws"
     },
     {
+      "source": "/data-uploads/connect-bucket/aws",
+      "destination": "/data-uploads/connect-a-bucket/aws"
+    },
+    {
       "source": "/developers/agent/file-permissions",
       "destination": "/developers/agent/filesys-access/linux"
     },
@@ -1946,6 +1950,10 @@
       "destination": "/concepts/devices/overview"
     },
     {
+      "source": "/getting-started/quick-start/install-agent",
+      "destination": "/getting-started/quick-start/provision-device"
+    },
+    {
       "source": "/fundamentals/:slug*",
       "destination": "/concepts/:slug*"
     },
@@ -1986,6 +1994,10 @@
       "destination": "/concepts/devices/overview"
     },
     {
+      "source": "/learn/devices/provision",
+      "destination": "/provision-devices/overview"
+    },
+    {
       "source": "/learn/devices/provision/dashboard",
       "destination": "/provision-devices/dashboard"
     },
@@ -2004,6 +2016,10 @@
     {
       "source": "/learn/devices/provision/reprovision",
       "destination": "/provision-devices/reprovision"
+    },
+    {
+      "source": "/learn/groups",
+      "destination": "/concepts/groups/overview"
     },
     {
       "source": "/learn/groups/manage",
@@ -2052,6 +2068,10 @@
     {
       "source": "/learn/schemas/overview",
       "destination": "/cfg-mgmt/concepts/schemas/overview"
+    },
+    {
+      "source": "/admin/users/roles",
+      "destination": "/admin/users/access-control"
     },
     {
       "source": "/docs/:slug*",
