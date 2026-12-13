@@ -7,7 +7,7 @@ Usage: ./tools/lint/scripts/covgate.sh [threshold]
 
 Checks per-package test coverage against thresholds for docs/tools/lint/.
 Uses .covgate files per package; falls back to the supplied threshold
-(default 90.0). Pass a numeric threshold as the first argument to override.
+(default 100.0). Pass a numeric threshold as the first argument to override.
 EOF
 }
 
@@ -25,4 +25,4 @@ cd "${lint_dir}"
 exec go tool miru covgate \
 	--packages="./..." \
 	--src-prefix="." \
-	--default-threshold="${1:-90.0}"
+	--default-threshold="${1:-100.0}"
