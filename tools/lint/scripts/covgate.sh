@@ -3,11 +3,10 @@ set -euo pipefail
 
 usage() {
 	cat <<'EOF'
-Usage: ./tools/lint/scripts/covgate.sh [threshold]
+Usage: ./tools/lint/scripts/covgate.sh
 
 Checks per-package test coverage against thresholds for docs/tools/lint/.
-Uses .covgate files per package; falls back to the supplied threshold
-(default 100.0). Pass a numeric threshold as the first argument to override.
+Uses .covgate files per package; falls back to covgate's default threshold.
 EOF
 }
 
@@ -24,5 +23,4 @@ lint_dir="$(cd -- "${script_dir}/.." && pwd)"
 cd "${lint_dir}"
 exec go tool miru covgate \
 	--packages="./..." \
-	--src-prefix="." \
-	--default-threshold="${1:-100.0}"
+	--src-prefix="."
