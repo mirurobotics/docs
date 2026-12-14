@@ -267,6 +267,7 @@
                   "admin/users/manage"
                 ]
               },
+              "admin/sso",
               "admin/apikeys",
               {
                 "group": "Backups",
