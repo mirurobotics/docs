@@ -71,14 +71,7 @@ func runPublish(ctx context.Context, deps env, args []string) ([]result, error) 
 	if err != nil {
 		return nil, err
 	}
-	images := optional(args, 2)
-	staged, err := deps.repo.images(images)
-	if err != nil {
-		return nil, err
-	}
-	pub := publisher{
-		repo: deps.repo, bucket: store, images: images, staged: setOf(staged),
-	}
+	pub := publisher{repo: deps.repo, bucket: store, images: optional(args, 2)}
 	return publish(ctx, pub, args[0], args[1])
 }
 

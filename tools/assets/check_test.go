@@ -17,7 +17,7 @@ func TestCheck(t *testing.T) {
 	images := imagesBranch(t, repository, map[string]string{
 		"docs/new.png":   "new",
 		"docs/taken.png": "taken",
-		"docs/icon.svg":  "svg",
+		"docs/notes.txt": "txt",
 	})
 	lookup := fakeSite{"docs/live.png": true, "docs/taken.png": true}
 	got, err := check(t.Context(), repository, lookup, base, images)
@@ -25,7 +25,7 @@ func TestCheck(t *testing.T) {
 		t.Fatalf("check() error: %v", err)
 	}
 	want := []result{
-		{key: "docs/icon.svg", status: unsupportedType},
+		{key: "docs/notes.txt", status: unsupportedType},
 		{key: "docs/missing.png", status: notStaged},
 		{key: "docs/taken.png", status: alreadyPublished},
 	}

@@ -15,7 +15,9 @@ const (
 func assetKeys(text string) []string {
 	var keys []string
 	for _, match := range assetURLPattern().FindAllStringSubmatch(text, -1) {
-		keys = append(keys, match[1])
+		if !strings.Contains(match[1], "$") {
+			keys = append(keys, match[1])
+		}
 	}
 	slices.Sort(keys)
 	return slices.Compact(keys)
@@ -28,6 +30,8 @@ func contentType(key string) (string, bool) {
 		".jpeg": "image/jpeg",
 		".gif":  "image/gif",
 		".webp": "image/webp",
+		".svg":  "image/svg+xml",
+		".mp4":  "video/mp4",
 	}
 	mimeType, ok := types[strings.ToLower(path.Ext(key))]
 	return mimeType, ok
@@ -44,7 +48,9 @@ func rewriteStaged(text string, staged map[string]bool) string {
 }
 
 func assetURLPattern() *regexp.Regexp {
-	return regexp.MustCompile(`https://assets\.mirurobotics\.com/(docs/[^\s"'()<>\]]+)`)
+	return regexp.MustCompile(
+		"https://assets\\.mirurobotics\\.com/(docs/[^\\s\"'()<>\\]{}`]+)",
+	)
 }
 
 func setOf(items []string) map[string]bool {

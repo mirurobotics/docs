@@ -32,8 +32,8 @@ func TestResultMessage(t *testing.T) {
 		},
 		{
 			status: unsupportedType,
-			want: "docs/a.png: only .png, .jpg, .jpeg, .gif and .webp images" +
-				" can be published",
+			want: "docs/a.png: only .png, .jpg, .jpeg, .gif, .webp, .svg and .mp4" +
+				" files can be published",
 		},
 		{
 			status: alreadyPublished,

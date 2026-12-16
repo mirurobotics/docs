@@ -12,13 +12,18 @@ type bucket interface {
 }
 
 func publish(ctx context.Context, pub publisher, base, head string) ([]result, error) {
+	staged, err := pub.repo.images(pub.images)
+	if err != nil {
+		return nil, err
+	}
 	keys, err := pub.repo.addedKeys(base, head)
 	if err != nil {
 		return nil, err
 	}
+	isStaged := setOf(staged)
 	var results []result
 	for _, key := range keys {
-		outcome, err := pub.publishKey(ctx, key)
+		outcome, err := pub.publishKey(ctx, key, isStaged[key])
 		if err != nil {
 			return nil, err
 		}
@@ -31,18 +36,19 @@ type publisher struct {
 	repo   repo
 	bucket bucket
 	images string
-	staged map[string]bool
 }
 
-func (p publisher) publishKey(ctx context.Context, key string) (status, error) {
+func (p publisher) publishKey(
+	ctx context.Context, key string, staged bool,
+) (status, error) {
 	etag, found, err := p.bucket.etag(ctx, key)
 	if err != nil {
 		return upToDate, err
 	}
 	if found {
-		return p.compare(key, etag)
+		return p.compare(key, etag, staged)
 	}
-	if !p.staged[key] {
+	if !staged {
 		return notStaged, nil
 	}
 	mimeType, ok := contentType(key)
@@ -59,8 +65,8 @@ func (p publisher) publishKey(ctx context.Context, key string) (status, error) {
 	return uploaded, nil
 }
 
-func (p publisher) compare(key, etag string) (status, error) {
-	if !p.staged[key] {
+func (p publisher) compare(key, etag string, staged bool) (status, error) {
+	if !staged {
 		return upToDate, nil
 	}
 	content, err := p.repo.read(p.images, key)

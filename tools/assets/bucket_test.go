@@ -74,7 +74,7 @@ func (f *fakeR2) ServeHTTP(w http.ResponseWriter, req *http.Request) {
 	key := req.URL.Path[len("/bucket/"):]
 	switch {
 	case key == "docs/error.png":
-		w.WriteHeader(http.StatusInternalServerError)
+		w.WriteHeader(http.StatusForbidden)
 	case req.Method == http.MethodHead && f.objects[key] != "":
 		w.Header().Set("ETag", `"`+f.objects[key]+`"`)
 	case req.Method == http.MethodHead:

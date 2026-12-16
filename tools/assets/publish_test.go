@@ -36,14 +36,14 @@ func TestPublish(t *testing.T) {
 	repository := newRepo(t)
 	base := commit(t, repository, nil)
 	page := pageWith(
-		"new.png", "same.png", "changed.png", "live.png", "missing.png", "icon.svg",
+		"new.png", "same.png", "changed.png", "live.png", "missing.png", "notes.txt",
 	)
 	head := commit(t, repository, map[string]string{"docs/page.mdx": page})
 	staged := map[string]string{
 		"docs/new.png":     "new",
 		"docs/same.png":    "same",
 		"docs/changed.png": "changed",
-		"docs/icon.svg":    "svg",
+		"docs/notes.txt":   "txt",
 	}
 	images := imagesBranch(t, repository, staged)
 	store := &fakeBucket{
@@ -54,19 +54,17 @@ func TestPublish(t *testing.T) {
 		},
 		puts: map[string]string{},
 	}
-	pub := publisher{
-		repo: repository, bucket: store, images: images, staged: keysOf(staged),
-	}
+	pub := publisher{repo: repository, bucket: store, images: images}
 	got, err := publish(t.Context(), pub, base, head)
 	if err != nil {
 		t.Fatalf("publish() error: %v", err)
 	}
 	want := []result{
 		{key: "docs/changed.png", status: alreadyPublished},
-		{key: "docs/icon.svg", status: unsupportedType},
 		{key: "docs/live.png", status: upToDate},
 		{key: "docs/missing.png", status: notStaged},
 		{key: "docs/new.png", status: uploaded},
+		{key: "docs/notes.txt", status: unsupportedType},
 		{key: "docs/same.png", status: upToDate},
 	}
 	if !reflect.DeepEqual(got, want) {
@@ -83,14 +81,6 @@ func md5Hex(content string) string {
 	return hex.EncodeToString(sum[:])
 }
 
-func keysOf(files map[string]string) map[string]bool {
-	keys := map[string]bool{}
-	for key := range files {
-		keys[key] = true
-	}
-	return keys
-}
-
 func TestPublish_Errors(t *testing.T) {
 	repository := newRepo(t)
 	base := commit(t, repository, nil)
@@ -98,16 +88,9 @@ func TestPublish_Errors(t *testing.T) {
 		name    string
 		image   string
 		inImage bool
-		etags   map[string]string
 	}{
 		{name: "head fails", image: "docs/broken.png"},
 		{name: "put fails", image: "docs/reject.png", inImage: true},
-		{name: "staged image unreadable", image: "docs/gone.png"},
-		{
-			name:  "published image unreadable",
-			image: "docs/gone.png",
-			etags: map[string]string{"docs/gone.png": "x"},
-		},
 	}
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
@@ -116,11 +99,8 @@ func TestPublish_Errors(t *testing.T) {
 				files[tc.image] = "png"
 			}
 			head := commit(t, repository, files)
-			store := &fakeBucket{etags: tc.etags, puts: map[string]string{}}
-			staged := map[string]bool{tc.image: true}
-			pub := publisher{
-				repo: repository, bucket: store, images: head, staged: staged,
-			}
+			store := &fakeBucket{puts: map[string]string{}}
+			pub := publisher{repo: repository, bucket: store, images: head}
 			if _, err := publish(t.Context(), pub, base, head); err == nil {
 				t.Error("publish(): want error")
 			}
@@ -129,6 +109,12 @@ func TestPublish_Errors(t *testing.T) {
 	t.Run("unknown base", func(t *testing.T) {
 		pub := publisher{repo: repository, bucket: &fakeBucket{}}
 		if _, err := publish(t.Context(), pub, "missing", "HEAD"); err == nil {
+			t.Error("publish(): want error")
+		}
+	})
+	t.Run("unknown images ref", func(t *testing.T) {
+		pub := publisher{repo: repository, bucket: &fakeBucket{}, images: "missing"}
+		if _, err := publish(t.Context(), pub, base, "HEAD"); err == nil {
 			t.Error("publish(): want error")
 		}
 	})

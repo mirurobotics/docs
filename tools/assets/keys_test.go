@@ -25,6 +25,11 @@ func TestAssetKeys(t *testing.T) {
 			want: []string{"docs/a.png"},
 		},
 		{
+			name: "template literal",
+			text: "href={`https://assets.mirurobotics.com/docs/api/${version}.yaml`}",
+			want: nil,
+		},
+		{
 			name: "outside docs",
 			text: "https://assets.mirurobotics.com/other/a.png",
 			want: nil,
@@ -51,7 +56,9 @@ func TestContentType(t *testing.T) {
 		{key: "docs/a.jpeg", want: "image/jpeg", wantOK: true},
 		{key: "docs/a.gif", want: "image/gif", wantOK: true},
 		{key: "docs/a.webp", want: "image/webp", wantOK: true},
-		{key: "docs/a.svg", want: "", wantOK: false},
+		{key: "docs/a.svg", want: "image/svg+xml", wantOK: true},
+		{key: "docs/a.mp4", want: "video/mp4", wantOK: true},
+		{key: "docs/a.txt", want: "", wantOK: false},
 	}
 	for _, tc := range tests {
 		t.Run(tc.key, func(t *testing.T) {

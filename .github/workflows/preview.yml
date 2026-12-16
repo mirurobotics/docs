@@ -10,6 +10,9 @@ permissions:
   contents: write
   pull-requests: write
 
+concurrency:
+  group: preview-${{ github.event.pull_request.number }}
+
 jobs:
   preview:
     # Fork and Dependabot PRs don't get the Mintlify secret.
@@ -37,8 +40,19 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
 
-      - name: Set up Go
+      - name: Fetch the images branch
+        id: images
         if: github.event.action != 'closed'
+        run: |
+          if git fetch --quiet --depth=1 origin "+refs/heads/images/${BRANCH}:refs/images" 2> /dev/null; then
+            echo "found=true" >> "${GITHUB_OUTPUT}"
+            echo "preview=preview/${BRANCH}" >> "${GITHUB_OUTPUT}"
+          else
+            echo "preview=${BRANCH}" >> "${GITHUB_OUTPUT}"
+          fi
+
+      - name: Set up Go
+        if: steps.images.outputs.found == 'true'
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: tools/assets/go.mod
@@ -46,12 +60,8 @@ jobs:
 
       - name: Push the preview branch
         id: branch
-        if: github.event.action != 'closed'
+        if: steps.images.outputs.found == 'true'
         run: |
-          if ! git fetch --quiet --depth=1 origin "+refs/heads/images/${BRANCH}:refs/images" 2> /dev/null; then
-            echo "name=${BRANCH}" >> "${GITHUB_OUTPUT}"
-            exit 0
-          fi
           created=true
           if git ls-remote --exit-code --heads origin "preview/${BRANCH}" > /dev/null; then
             created=false
@@ -63,7 +73,6 @@ jobs:
             -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
             commit --quiet --allow-empty --message "Preview images for ${BRANCH}"
           git push --force --quiet origin "HEAD:refs/heads/preview/${BRANCH}"
-          echo "name=preview/${BRANCH}" >> "${GITHUB_OUTPUT}"
           echo "created=${created}" >> "${GITHUB_OUTPUT}"
 
       - name: Trigger Mintlify preview deployment
@@ -71,7 +80,7 @@ jobs:
           contains(fromJSON('["opened", "reopened"]'), github.event.action) ||
           steps.branch.outputs.created == 'true'
         env:
-          PREVIEW_BRANCH: ${{ steps.branch.outputs.name }}
+          PREVIEW_BRANCH: ${{ steps.images.outputs.preview }}
           MINTLIFY_API_KEY: ${{ secrets.MINTLIFY_API_KEY }}
           MINTLIFY_PROJECT_ID: ${{ vars.MINTLIFY_PROJECT_ID }}
           PR_URL: ${{ github.event.pull_request.html_url }}
