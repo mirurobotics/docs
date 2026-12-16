@@ -18,6 +18,10 @@
 - "latest" API component
 - Changelog
 
+## Images
+
+Pages show images from `https://assets.mirurobotics.com`. To add one, commit it under `assets/docs/` at the path it is served from: `assets/docs/v04/images/sso/setup.png` is served at `https://assets.mirurobotics.com/docs/v04/images/sso/setup.png`. The `Upload images` workflow uploads new images when a PR from this repo is opened or updated, so the preview shows them, and again on merge to `main`. Published images are never overwritten or deleted: to change one, add it under a new name. Images are PNG, JPEG, GIF or WebP.
+
 ## Dependency audit
 
 CI runs `./scripts/audit.sh` (`pnpm audit`). It covers the packages in `pnpm-lock.yaml`: `cspell`, the ESLint and MDX lint tooling, and the `mint` CLI's install-time dependencies. Since `mint` 4.3, the CLI bundles or fetches its preview and validation tooling at runtime, so the audit and `pnpm.overrides` no longer reach it. Fix advisories with `pnpm.overrides` in `package.json`. Ignore an advisory in `pnpm.auditConfig.ignoreCves` (or `ignoreGhsas` when it has no CVE) only when no patched release exists that its dependents can use, and record it below.
