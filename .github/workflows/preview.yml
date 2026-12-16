@@ -4,10 +4,14 @@ name: Preview
 # so create one when a PR opens. Mintlify rebuilds it on each later push.
 on:
   pull_request:
-    types: [opened, reopened]
+    types: [opened, synchronize, reopened, closed]
 
 permissions:
+  contents: write
   pull-requests: write
+
+concurrency:
+  group: preview-${{ github.event.pull_request.number }}
 
 jobs:
   preview:
@@ -17,12 +21,66 @@ jobs:
       github.event.pull_request.user.login != 'dependabot[bot]'
     runs-on: ubuntu-latest # standard GitHub-hosted runners are free in public repos
     timeout-minutes: 5
+    env:
+      BRANCH: ${{ github.head_ref }}
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
 
     steps:
+      - name: Delete the preview branch
+        if: github.event.action == 'closed'
+        run: |
+          if gh api "repos/${REPO}/git/ref/heads/preview/${BRANCH}" > /dev/null 2>&1; then
+            gh api --method DELETE "repos/${REPO}/git/refs/heads/preview/${BRANCH}"
+          fi
+
+      - name: Check out the PR
+        if: github.event.action != 'closed'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+
+      - name: Fetch the images branch
+        id: images
+        if: github.event.action != 'closed'
+        run: |
+          if git fetch --quiet --depth=1 origin "+refs/heads/images/${BRANCH}:refs/images" 2> /dev/null; then
+            echo "found=true" >> "${GITHUB_OUTPUT}"
+            echo "preview=preview/${BRANCH}" >> "${GITHUB_OUTPUT}"
+          else
+            echo "preview=${BRANCH}" >> "${GITHUB_OUTPUT}"
+          fi
+
+      - name: Set up Go
+        if: steps.images.outputs.found == 'true'
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: tools/assets/go.mod
+          cache-dependency-path: tools/assets/go.sum
+
+      - name: Push the preview branch
+        id: branch
+        if: steps.images.outputs.found == 'true'
+        run: |
+          created=true
+          if git ls-remote --exit-code --heads origin "preview/${BRANCH}" > /dev/null; then
+            created=false
+          fi
+          go -C tools/assets build -o "${RUNNER_TEMP}/assets" .
+          "${RUNNER_TEMP}/assets" preview refs/images
+          git add --force docs
+          git -c user.name='github-actions[bot]' \
+            -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit --quiet --allow-empty --message "Preview images for ${BRANCH}"
+          git push --force --quiet origin "HEAD:refs/heads/preview/${BRANCH}"
+          echo "created=${created}" >> "${GITHUB_OUTPUT}"
+
       - name: Trigger Mintlify preview deployment
+        if: >-
+          contains(fromJSON('["opened", "reopened"]'), github.event.action) ||
+          steps.branch.outputs.created == 'true'
         env:
-          BRANCH: ${{ github.head_ref }}
-          GH_TOKEN: ${{ github.token }}
+          PREVIEW_BRANCH: ${{ steps.images.outputs.preview }}
           MINTLIFY_API_KEY: ${{ secrets.MINTLIFY_API_KEY }}
           MINTLIFY_PROJECT_ID: ${{ vars.MINTLIFY_PROJECT_ID }}
           PR_URL: ${{ github.event.pull_request.html_url }}
@@ -32,7 +90,7 @@ jobs:
             --url "https://api.mintlify.com/v1/project/preview/${MINTLIFY_PROJECT_ID}" \
             --header "Authorization: Bearer ${MINTLIFY_API_KEY}" \
             --header 'Content-Type: application/json' \
-            --data "$(jq --null-input --arg branch "${BRANCH}" '{branch: $branch}')") \
+            --data "$(jq --null-input --arg branch "${PREVIEW_BRANCH}" '{branch: $branch}')") \
             || { echo "::error::Mintlify preview request failed: ${response}"; exit 1; }
           preview_url=$(jq --raw-output --exit-status '.previewUrl // empty' <<< "${response}")
           gh pr comment "${PR_URL}" --body "Mintlify preview: ${preview_url}"
