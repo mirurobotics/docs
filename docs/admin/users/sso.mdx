@@ -20,6 +20,8 @@ SSO has two parts, both set up from your workspace's [Security page](https://app
 - **A connection** links your workspace to your IdP.
   - Workspaces can only have one connection.
 - **Verified domains** are the email domains your company owns (e.g. `example.com`).
+  - A workspace can have multiple domains.
+  - Once a workspace claims a domain, it cannot be used in any other workspace.
 
 <Frame>
   ![Security Page With SSO Active](https://assets.mirurobotics.com/docs/images/users/sso/security-page-active.png)
@@ -48,8 +50,6 @@ The Admin Portal opens. Select your IdP and follow its step-by-step instructions
 1. Create a Miru app in your IdP.
 2. Copy details between your IdP and the Admin Portal.
 3. Enter an IT contact email, who will be warned before your SAML certificate expires.
-
-Each Admin Portal link expires after five minutes. If yours expires, click **Set up** again for a new one.
 
 Once you finish, your IdP shows as **Connected** on the Security page.
 
