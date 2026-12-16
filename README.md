@@ -18,6 +18,12 @@
 - "latest" API component
 - Changelog
 
+## Images
+
+Pages show images from `https://assets.mirurobotics.com`, and images are never committed to `main`. To add one to a PR on branch `<branch>`, reference its final URL in the page, such as `https://assets.mirurobotics.com/docs/v04/images/sso/setup.png`, and push the image at its path under that URL (`docs/v04/images/sso/setup.png`) to a branch named `images/<branch>` that holds only images (`git add --force`, since `images/` folders are ignored). Push it before the PR branch: the preview and the CI check read it on each PR push. Images are PNG, JPEG, GIF, WebP, SVG or MP4 files.
+
+The PR's Mintlify preview is built from a generated `preview/<branch>` that serves those images from the repo. CI checks that each new URL is still free and that a line the PR adds uses each staged image. When the PR closes, both branches are deleted, and if it merged, the `Publish images` workflow first uploads the images to R2. Published images are never overwritten: to change one, use a new name.
+
 ## Dependency audit
 
 CI runs `./scripts/audit.sh` (`pnpm audit`). It covers the packages in `pnpm-lock.yaml`: `cspell`, the ESLint and MDX lint tooling, and the `mint` CLI's install-time dependencies. Since `mint` 4.3, the CLI bundles or fetches its preview and validation tooling at runtime, so the audit and `pnpm.overrides` no longer reach it. Fix advisories with `pnpm.overrides` in `package.json`. Ignore an advisory in `pnpm.auditConfig.ignoreCves` (or `ignoreGhsas` when it has no CVE) only when no patched release exists that its dependents can use, and record it below.
