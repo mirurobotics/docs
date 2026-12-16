@@ -91,7 +91,9 @@ The **Other workspaces** list on the [Security page](https://app.mirurobotics.co
 
 ## Require SSO  <OwnerBadge />
 
-As soon as your IdP is set up, members on your verified domains are required to sign in through your IdP. **Require SSO** goes further: all members in your workspace must sign in through your IdP. While it's on:
+As soon as your IdP is set up, members on your verified domains must sign in through your IdP. However, members outside your verified domains are permitted to sign in using any authentication method (since they aren't a part of your IdP).
+
+To ensure all users in your workspace sign in via your IdP, enable **Require SSO**. While it's on:
 
 - Members whose email is outside your verified domains lose access to the workspace.
 - Invites can only be sent to, and accepted by, emails on your verified domains.
