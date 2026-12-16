@@ -107,7 +107,7 @@ As soon as your IdP is set up, members on your verified domains are required to 
 
 Require SSO can be turned on once the connection to your IdP is active and at least one domain is verified. Your own email must also be on a verified domain.
 
-Before you do, check **Sign-in rules** on the Security page for members with emails outside your verified domains. They lose access as soon as you turn the setting on. To keep someone, verify their email's domain first.
+Before requiring SSO, check **Sign-in rules** on the Security page for members with emails outside your verified domains. These members lose access as soon as requiring SSO is enabled.
 
 <Frame>
   ![Members Outside Verified Domains](https://assets.mirurobotics.com/docs/images/users/sso/members-outside-domains.png)
@@ -116,16 +116,12 @@ Before you do, check **Sign-in rules** on the Security page for members with ema
 To require SSO, navigate to the [Security page](https://app.mirurobotics.com/settings/security), turn on **Require SSO** and confirm. Before you confirm, test signing in through your IdP yourself: you may need to sign in again.
 
 <Frame>
-  ![Require SSO Confirmation](https://assets.mirurobotics.com/docs/images/users/sso/require-sso-confirm.png)
+  ![Require SSO Toggle](https://assets.mirurobotics.com/docs/images/users/sso/require-sso-toggle.png)
 </Frame>
 
 <Warning>
   Require SSO has no fallback sign-in. If your IdP is down, members can't sign in until it recovers. Contact [support@mirurobotics.com](mailto:support@mirurobotics.com) if you are locked out.
 </Warning>
-
-If the connection stops being active, for example because it was deleted in the Admin Portal, Miru stops enforcing the setting so nobody is locked out. The setting stays on and applies again once the connection is active.
-
-[API keys](/admin/apikeys) and devices aren't affected by SSO and keep working.
 
 ## Manage your connection  <OwnerBadge />
 
@@ -133,7 +129,7 @@ To change your IdP settings, navigate to the [Security page](https://app.mirurob
 
 ### Renew a SAML certificate
 
-SAML certificates expire. Before yours does, the IT contact you entered during setup gets an email. Once it expires, sign-in through your IdP fails until you upload a new certificate in the Admin Portal.
+SAML certificates expire. Before yours does, the IT contact you entered during setup will receive email notifications about the expiry. Once it expires, sign-in through your IdP fails until you upload a new certificate in the Admin Portal.
 
 ### Names and emails
 
