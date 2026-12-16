@@ -47,9 +47,6 @@ while IFS= read -r -d '' file; do
 done < <(collect_files "${content_root}/snippets" "*.mdx")
 
 spell_targets=()
-if [[ -f "${content_root}/rclone.md" ]]; then
-  spell_targets+=("${content_root}/rclone.md")
-fi
 if [[ -f "${content_root}/README.md" ]]; then
   spell_targets+=("${content_root}/README.md")
 fi
