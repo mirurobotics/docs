@@ -11,41 +11,34 @@ type repo struct {
 	dir string
 }
 
-func (r repo) changedKeys(base, head string) ([]string, error) {
-	pages, err := r.paths("diff", "--name-only", "--diff-filter=AM", "-z",
-		base+"..."+head, "--", "docs/")
+func (r repo) addedKeys(base, head string) ([]string, error) {
+	diff, err := r.git("diff", "--unified=0", base+"..."+head, "--", "docs/")
 	if err != nil {
 		return nil, err
 	}
-	var text strings.Builder
-	for _, page := range pages {
-		content, err := r.read(head, page)
-		if err != nil {
-			return nil, err
+	var added strings.Builder
+	for _, line := range strings.Split(string(diff), "\n") {
+		if strings.HasPrefix(line, "+") {
+			added.WriteString(line + "\n")
 		}
-		text.Write(content)
-		text.WriteByte('\n')
 	}
-	return assetKeys(text.String()), nil
+	return assetKeys(added.String()), nil
 }
 
 func (r repo) images(ref string) ([]string, error) {
 	if ref == "" {
 		return nil, nil
 	}
-	return r.paths("ls-tree", "-r", "--name-only", "-z", ref, "--", "docs/")
+	out, err := r.git("ls-tree", "-r", "--name-only", "-z", ref, "--", "docs/")
+	if err != nil {
+		return nil, err
+	}
+	isNUL := func(char rune) bool { return char == 0 }
+	return strings.FieldsFunc(string(out), isNUL), nil
 }
 
 func (r repo) read(rev, path string) ([]byte, error) {
 	return r.git("show", rev+":"+path)
-}
-
-func (r repo) paths(args ...string) ([]string, error) {
-	out, err := r.git(args...)
-	if err != nil {
-		return nil, err
-	}
-	return strings.FieldsFunc(string(out), func(c rune) bool { return c == 0 }), nil
 }
 
 func (r repo) git(args ...string) ([]byte, error) {

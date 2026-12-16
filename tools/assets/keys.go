@@ -12,10 +12,6 @@ const (
 	previewPrefix = "/assets/"
 )
 
-func assetURLPattern() *regexp.Regexp {
-	return regexp.MustCompile(`https://assets\.mirurobotics\.com/(docs/[^\s"'()<>\]]+)`)
-}
-
 func assetKeys(text string) []string {
 	var keys []string
 	for _, match := range assetURLPattern().FindAllStringSubmatch(text, -1) {
@@ -33,8 +29,8 @@ func contentType(key string) (string, bool) {
 		".gif":  "image/gif",
 		".webp": "image/webp",
 	}
-	ct, ok := types[strings.ToLower(path.Ext(key))]
-	return ct, ok
+	mimeType, ok := types[strings.ToLower(path.Ext(key))]
+	return mimeType, ok
 }
 
 func rewriteStaged(text string, staged map[string]bool) string {
@@ -45,6 +41,10 @@ func rewriteStaged(text string, staged map[string]bool) string {
 		}
 		return previewPrefix + key
 	})
+}
+
+func assetURLPattern() *regexp.Regexp {
+	return regexp.MustCompile(`https://assets\.mirurobotics\.com/(docs/[^\s"'()<>\]]+)`)
 }
 
 func setOf(items []string) map[string]bool {

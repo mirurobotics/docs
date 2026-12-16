@@ -6,21 +6,21 @@ import (
 )
 
 func TestCheck(t *testing.T) {
-	r := newRepo(t)
-	base := commit(t, r, nil)
-	commit(t, r, map[string]string{
+	repository := newRepo(t)
+	base := commit(t, repository, nil)
+	commit(t, repository, map[string]string{
 		"docs/page.mdx": "https://assets.mirurobotics.com/docs/new.png\n" +
 			"https://assets.mirurobotics.com/docs/live.png\n" +
 			"https://assets.mirurobotics.com/docs/taken.png\n" +
 			"https://assets.mirurobotics.com/docs/missing.png",
 	})
-	images := imagesBranch(t, r, map[string]string{
+	images := imagesBranch(t, repository, map[string]string{
 		"docs/new.png":   "new",
 		"docs/taken.png": "taken",
 		"docs/icon.svg":  "svg",
 	})
-	s := fakeSite{"docs/live.png": true, "docs/taken.png": true}
-	got, err := check(t.Context(), r, s, base, images)
+	lookup := fakeSite{"docs/live.png": true, "docs/taken.png": true}
+	got, err := check(t.Context(), repository, lookup, base, images)
 	if err != nil {
 		t.Fatalf("check() error: %v", err)
 	}
@@ -35,9 +35,9 @@ func TestCheck(t *testing.T) {
 }
 
 func TestCheck_Errors(t *testing.T) {
-	r := newRepo(t)
-	base := commit(t, r, nil)
-	commit(t, r, map[string]string{
+	repository := newRepo(t)
+	base := commit(t, repository, nil)
+	commit(t, repository, map[string]string{
 		"docs/page.mdx": "https://assets.mirurobotics.com/docs/broken.png",
 	})
 	tests := []struct {
@@ -51,7 +51,7 @@ func TestCheck_Errors(t *testing.T) {
 	}
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
-			_, err := check(t.Context(), r, fakeSite{}, tc.base, tc.images)
+			_, err := check(t.Context(), repository, fakeSite{}, tc.base, tc.images)
 			if err == nil {
 				t.Error("check(): want error")
 			}

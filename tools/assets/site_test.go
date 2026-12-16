@@ -7,19 +7,19 @@ import (
 )
 
 func TestSiteHas(t *testing.T) {
-	server := httptest.NewServer(http.HandlerFunc(
-		func(w http.ResponseWriter, req *http.Request) {
-			switch req.URL.Path {
-			case "/docs/found.png":
-				w.WriteHeader(http.StatusOK)
-			case "/docs/error.png":
-				w.WriteHeader(http.StatusForbidden)
-			default:
-				w.WriteHeader(http.StatusNotFound)
-			}
-		}))
+	handler := func(w http.ResponseWriter, req *http.Request) {
+		switch req.URL.Path {
+		case "/docs/found.png":
+			w.WriteHeader(http.StatusOK)
+		case "/docs/error.png":
+			w.WriteHeader(http.StatusForbidden)
+		default:
+			w.WriteHeader(http.StatusNotFound)
+		}
+	}
+	server := httptest.NewServer(http.HandlerFunc(handler))
 	defer server.Close()
-	s := site{client: server.Client(), base: server.URL + "/"}
+	lookup := site{client: server.Client(), base: server.URL + "/"}
 	tests := []struct {
 		key     string
 		want    bool
@@ -32,7 +32,7 @@ func TestSiteHas(t *testing.T) {
 	}
 	for _, tc := range tests {
 		t.Run(tc.key, func(t *testing.T) {
-			got, err := s.has(t.Context(), tc.key)
+			got, err := lookup.has(t.Context(), tc.key)
 			if (err != nil) != tc.wantErr || got != tc.want {
 				t.Errorf("has() = %v, %v, want %v, error %v",
 					got, err, tc.want, tc.wantErr)
@@ -44,8 +44,8 @@ func TestSiteHas(t *testing.T) {
 func TestSiteHas_Unreachable(t *testing.T) {
 	server := httptest.NewServer(http.NotFoundHandler())
 	server.Close()
-	s := site{client: http.DefaultClient, base: server.URL + "/"}
-	if _, err := s.has(t.Context(), "docs/a.png"); err == nil {
+	lookup := site{client: http.DefaultClient, base: server.URL + "/"}
+	if _, err := lookup.has(t.Context(), "docs/a.png"); err == nil {
 		t.Error("has() on a closed server: want error")
 	}
 }

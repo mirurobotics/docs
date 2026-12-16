@@ -23,32 +23,30 @@ func (f *fakeBucket) etag(_ context.Context, key string) (string, bool, error) {
 }
 
 func (f *fakeBucket) putNew(
-	_ context.Context, key string, body []byte, ct string,
+	_ context.Context, key string, body []byte, mimeType string,
 ) error {
 	if key == "docs/reject.png" {
 		return errors.New("put failed")
 	}
-	f.puts[key] = ct + ":" + string(body)
+	f.puts[key] = mimeType + ":" + string(body)
 	return nil
 }
 
-func md5Hex(content string) string {
-	sum := md5.Sum([]byte(content))
-	return hex.EncodeToString(sum[:])
-}
-
 func TestPublish(t *testing.T) {
-	r := newRepo(t)
-	base := commit(t, r, nil)
-	head := commit(t, r, map[string]string{"docs/page.mdx": pageWith(
+	repository := newRepo(t)
+	base := commit(t, repository, nil)
+	page := pageWith(
 		"new.png", "same.png", "changed.png", "live.png", "missing.png", "icon.svg",
-	)})
+	)
+	head := commit(t, repository, map[string]string{"docs/page.mdx": page})
 	staged := map[string]string{
-		"docs/new.png": "new", "docs/same.png": "same",
-		"docs/changed.png": "changed", "docs/icon.svg": "svg",
+		"docs/new.png":     "new",
+		"docs/same.png":    "same",
+		"docs/changed.png": "changed",
+		"docs/icon.svg":    "svg",
 	}
-	images := imagesBranch(t, r, staged)
-	b := &fakeBucket{
+	images := imagesBranch(t, repository, staged)
+	store := &fakeBucket{
 		etags: map[string]string{
 			"docs/same.png":    md5Hex("same"),
 			"docs/changed.png": md5Hex("before"),
@@ -56,8 +54,10 @@ func TestPublish(t *testing.T) {
 		},
 		puts: map[string]string{},
 	}
-	p := publisher{repo: r, bucket: b, images: images, staged: keysOf(staged)}
-	got, err := publish(t.Context(), p, base, head)
+	pub := publisher{
+		repo: repository, bucket: store, images: images, staged: keysOf(staged),
+	}
+	got, err := publish(t.Context(), pub, base, head)
 	if err != nil {
 		t.Fatalf("publish() error: %v", err)
 	}
@@ -73,14 +73,27 @@ func TestPublish(t *testing.T) {
 		t.Errorf("publish() = %v, want %v", got, want)
 	}
 	wantPuts := map[string]string{"docs/new.png": "image/png:new"}
-	if !reflect.DeepEqual(b.puts, wantPuts) {
-		t.Errorf("uploads = %v, want %v", b.puts, wantPuts)
+	if !reflect.DeepEqual(store.puts, wantPuts) {
+		t.Errorf("uploads = %v, want %v", store.puts, wantPuts)
 	}
 }
 
+func md5Hex(content string) string {
+	sum := md5.Sum([]byte(content))
+	return hex.EncodeToString(sum[:])
+}
+
+func keysOf(files map[string]string) map[string]bool {
+	keys := map[string]bool{}
+	for key := range files {
+		keys[key] = true
+	}
+	return keys
+}
+
 func TestPublish_Errors(t *testing.T) {
-	r := newRepo(t)
-	base := commit(t, r, nil)
+	repository := newRepo(t)
+	base := commit(t, repository, nil)
 	tests := []struct {
 		name    string
 		image   string
@@ -102,18 +115,20 @@ func TestPublish_Errors(t *testing.T) {
 			if tc.inImage {
 				files[tc.image] = "png"
 			}
-			head := commit(t, r, files)
-			b := &fakeBucket{etags: tc.etags, puts: map[string]string{}}
+			head := commit(t, repository, files)
+			store := &fakeBucket{etags: tc.etags, puts: map[string]string{}}
 			staged := map[string]bool{tc.image: true}
-			p := publisher{repo: r, bucket: b, images: head, staged: staged}
-			if _, err := publish(t.Context(), p, base, head); err == nil {
+			pub := publisher{
+				repo: repository, bucket: store, images: head, staged: staged,
+			}
+			if _, err := publish(t.Context(), pub, base, head); err == nil {
 				t.Error("publish(): want error")
 			}
 		})
 	}
 	t.Run("unknown base", func(t *testing.T) {
-		p := publisher{repo: r, bucket: &fakeBucket{}}
-		if _, err := publish(t.Context(), p, "missing", "HEAD"); err == nil {
+		pub := publisher{repo: repository, bucket: &fakeBucket{}}
+		if _, err := publish(t.Context(), pub, "missing", "HEAD"); err == nil {
 			t.Error("publish(): want error")
 		}
 	})
@@ -125,12 +140,4 @@ func pageWith(names ...string) string {
 		page += "![i](https://assets.mirurobotics.com/docs/" + name + ")\n"
 	}
 	return page
-}
-
-func keysOf(files map[string]string) map[string]bool {
-	keys := map[string]bool{}
-	for key := range files {
-		keys[key] = true
-	}
-	return keys
 }

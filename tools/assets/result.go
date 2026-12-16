@@ -15,9 +15,7 @@ type result struct {
 	status status
 }
 
-func (r result) failed() bool {
-	return r.status >= unsupportedType
-}
+func (r result) failed() bool { return r.status >= unsupportedType }
 
 func (r result) message() string {
 	switch r.status {

@@ -13,11 +13,6 @@ import (
 	"github.com/aws/aws-sdk-go-v2/service/s3/types"
 )
 
-type r2 struct {
-	client *s3.Client
-	name   string
-}
-
 func newR2(ctx context.Context, endpoint, name string) (r2, error) {
 	cfg, err := config.LoadDefaultConfig(ctx, config.WithRegion("auto"))
 	if err != nil {
@@ -30,6 +25,11 @@ func newR2(ctx context.Context, endpoint, name string) (r2, error) {
 		opts.ResponseChecksumValidation = aws.ResponseChecksumValidationWhenRequired
 	})
 	return r2{client: client, name: name}, nil
+}
+
+type r2 struct {
+	client *s3.Client
+	name   string
 }
 
 func (b r2) etag(ctx context.Context, key string) (string, bool, error) {
@@ -47,12 +47,14 @@ func (b r2) etag(ctx context.Context, key string) (string, bool, error) {
 	return strings.Trim(aws.ToString(out.ETag), `"`), true, nil
 }
 
-func (b r2) putNew(ctx context.Context, key string, body []byte, ct string) error {
+func (b r2) putNew(
+	ctx context.Context, key string, body []byte, mimeType string,
+) error {
 	_, err := b.client.PutObject(ctx, &s3.PutObjectInput{
 		Bucket:      aws.String(b.name),
 		Key:         aws.String(key),
 		Body:        bytes.NewReader(body),
-		ContentType: aws.String(ct),
+		ContentType: aws.String(mimeType),
 		IfNoneMatch: aws.String("*"),
 	})
 	if err != nil {

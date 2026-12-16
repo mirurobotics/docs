@@ -11,24 +11,28 @@ import (
 
 func newRepo(t *testing.T) repo {
 	t.Helper()
-	r := repo{dir: t.TempDir()}
-	gitRun(t, r, "init", "--quiet", "--initial-branch=main")
-	return r
+	repository := repo{dir: t.TempDir()}
+	gitRun(t, repository, "init", "--quiet", "--initial-branch=main")
+	return repository
 }
 
-func gitRun(t *testing.T, r repo, args ...string) string {
+func imagesBranch(t *testing.T, repository repo, files map[string]string) string {
 	t.Helper()
-	base := []string{
-		"-c", "user.name=test", "-c", "user.email=test@example.com",
-		"-c", "commit.gpgsign=false",
-	}
-	cmd := exec.Command("git", append(base, args...)...)
-	cmd.Dir = r.dir
-	out, err := cmd.CombinedOutput()
-	if err != nil {
-		t.Fatalf("git %v: %v: %s", args, err, out)
-	}
-	return strings.TrimSpace(string(out))
+	head := gitRun(t, repository, "rev-parse", "--abbrev-ref", "HEAD")
+	gitRun(t, repository, "checkout", "--quiet", "--orphan", "images")
+	gitRun(t, repository, "rm", "-r", "--quiet", "--cached", "--ignore-unmatch", ".")
+	gitRun(t, repository, "clean", "-fdxq")
+	commit(t, repository, files)
+	gitRun(t, repository, "checkout", "--quiet", head)
+	return "images"
+}
+
+func commit(t *testing.T, repository repo, files map[string]string) string {
+	t.Helper()
+	writeFiles(t, repository.dir, files)
+	gitRun(t, repository, "add", "--all", "--force")
+	gitRun(t, repository, "commit", "--quiet", "--allow-empty", "--message", "test")
+	return gitRun(t, repository, "rev-parse", "HEAD")
 }
 
 func writeFiles(t *testing.T, dir string, files map[string]string) {
@@ -44,23 +48,19 @@ func writeFiles(t *testing.T, dir string, files map[string]string) {
 	}
 }
 
-func commit(t *testing.T, r repo, files map[string]string) string {
+func gitRun(t *testing.T, repository repo, args ...string) string {
 	t.Helper()
-	writeFiles(t, r.dir, files)
-	gitRun(t, r, "add", "--all", "--force")
-	gitRun(t, r, "commit", "--quiet", "--allow-empty", "--message", "test")
-	return gitRun(t, r, "rev-parse", "HEAD")
-}
-
-func imagesBranch(t *testing.T, r repo, files map[string]string) string {
-	t.Helper()
-	head := gitRun(t, r, "rev-parse", "--abbrev-ref", "HEAD")
-	gitRun(t, r, "checkout", "--quiet", "--orphan", "images")
-	gitRun(t, r, "rm", "-r", "--quiet", "--cached", "--ignore-unmatch", ".")
-	gitRun(t, r, "clean", "-fdxq")
-	commit(t, r, files)
-	gitRun(t, r, "checkout", "--quiet", head)
-	return "images"
+	base := []string{
+		"-c", "user.name=test", "-c", "user.email=test@example.com",
+		"-c", "commit.gpgsign=false",
+	}
+	cmd := exec.Command("git", append(base, args...)...)
+	cmd.Dir = repository.dir
+	out, err := cmd.CombinedOutput()
+	if err != nil {
+		t.Fatalf("git %v: %v: %s", args, err, out)
+	}
+	return strings.TrimSpace(string(out))
 }
 
 type fakeSite map[string]bool

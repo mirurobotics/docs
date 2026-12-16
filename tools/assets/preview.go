@@ -7,25 +7,25 @@ import (
 	"path/filepath"
 )
 
-func preview(r repo, images string) error {
-	staged, err := r.images(images)
+func preview(repository repo, images string) error {
+	staged, err := repository.images(images)
 	if err != nil {
 		return err
 	}
 	for _, key := range staged {
-		if err := copyStaged(r, images, key); err != nil {
+		if err := copyStaged(repository, images, key); err != nil {
 			return err
 		}
 	}
-	return rewritePages(filepath.Join(r.dir, "docs"), setOf(staged))
+	return rewritePages(filepath.Join(repository.dir, "docs"), setOf(staged))
 }
 
-func copyStaged(r repo, images, key string) error {
-	content, err := r.read(images, key)
+func copyStaged(repository repo, images, key string) error {
+	content, err := repository.read(images, key)
 	if err != nil {
 		return err
 	}
-	dest := filepath.Join(r.dir, "docs", "assets", filepath.FromSlash(key))
+	dest := filepath.Join(repository.dir, "docs", "assets", filepath.FromSlash(key))
 	if err := os.MkdirAll(filepath.Dir(dest), 0o755); err != nil {
 		return fmt.Errorf("copy %s: %w", key, err)
 	}
@@ -36,12 +36,13 @@ func copyStaged(r repo, images, key string) error {
 }
 
 func rewritePages(root string, staged map[string]bool) error {
-	return filepath.WalkDir(root, func(path string, d fs.DirEntry, err error) error {
-		if err != nil || d.IsDir() {
+	visit := func(path string, entry fs.DirEntry, err error) error {
+		if err != nil || entry.IsDir() {
 			return err
 		}
 		return rewritePage(path, staged)
-	})
+	}
+	return filepath.WalkDir(root, visit)
 }
 
 func rewritePage(path string, staged map[string]bool) error {

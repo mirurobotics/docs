@@ -8,7 +8,23 @@ import (
 
 type bucket interface {
 	etag(ctx context.Context, key string) (string, bool, error)
-	putNew(ctx context.Context, key string, body []byte, ct string) error
+	putNew(ctx context.Context, key string, body []byte, mimeType string) error
+}
+
+func publish(ctx context.Context, pub publisher, base, head string) ([]result, error) {
+	keys, err := pub.repo.addedKeys(base, head)
+	if err != nil {
+		return nil, err
+	}
+	var results []result
+	for _, key := range keys {
+		outcome, err := pub.publishKey(ctx, key)
+		if err != nil {
+			return nil, err
+		}
+		results = append(results, result{key: key, status: outcome})
+	}
+	return results, nil
 }
 
 type publisher struct {
@@ -16,22 +32,6 @@ type publisher struct {
 	bucket bucket
 	images string
 	staged map[string]bool
-}
-
-func publish(ctx context.Context, p publisher, base, head string) ([]result, error) {
-	keys, err := p.repo.changedKeys(base, head)
-	if err != nil {
-		return nil, err
-	}
-	var results []result
-	for _, key := range keys {
-		st, err := p.publishKey(ctx, key)
-		if err != nil {
-			return nil, err
-		}
-		results = append(results, result{key: key, status: st})
-	}
-	return results, nil
 }
 
 func (p publisher) publishKey(ctx context.Context, key string) (status, error) {
@@ -45,7 +45,7 @@ func (p publisher) publishKey(ctx context.Context, key string) (status, error) {
 	if !p.staged[key] {
 		return notStaged, nil
 	}
-	ct, ok := contentType(key)
+	mimeType, ok := contentType(key)
 	if !ok {
 		return unsupportedType, nil
 	}
@@ -53,7 +53,7 @@ func (p publisher) publishKey(ctx context.Context, key string) (status, error) {
 	if err != nil {
 		return upToDate, err
 	}
-	if err := p.bucket.putNew(ctx, key, content, ct); err != nil {
+	if err := p.bucket.putNew(ctx, key, content, mimeType); err != nil {
 		return upToDate, err
 	}
 	return uploaded, nil

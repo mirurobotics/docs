@@ -7,24 +7,25 @@ import (
 )
 
 func TestPreview(t *testing.T) {
-	r := newRepo(t)
-	commit(t, r, map[string]string{
+	repository := newRepo(t)
+	commit(t, repository, map[string]string{
 		"docs/page.mdx": "![n](https://assets.mirurobotics.com/docs/v04/new.png)\n" +
 			"![o](https://assets.mirurobotics.com/docs/v04/old.png)",
 		"docs/plain.mdx": "no images",
 	})
-	images := imagesBranch(t, r, map[string]string{"docs/v04/new.png": "png"})
-	if err := preview(r, images); err != nil {
+	images := imagesBranch(t, repository, map[string]string{"docs/v04/new.png": "png"})
+	if err := preview(repository, images); err != nil {
 		t.Fatalf("preview() error: %v", err)
 	}
 	wantFiles := map[string]string{
 		"docs/page.mdx": "![n](/assets/docs/v04/new.png)\n" +
 			"![o](https://assets.mirurobotics.com/docs/v04/old.png)",
-		"docs/plain.mdx":              "no images",
+		"docs/plain.mdx":               "no images",
 		"docs/assets/docs/v04/new.png": "png",
 	}
 	for name, want := range wantFiles {
-		got, err := os.ReadFile(filepath.Join(r.dir, filepath.FromSlash(name)))
+		path := filepath.Join(repository.dir, filepath.FromSlash(name))
+		got, err := os.ReadFile(path)
 		if err != nil || string(got) != want {
 			t.Errorf("%s = %q, %v, want %q", name, got, err, want)
 		}
@@ -32,26 +33,46 @@ func TestPreview(t *testing.T) {
 }
 
 func TestPreview_Errors(t *testing.T) {
-	t.Run("unknown images ref", func(t *testing.T) {
-		r := newRepo(t)
-		commit(t, r, nil)
-		if err := preview(r, "missing"); err == nil {
-			t.Error("preview(): want error")
-		}
-	})
-	t.Run("assets path is a file", func(t *testing.T) {
-		r := newRepo(t)
-		commit(t, r, map[string]string{"docs/assets": "file"})
-		images := imagesBranch(t, r, map[string]string{"docs/a.png": "png"})
-		if err := preview(r, images); err == nil {
-			t.Error("preview(): want error")
-		}
-	})
-	t.Run("no docs folder", func(t *testing.T) {
-		r := newRepo(t)
-		commit(t, r, map[string]string{"README.md": "readme"})
-		if err := preview(r, ""); err == nil {
-			t.Error("preview(): want error")
-		}
-	})
+	tests := []struct {
+		name   string
+		files  map[string]string
+		staged map[string]string
+	}{
+		{
+			name:   "assets path is a file",
+			files:  map[string]string{"docs/assets": "file"},
+			staged: map[string]string{"docs/a.png": "png"},
+		},
+		{
+			name:   "image path is a folder",
+			files:  map[string]string{"docs/assets/docs/a.png/x": "x"},
+			staged: map[string]string{"docs/a.png": "png"},
+		},
+		{name: "no docs folder", files: map[string]string{"README.md": "readme"}},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			repository := newRepo(t)
+			commit(t, repository, tc.files)
+			images := imagesBranch(t, repository, tc.staged)
+			if err := preview(repository, images); err == nil {
+				t.Error("preview(): want error")
+			}
+		})
+	}
+}
+
+func TestPreview_UnknownImages(t *testing.T) {
+	repository := newRepo(t)
+	commit(t, repository, nil)
+	if err := preview(repository, "missing"); err == nil {
+		t.Error("preview(): want error")
+	}
+}
+
+func TestRewritePage_Unreadable(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "missing.mdx")
+	if err := rewritePage(path, nil); err == nil {
+		t.Error("rewritePage(): want error")
+	}
 }
