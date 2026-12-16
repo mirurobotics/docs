@@ -49,7 +49,13 @@ published=0
 failures=0
 
 while IFS= read -r key; do
-  if r2 head-object --bucket "${R2_BUCKET}" --key "${key}" > /dev/null 2>&1; then
+  if etag="$(r2 head-object --bucket "${R2_BUCKET}" --key "${key}" \
+    --query ETag --output text 2> /dev/null)"; then
+    if [[ -n "${images}" ]] && git show "${images}:${key}" > "${tmp}/image" 2> /dev/null \
+      && [[ "$(openssl dgst -md5 -r "${tmp}/image" | cut -d' ' -f1)" != "${etag//\"/}" ]]; then
+      echo "::error::${assets_url}/${key} is already published and is never overwritten: the image on the images branch was not published."
+      failures=$((failures + 1))
+    fi
     continue
   fi
   if ! type="$(image_content_type "${key}")"; then
