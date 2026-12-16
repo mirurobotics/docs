@@ -31,7 +31,7 @@ Once the connection to your IdP is active, all users with an email on a verified
 
 Your IdP decides who can sign in to Miru and who can't. Be sure to configure your IdP to allow only the individuals who need access to Miru. Individuals who don't yet exist in Miru still get access: they are provisioned automatically the first time they sign in, via [just-in-time provisioning](#just-in-time-provisioning).
 
-Members whose email is outside your verified domains keep signing in as before. To block them from your workspace, turn on [Require SSO](#require-sso).
+Members whose email addresses are outside your verified domains can still sign in using any supported authentication method. To block them from your workspace, turn on [Require SSO](#require-sso).
 
 ## Set up SSO  <OwnerBadge />
 
@@ -64,10 +64,6 @@ To verify an email domain, click **Add domain** under **Domains** on the [Securi
 The Admin Portal opens. Enter your domain, then add the TXT record it shows to your domain's DNS. Verification finishes once the record is visible, which can take a while depending on your DNS provider. The domain then shows as **Verified**.
 
 Repeat for each email domain your team uses.
-
-### Assign people in your identity provider
-
-Only people assigned to the Miru app in your IdP can sign in. Assign everyone who needs Miru, including existing members whose email is on a verified domain: once the connection is active, they can only sign in through your IdP.
 
 ## Sign in with SSO
 
