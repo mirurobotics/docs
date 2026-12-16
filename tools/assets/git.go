@@ -12,7 +12,8 @@ type repo struct {
 }
 
 func (r repo) addedKeys(base, head string) ([]string, error) {
-	diff, err := r.git("diff", "--unified=0", base+"..."+head, "--", "docs/")
+	diff, err := r.git("diff", "--unified=0", "--text", "--no-color", "--no-ext-diff",
+		"--no-textconv", base+"..."+head, "--", "docs/")
 	if err != nil {
 		return nil, err
 	}

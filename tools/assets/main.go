@@ -15,18 +15,18 @@ const usage = `usage:
   assets preview <images>
   assets publish <base> <head> [images]`
 
-type env struct {
+type deps struct {
 	repo   repo
 	getenv func(string) string
 }
 
 func main() {
 	ctx := context.Background() //nolint:bgctx
-	deps := env{repo: repo{dir: "."}, getenv: os.Getenv}
+	deps := deps{repo: repo{dir: "."}, getenv: os.Getenv}
 	os.Exit(run(ctx, deps, os.Args[1:], os.Stdout))
 }
 
-func run(ctx context.Context, deps env, args []string, out io.Writer) int {
+func run(ctx context.Context, deps deps, args []string, out io.Writer) int {
 	cmd, ok := commands()[first(args)]
 	if !ok || len(args)-1 < cmd.minArgs || len(args)-1 > cmd.maxArgs {
 		_, _ = fmt.Fprintln(out, usage)
@@ -42,7 +42,7 @@ func run(ctx context.Context, deps env, args []string, out io.Writer) int {
 
 type command struct {
 	minArgs, maxArgs int
-	run              func(context.Context, env, []string) ([]result, error)
+	run              func(context.Context, deps, []string) ([]result, error)
 }
 
 func commands() map[string]command {
@@ -53,16 +53,16 @@ func commands() map[string]command {
 	}
 }
 
-func runCheck(ctx context.Context, deps env, args []string) ([]result, error) {
+func runCheck(ctx context.Context, deps deps, args []string) ([]result, error) {
 	lookup := site{client: &http.Client{Timeout: 30 * time.Second}, base: assetsURL}
 	return check(ctx, deps.repo, lookup, args[0], optional(args, 1))
 }
 
-func runPreview(_ context.Context, deps env, args []string) ([]result, error) {
+func runPreview(_ context.Context, deps deps, args []string) ([]result, error) {
 	return nil, preview(deps.repo, args[0])
 }
 
-func runPublish(ctx context.Context, deps env, args []string) ([]result, error) {
+func runPublish(ctx context.Context, deps deps, args []string) ([]result, error) {
 	endpoint, name := deps.getenv("R2_ENDPOINT"), deps.getenv("R2_BUCKET")
 	if endpoint == "" || name == "" {
 		return nil, errors.New("missing R2_ENDPOINT or R2_BUCKET")
@@ -71,7 +71,7 @@ func runPublish(ctx context.Context, deps env, args []string) ([]result, error) 
 	if err != nil {
 		return nil, err
 	}
-	pub := publisher{repo: deps.repo, bucket: store, images: optional(args, 2)}
+	pub := publisher{repo: deps.repo, store: store, images: optional(args, 2)}
 	return publish(ctx, pub, args[0], args[1])
 }
 

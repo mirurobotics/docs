@@ -8,6 +8,7 @@ const (
 	unsupportedType
 	alreadyPublished
 	notStaged
+	unused
 )
 
 type result struct {
@@ -17,7 +18,7 @@ type result struct {
 
 func (r result) failed() bool {
 	switch r.status {
-	case unsupportedType, alreadyPublished, notStaged:
+	case unsupportedType, alreadyPublished, notStaged, unused:
 		return true
 	default:
 		return false
@@ -34,7 +35,9 @@ func (r result) message() string {
 	case alreadyPublished:
 		return assetsURL + r.key + " is already published and is never overwritten:" +
 			" put the new image on the images branch under a new name"
-	default:
+	case notStaged:
 		return assetsURL + r.key + " is neither published nor on the images branch"
+	default:
+		return assetsURL + r.key + " is on the images branch, but no added line uses it"
 	}
 }

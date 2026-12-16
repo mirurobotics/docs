@@ -9,12 +9,12 @@ import (
 	"testing"
 )
 
-type fakeBucket struct {
+type fakeStore struct {
 	etags map[string]string
 	puts  map[string]string
 }
 
-func (f *fakeBucket) etag(_ context.Context, key string) (string, bool, error) {
+func (f *fakeStore) etag(_ context.Context, key string) (string, bool, error) {
 	if key == "docs/broken.png" {
 		return "", false, errors.New("head failed")
 	}
@@ -22,7 +22,7 @@ func (f *fakeBucket) etag(_ context.Context, key string) (string, bool, error) {
 	return etag, ok, nil
 }
 
-func (f *fakeBucket) putNew(
+func (f *fakeStore) putNew(
 	_ context.Context, key string, body []byte, mimeType string,
 ) error {
 	if key == "docs/reject.png" {
@@ -46,7 +46,7 @@ func TestPublish(t *testing.T) {
 		"docs/notes.txt":   "txt",
 	}
 	images := imagesBranch(t, repository, staged)
-	store := &fakeBucket{
+	store := &fakeStore{
 		etags: map[string]string{
 			"docs/same.png":    md5Hex("same"),
 			"docs/changed.png": md5Hex("before"),
@@ -54,7 +54,7 @@ func TestPublish(t *testing.T) {
 		},
 		puts: map[string]string{},
 	}
-	pub := publisher{repo: repository, bucket: store, images: images}
+	pub := publisher{repo: repository, store: store, images: images}
 	got, err := publish(t.Context(), pub, base, head)
 	if err != nil {
 		t.Fatalf("publish() error: %v", err)
@@ -99,21 +99,21 @@ func TestPublish_Errors(t *testing.T) {
 				files[tc.image] = "png"
 			}
 			head := commit(t, repository, files)
-			store := &fakeBucket{puts: map[string]string{}}
-			pub := publisher{repo: repository, bucket: store, images: head}
+			store := &fakeStore{puts: map[string]string{}}
+			pub := publisher{repo: repository, store: store, images: head}
 			if _, err := publish(t.Context(), pub, base, head); err == nil {
 				t.Error("publish(): want error")
 			}
 		})
 	}
 	t.Run("unknown base", func(t *testing.T) {
-		pub := publisher{repo: repository, bucket: &fakeBucket{}}
+		pub := publisher{repo: repository, store: &fakeStore{}}
 		if _, err := publish(t.Context(), pub, "missing", "HEAD"); err == nil {
 			t.Error("publish(): want error")
 		}
 	})
 	t.Run("unknown images ref", func(t *testing.T) {
-		pub := publisher{repo: repository, bucket: &fakeBucket{}, images: "missing"}
+		pub := publisher{repo: repository, store: &fakeStore{}, images: "missing"}
 		if _, err := publish(t.Context(), pub, base, "HEAD"); err == nil {
 			t.Error("publish(): want error")
 		}

@@ -12,6 +12,7 @@ func TestResultFailed(t *testing.T) {
 		{status: unsupportedType, want: true},
 		{status: alreadyPublished, want: true},
 		{status: notStaged, want: true},
+		{status: unused, want: true},
 	}
 	for _, tc := range tests {
 		res := result{key: "docs/a.png", status: tc.status}
@@ -45,6 +46,11 @@ func TestResultMessage(t *testing.T) {
 			status: notStaged,
 			want: "https://assets.mirurobotics.com/docs/a.png is neither published" +
 				" nor on the images branch",
+		},
+		{
+			status: unused,
+			want: "https://assets.mirurobotics.com/docs/a.png is on the images" +
+				" branch, but no added line uses it",
 		},
 	}
 	for _, tc := range tests {

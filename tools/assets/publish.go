@@ -6,7 +6,7 @@ import (
 	"encoding/hex"
 )
 
-type bucket interface {
+type store interface {
 	etag(ctx context.Context, key string) (string, bool, error)
 	putNew(ctx context.Context, key string, body []byte, mimeType string) error
 }
@@ -34,14 +34,14 @@ func publish(ctx context.Context, pub publisher, base, head string) ([]result, e
 
 type publisher struct {
 	repo   repo
-	bucket bucket
+	store  store
 	images string
 }
 
 func (p publisher) publishKey(
 	ctx context.Context, key string, staged bool,
 ) (status, error) {
-	etag, found, err := p.bucket.etag(ctx, key)
+	etag, found, err := p.store.etag(ctx, key)
 	if err != nil {
 		return upToDate, err
 	}
@@ -59,7 +59,7 @@ func (p publisher) publishKey(
 	if err != nil {
 		return upToDate, err
 	}
-	if err := p.bucket.putNew(ctx, key, content, mimeType); err != nil {
+	if err := p.store.putNew(ctx, key, content, mimeType); err != nil {
 		return upToDate, err
 	}
 	return uploaded, nil

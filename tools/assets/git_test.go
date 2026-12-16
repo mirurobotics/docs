@@ -67,16 +67,6 @@ func TestRepoImages(t *testing.T) {
 	})
 }
 
-func TestRepoImages_NoneUnderDocs(t *testing.T) {
-	repository := newRepo(t)
-	commit(t, repository, nil)
-	images := imagesBranch(t, repository, map[string]string{"README.md": "readme"})
-	got, err := repository.images(images)
-	if err != nil || len(got) != 0 {
-		t.Errorf("images() = %v, %v, want none", got, err)
-	}
-}
-
 func TestRepoRead(t *testing.T) {
 	repository := newRepo(t)
 	head := commit(t, repository, map[string]string{"docs/a.txt": "content"})

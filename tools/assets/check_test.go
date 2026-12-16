@@ -18,6 +18,7 @@ func TestCheck(t *testing.T) {
 		"docs/new.png":   "new",
 		"docs/taken.png": "taken",
 		"docs/notes.txt": "txt",
+		"docs/spare.png": "spare",
 	})
 	lookup := fakeSite{"docs/live.png": true, "docs/taken.png": true}
 	got, err := check(t.Context(), repository, lookup, base, images)
@@ -26,6 +27,7 @@ func TestCheck(t *testing.T) {
 	}
 	want := []result{
 		{key: "docs/notes.txt", status: unsupportedType},
+		{key: "docs/spare.png", status: unused},
 		{key: "docs/missing.png", status: notStaged},
 		{key: "docs/taken.png", status: alreadyPublished},
 	}

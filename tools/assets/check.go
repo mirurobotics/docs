@@ -17,7 +17,7 @@ func check(
 	if err != nil {
 		return nil, err
 	}
-	results := typeResults(staged)
+	results := stagedResults(staged, setOf(keys))
 	isStaged := setOf(staged)
 	for _, key := range keys {
 		published, err := lookup.has(ctx, key)
@@ -31,14 +31,24 @@ func check(
 	return results, nil
 }
 
-func typeResults(staged []string) []result {
+func stagedResults(staged []string, used map[string]bool) []result {
 	var results []result
 	for _, key := range staged {
-		if _, ok := contentType(key); !ok {
-			results = append(results, result{key: key, status: unsupportedType})
+		if outcome := stagedStatus(key, used[key]); outcome != upToDate {
+			results = append(results, result{key: key, status: outcome})
 		}
 	}
 	return results
+}
+
+func stagedStatus(key string, used bool) status {
+	if _, ok := contentType(key); !ok {
+		return unsupportedType
+	}
+	if !used {
+		return unused
+	}
+	return upToDate
 }
 
 func checkKey(published, staged bool) status {

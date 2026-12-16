@@ -20,7 +20,7 @@ func TestRun_Usage(t *testing.T) {
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
 			var out bytes.Buffer
-			deps := env{repo: newRepo(t), getenv: os.Getenv}
+			deps := deps{repo: newRepo(t), getenv: os.Getenv}
 			if got := run(t.Context(), deps, tc.args, &out); got != 2 {
 				t.Errorf("run() = %d, want 2", got)
 			}
@@ -38,7 +38,7 @@ func TestRun_Preview(t *testing.T) {
 	})
 	images := imagesBranch(t, repository, map[string]string{"docs/new.png": "png"})
 	var out bytes.Buffer
-	deps := env{repo: repository, getenv: os.Getenv}
+	deps := deps{repo: repository, getenv: os.Getenv}
 	if got := run(t.Context(), deps, []string{"preview", images}, &out); got != 0 {
 		t.Fatalf("run() = %d, want 0: %s", got, out.String())
 	}
@@ -63,7 +63,7 @@ func TestRun_Errors(t *testing.T) {
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
 			var out bytes.Buffer
-			deps := env{repo: repository, getenv: noEnv}
+			deps := deps{repo: repository, getenv: noEnv}
 			if got := run(t.Context(), deps, tc.args, &out); got != 2 {
 				t.Errorf("run() = %d, want 2", got)
 			}
@@ -82,7 +82,7 @@ func TestRun_Publish(t *testing.T) {
 	images := imagesBranch(t, repository, map[string]string{"docs/new.png": "png"})
 	settings := map[string]string{"R2_ENDPOINT": fake.url, "R2_BUCKET": "bucket"}
 	getenv := func(name string) string { return settings[name] }
-	deps := env{repo: repository, getenv: getenv}
+	deps := deps{repo: repository, getenv: getenv}
 	var out bytes.Buffer
 	args := []string{"publish", base, head, images}
 	if got := run(t.Context(), deps, args, &out); got != 1 {
@@ -102,7 +102,7 @@ func TestRun_PublishErrors(t *testing.T) {
 	commit(t, repository, nil)
 	settings := map[string]string{"R2_ENDPOINT": fake.url, "R2_BUCKET": "bucket"}
 	getenv := func(name string) string { return settings[name] }
-	deps := env{repo: repository, getenv: getenv}
+	deps := deps{repo: repository, getenv: getenv}
 	t.Run("unknown images ref", func(t *testing.T) {
 		var out bytes.Buffer
 		args := []string{"publish", "HEAD", "HEAD", "missing"}
