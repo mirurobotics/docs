@@ -52,6 +52,10 @@ func TestResultMessage(t *testing.T) {
 			want: "https://assets.mirurobotics.com/docs/a.png is on the images" +
 				" branch, but no added line uses it",
 		},
+		{
+			status: upToDate,
+			want:   "https://assets.mirurobotics.com/docs/a.png is up to date",
+		},
 	}
 	for _, tc := range tests {
 		res := result{key: "docs/a.png", status: tc.status}

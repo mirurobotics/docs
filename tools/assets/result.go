@@ -36,7 +36,9 @@ func (r result) message() string {
 			" put the new image on the images branch under a new name"
 	case notStaged:
 		return assetsURL + r.key + " is neither published nor on the images branch"
-	default:
+	case unused:
 		return assetsURL + r.key + " is on the images branch, but no added line uses it"
+	default:
+		return assetsURL + r.key + " is up to date"
 	}
 }

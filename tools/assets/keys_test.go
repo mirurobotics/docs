@@ -25,6 +25,11 @@ func TestAssetKeys(t *testing.T) {
 			want: []string{"docs/a.png"},
 		},
 		{
+			name: "backtick quoted",
+			text: "`https://assets.mirurobotics.com/docs/a.png`",
+			want: []string{"docs/a.png"},
+		},
+		{
 			name: "template literal",
 			text: "href={`https://assets.mirurobotics.com/docs/api/${version}.yaml`}",
 			want: nil,

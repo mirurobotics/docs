@@ -33,14 +33,25 @@ func TestR2Etag(t *testing.T) {
 
 func TestR2PutNew(t *testing.T) {
 	fake, store := newFakeR2(t)
-	err := store.putNew(t.Context(), "docs/new.png", []byte("png"), "image/png")
-	if err != nil {
-		t.Fatalf("putNew() error: %v", err)
+	tests := []struct {
+		key      string
+		mimeType string
+		want     string
+	}{
+		{key: "docs/new.png", mimeType: "image/png", want: "image/png::new"},
+		{
+			key:      "docs/new.svg",
+			mimeType: "image/svg+xml",
+			want:     "image/svg+xml:attachment:new",
+		},
 	}
-	if got := fake.puts["docs/new.png"]; got != "image/png:png" {
-		t.Errorf("uploaded %q, want %q", got, "image/png:png")
+	for _, tc := range tests {
+		err := store.putNew(t.Context(), tc.key, []byte("new"), tc.mimeType)
+		if got := fake.puts[tc.key]; err != nil || got != tc.want {
+			t.Errorf("putNew(%s): uploaded %q, %v, want %q", tc.key, got, err, tc.want)
+		}
 	}
-	err = store.putNew(t.Context(), "docs/old.png", []byte("x"), "image/png")
+	err := store.putNew(t.Context(), "docs/old.png", []byte("x"), "image/png")
 	if err == nil {
 		t.Error("putNew() over a published image: want error")
 	}
@@ -83,6 +94,8 @@ func (f *fakeR2) ServeHTTP(w http.ResponseWriter, req *http.Request) {
 		w.WriteHeader(http.StatusPreconditionFailed)
 	default:
 		body, _ := io.ReadAll(req.Body)
-		f.puts[key] = req.Header.Get("Content-Type") + ":" + string(body)
+		mimeType := req.Header.Get("Content-Type")
+		attachment := req.Header.Get("Content-Disposition")
+		f.puts[key] = mimeType + ":" + attachment + ":" + string(body)
 	}
 }

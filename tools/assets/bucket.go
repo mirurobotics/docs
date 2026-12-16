@@ -51,14 +51,22 @@ func (b r2) putNew(
 	ctx context.Context, key string, body []byte, mimeType string,
 ) error {
 	_, err := b.client.PutObject(ctx, &s3.PutObjectInput{
-		Bucket:      aws.String(b.name),
-		Key:         aws.String(key),
-		Body:        bytes.NewReader(body),
-		ContentType: aws.String(mimeType),
-		IfNoneMatch: aws.String("*"),
+		Bucket:             aws.String(b.name),
+		Key:                aws.String(key),
+		Body:               bytes.NewReader(body),
+		ContentType:        aws.String(mimeType),
+		ContentDisposition: disposition(mimeType),
+		IfNoneMatch:        aws.String("*"),
 	})
 	if err != nil {
 		return fmt.Errorf("put %s: %w", key, err)
+	}
+	return nil
+}
+
+func disposition(mimeType string) *string {
+	if mimeType == "image/svg+xml" {
+		return aws.String("attachment")
 	}
 	return nil
 }
