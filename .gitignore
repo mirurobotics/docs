@@ -11,6 +11,8 @@ __pycache__/
 
 # images
 images/
+!/assets/docs/**/images/
+!/docs/assets/docs/**/images/
 videos/
 /changelog/
 
