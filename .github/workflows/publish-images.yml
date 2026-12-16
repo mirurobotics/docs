@@ -1,26 +1,23 @@
 name: Publish images
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - 'docs/**'
+  pull_request_target:
+    types: [closed]
 
 permissions:
   contents: write
 
-concurrency:
-  group: publish-images
-  cancel-in-progress: false
-
 jobs:
   publish:
     name: Publish images to R2
+    if: >-
+      github.event.pull_request.merged &&
+      github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest # standard GitHub-hosted runners are free in public repos
     environment: assets
     timeout-minutes: 10
     env:
+      BRANCH: images/${{ github.head_ref }}
       GH_TOKEN: ${{ github.token }}
       REPO: ${{ github.repository }}
 
@@ -29,31 +26,47 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+          persist-credentials: false
 
-      - name: Fetch the merged PR's images branch
+      - name: Fetch the images branch
         id: images
-        env:
-          AFTER: ${{ github.sha }}
         run: |
-          branch="$(gh api "repos/${REPO}/commits/${AFTER}/pulls" --jq '.[0].head.ref // empty')"
-          if [[ -n "${branch}" ]] && git fetch --quiet origin "+refs/heads/images/${branch}:refs/images" 2> /dev/null; then
+          if git fetch --quiet origin "+refs/heads/${BRANCH}:refs/images" 2> /dev/null; then
             echo "ref=refs/images" >> "${GITHUB_OUTPUT}"
-            echo "branch=images/${branch}" >> "${GITHUB_OUTPUT}"
           fi
 
       - name: Publish new images
         env:
-          BEFORE: ${{ github.event.before }}
-          AFTER: ${{ github.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           IMAGES: ${{ steps.images.outputs.ref }}
           R2_ACCOUNT_ID: fc96ce3341a92f2a5093861575b0a6d1
           R2_BUCKET: public-assets
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-        run: ./scripts/publish-images.sh "${BEFORE}" "${AFTER}" ${IMAGES:+"${IMAGES}"}
+        run: |
+          git fetch --quiet origin "${HEAD_SHA}"
+          ./scripts/publish-images.sh "${BASE_SHA}...${HEAD_SHA}" ${IMAGES:+"${IMAGES}"}
 
       - name: Delete the images branch
-        if: steps.images.outputs.branch != ''
-        env:
-          BRANCH: ${{ steps.images.outputs.branch }}
+        if: steps.images.outputs.ref != ''
         run: gh api --method DELETE "repos/${REPO}/git/refs/heads/${BRANCH}"
+
+  discard:
+    name: Delete the images branch
+    if: >-
+      !github.event.pull_request.merged &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest # standard GitHub-hosted runners are free in public repos
+    timeout-minutes: 5
+    env:
+      BRANCH: images/${{ github.head_ref }}
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+
+    steps:
+      - name: Delete the images branch
+        run: |
+          if gh api "repos/${REPO}/git/ref/heads/${BRANCH}" > /dev/null 2>&1; then
+            gh api --method DELETE "repos/${REPO}/git/refs/heads/${BRANCH}"
+          fi

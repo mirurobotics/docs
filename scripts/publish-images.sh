@@ -7,7 +7,7 @@ source "${script_dir}/lib/images.sh"
 
 usage() {
   cat <<USAGE
-Usage: $(basename "$0") <before> <after> [images]
+Usage: $(basename "$0") <range> [images]
 
 Publish the images that pages changed between <before> and <after> use:
 upload each one not yet in the R2 bucket behind ${assets_url} from the
@@ -22,14 +22,13 @@ Environment:
 USAGE
 }
 
-if [[ "${1:-}" == "-h" || "${1:-}" == "--help" || $# -lt 2 || $# -gt 3 ]]; then
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" || $# -lt 1 || $# -gt 2 ]]; then
   usage
   exit 0
 fi
 
-before="$1"
-after="$2"
-images="${3:-}"
+range="$1"
+images="${2:-}"
 
 : "${R2_ACCOUNT_ID:?R2_ACCOUNT_ID is required}"
 : "${R2_BUCKET:?R2_BUCKET is required}"
@@ -67,7 +66,7 @@ while IFS= read -r key; do
     --content-type "${type}" --if-none-match '*' > /dev/null
   echo "Published ${assets_url}/${key}"
   published=$((published + 1))
-done < <(changed_image_keys "${before}..${after}")
+done < <(changed_image_keys "${range}")
 
 echo "Published ${published} images, ${failures} failed."
 

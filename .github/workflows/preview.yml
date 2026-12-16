@@ -24,20 +24,12 @@ jobs:
       REPO: ${{ github.repository }}
 
     steps:
-      - name: Delete the generated branches
+      - name: Delete the preview branch
         if: github.event.action == 'closed'
-        env:
-          MERGED: ${{ github.event.pull_request.merged }}
         run: |
-          branches=("preview/${BRANCH}")
-          if [[ "${MERGED}" != true ]]; then
-            branches+=("images/${BRANCH}")
+          if gh api "repos/${REPO}/git/ref/heads/preview/${BRANCH}" > /dev/null 2>&1; then
+            gh api --method DELETE "repos/${REPO}/git/refs/heads/preview/${BRANCH}"
           fi
-          for branch in "${branches[@]}"; do
-            if gh api "repos/${REPO}/git/ref/heads/${branch}" > /dev/null 2>&1; then
-              gh api --method DELETE "repos/${REPO}/git/refs/heads/${branch}"
-            fi
-          done
 
       - name: Check out the PR
         if: github.event.action != 'closed'
