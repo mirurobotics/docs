@@ -17,7 +17,7 @@ An image is published once it is uploaded from main, and published images
 are never overwritten: one already in the bucket with the same content is
 skipped, and one with different content fails the run. Images uploaded
 from a pull request stay replaceable, by later pushes to that pull request
-or by its merge, so a screenshot can change during review. Images that
+or by a merge, but not by other pull requests, so a screenshot can change during review. Images that
 were in the bucket before this script count as published. Symlinks are
 ignored.
 
@@ -29,7 +29,7 @@ Environment:
   R2_BUCKET              Bucket name.
   AWS_ACCESS_KEY_ID      R2 API token access key ID.
   AWS_SECRET_ACCESS_KEY  R2 API token secret access key.
-  UPLOADED_BY            main or pull-request.
+  UPLOADED_BY            main, or pr-<number> for a pull request.
 USAGE
 }
 
@@ -46,10 +46,10 @@ images_root="${assets_root}/docs"
 : "${R2_BUCKET:?R2_BUCKET is required}"
 : "${AWS_ACCESS_KEY_ID:?AWS_ACCESS_KEY_ID is required}"
 : "${AWS_SECRET_ACCESS_KEY:?AWS_SECRET_ACCESS_KEY is required}"
-case "${UPLOADED_BY:-}" in
-  main | pull-request) ;;
-  *) echo "UPLOADED_BY must be main or pull-request" >&2; exit 1 ;;
-esac
+if [[ ! "${UPLOADED_BY:-}" =~ ^(main|pr-[0-9]+)$ ]]; then
+  echo "UPLOADED_BY must be main or pr-<number>" >&2
+  exit 1
+fi
 export AWS_DEFAULT_REGION=auto
 
 endpoint="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
@@ -91,17 +91,26 @@ while IFS= read -r -d '' file; do
     --query '[ETag, Metadata."uploaded-by"]' --output text 2>/dev/null)"; then
     etag="$(printf '%s' "${head}" | cut -f1)"
     existing_by="$(printf '%s' "${head}" | cut -f2)"
-    if [[ "${existing_by}" == "pull-request" ]]; then
-      if [[ "${etag//\"/}" == "${md5}" && "${UPLOADED_BY}" == "pull-request" ]]; then
+    same=false
+    if [[ "${etag//\"/}" == "${md5}" ]]; then
+      same=true
+    fi
+    if [[ "${existing_by}" != pr-* ]]; then
+      if [[ "${same}" == true ]]; then
         skipped=$((skipped + 1))
         continue
       fi
-    elif [[ "${etag//\"/}" == "${md5}" ]]; then
-      skipped=$((skipped + 1))
-      continue
-    else
       echo "::error file=assets/${key}::${key} is already published with different content. Published images are never overwritten: add the new image under a new name."
       conflicts=$((conflicts + 1))
+      continue
+    fi
+    if [[ "${UPLOADED_BY}" != "main" && "${UPLOADED_BY}" != "${existing_by}" ]]; then
+      echo "::error file=assets/${key}::${key} was uploaded by another pull request (${existing_by}): add this image under a new name."
+      conflicts=$((conflicts + 1))
+      continue
+    fi
+    if [[ "${UPLOADED_BY}" != "main" && "${same}" == true ]]; then
+      skipped=$((skipped + 1))
       continue
     fi
     r2 put-object --bucket "${R2_BUCKET}" --key "${key}" --body "${file}" \
