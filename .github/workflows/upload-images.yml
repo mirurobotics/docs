@@ -48,4 +48,5 @@ jobs:
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           CHECKOUT: ${{ github.event_name == 'pull_request_target' && 'pr' || '.' }}
+          UPLOADED_BY: ${{ github.event_name == 'pull_request_target' && 'pull-request' || 'main' }}
         run: ./scripts/upload-images.sh "${CHECKOUT}"

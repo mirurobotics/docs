@@ -20,7 +20,7 @@
 
 ## Images
 
-Pages show images from `https://assets.mirurobotics.com`. To add one, commit it under `assets/docs/` at the path it is served from: `assets/docs/v04/images/sso/setup.png` is served at `https://assets.mirurobotics.com/docs/v04/images/sso/setup.png`. The `Upload images` workflow uploads new images when a PR from this repo is opened or updated, so the preview shows them, and again on merge to `main`. Published images are never overwritten or deleted: to change one, add it under a new name. Images are PNG, JPEG, GIF or WebP.
+Pages show images from `https://assets.mirurobotics.com`. To add one, commit it under `assets/docs/` at the path it is served from: `assets/docs/v04/images/sso/setup.png` is served at `https://assets.mirurobotics.com/docs/v04/images/sso/setup.png`. The `Upload images` workflow uploads new images when a PR from this repo is opened or updated, so the preview shows them, and again on merge to `main`. Until the PR merges, later pushes can replace its images. Once merged, an image is published and never overwritten or deleted: to change it, add it under a new name. Images are PNG, JPEG, GIF or WebP.
 
 ## Dependency audit
 
