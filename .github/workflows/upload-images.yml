@@ -6,22 +6,17 @@ on:
       - main
     paths:
       - 'assets/docs/**'
-  pull_request_target:
-    types: [opened, synchronize, reopened]
-    paths:
-      - 'assets/docs/**'
 
 permissions:
   contents: read
 
 concurrency:
-  group: upload-images-${{ github.event.pull_request.number || github.sha }}
+  group: upload-images
   cancel-in-progress: false
 
 jobs:
   upload:
     name: Upload images to R2
-    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest # standard GitHub-hosted runners are free in public repos
     environment: assets
     timeout-minutes: 10
@@ -32,21 +27,10 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Check out the PR's images
-        if: github.event_name == 'pull_request_target'
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ github.event.pull_request.head.sha }}
-          path: pr
-          sparse-checkout: assets/docs
-          persist-credentials: false
-
       - name: Upload new images
         env:
           R2_ACCOUNT_ID: fc96ce3341a92f2a5093861575b0a6d1
           R2_BUCKET: public-assets
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-          CHECKOUT: ${{ github.event_name == 'pull_request_target' && 'pr' || '.' }}
-          UPLOADED_BY: ${{ github.event_name == 'pull_request_target' && format('pr-{0}', github.event.pull_request.number) || 'main' }}
-        run: ./scripts/upload-images.sh "${CHECKOUT}"
+        run: ./scripts/upload-images.sh

@@ -20,7 +20,9 @@
 
 ## Images
 
-Pages show images from `https://assets.mirurobotics.com`. To add one, commit it under `assets/docs/` at the path it is served from: `assets/docs/v04/images/sso/setup.png` is served at `https://assets.mirurobotics.com/docs/v04/images/sso/setup.png`. The `Upload images` workflow uploads new images when a PR from this repo is opened or updated, so the preview shows them, and again on merge to `main`. Until the PR merges, later pushes can replace its images. Once merged, an image is published and never overwritten or deleted: to change it, add it under a new name. Images are PNG, JPEG, GIF or WebP.
+Pages show images from `https://assets.mirurobotics.com`. To add one, commit it under `assets/docs/` at the path it is served from: `assets/docs/v04/images/sso/setup.png` is served at `https://assets.mirurobotics.com/docs/v04/images/sso/setup.png`. Images are PNG, JPEG, GIF or WebP.
+
+Nothing is uploaded before review. The PR's Mintlify preview is built from a generated `preview/<branch>` branch that serves the new images from the repo, and the `Upload images` workflow uploads them on merge to `main`. Published images are never overwritten: to change one, add it under a new name. CI checks this on the PR.
 
 ## Dependency audit
 

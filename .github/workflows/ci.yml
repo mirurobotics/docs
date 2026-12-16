@@ -85,6 +85,21 @@ jobs:
       - name: Run security audit
         run: ./scripts/audit.sh
 
+  check-images:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest # standard GitHub-hosted runners are free in public repos
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Check new images
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: ./scripts/check-images.sh "${BASE_SHA}"
+
   lint-custom-linter:
     needs: changes
     # Gate steps, not the job, so this required check always reports a result.
