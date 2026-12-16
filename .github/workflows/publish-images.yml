@@ -35,18 +35,25 @@ jobs:
             echo "ref=refs/images" >> "${GITHUB_OUTPUT}"
           fi
 
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: tools/assets/go.mod
+          cache-dependency-path: tools/assets/go.sum
+
       - name: Publish new images
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           IMAGES: ${{ steps.images.outputs.ref }}
-          R2_ACCOUNT_ID: fc96ce3341a92f2a5093861575b0a6d1
+          R2_ENDPOINT: https://fc96ce3341a92f2a5093861575b0a6d1.r2.cloudflarestorage.com
           R2_BUCKET: public-assets
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
         run: |
           git fetch --quiet origin "${HEAD_SHA}"
-          ./scripts/publish-images.sh "${BASE_SHA}...${HEAD_SHA}" ${IMAGES:+"${IMAGES}"}
+          go -C tools/assets build -o "${RUNNER_TEMP}/assets" .
+          "${RUNNER_TEMP}/assets" publish "${BASE_SHA}" "${HEAD_SHA}" ${IMAGES:+"${IMAGES}"}
 
       - name: Delete the images branch
         if: steps.images.outputs.ref != ''

@@ -37,6 +37,13 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
 
+      - name: Set up Go
+        if: github.event.action != 'closed'
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: tools/assets/go.mod
+          cache-dependency-path: tools/assets/go.sum
+
       - name: Push the preview branch
         id: branch
         if: github.event.action != 'closed'
@@ -49,7 +56,8 @@ jobs:
           if git ls-remote --exit-code --heads origin "preview/${BRANCH}" > /dev/null; then
             created=false
           fi
-          ./scripts/build-preview.sh refs/images
+          go -C tools/assets build -o "${RUNNER_TEMP}/assets" .
+          "${RUNNER_TEMP}/assets" preview refs/images
           git add --force docs
           git -c user.name='github-actions[bot]' \
             -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
