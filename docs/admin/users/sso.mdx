@@ -24,7 +24,9 @@ SSO has two parts, both set up from your workspace's [Security page](https://app
   ![Security Page With SSO Active](https://assets.mirurobotics.com/docs/images/users/sso/security-page-active.png)
 </Frame>
 
-Once the connection is active, everyone with an email on a verified domain signs in through your IdP. Email codes and Google or Microsoft sign-in stop working for them. Your IdP decides who gets in: only people you assign to the Miru app in your IdP can sign in.
+Once the connection to your IdP is active, all users with an email on a verified domain sign in through your IdP. All other sign-in methods (Google, email, etc.) stop working.
+
+Your IdP decides who can sign in to Miru and who can't. Be sure to configure your IdP to allow only the individuals who need access to Miru. Individuals who don't yet exist in Miru still get access: they are provisioned automatically the first time they sign in, via [just-in-time provisioning](#new-members).
 
 Members whose email is outside your verified domains keep signing in as before. To block them from your workspace, turn on [Require SSO](#require-sso).
 
