@@ -18,13 +18,15 @@ Single sign-on (SSO) lets your team sign in to Miru through your company's ident
 SSO has two parts, both set up from your workspace's [Security page](https://app.mirurobotics.com/settings/security):
 
 - **A connection** links your workspace to your IdP; workspaces can only have one connection.
-- **Verified domains** are the email domains your company owns, such as `example.com`. You prove ownership by adding a DNS record.
+- **Verified domains** are the email domains your company owns (e.g. `example.com`).
 
 <Frame>
   ![Security Page With SSO Active](https://assets.mirurobotics.com/docs/images/users/sso/security-page-active.png)
 </Frame>
 
 Once the connection is active, everyone with an email on a verified domain signs in through your IdP. Email codes and Google or Microsoft sign-in stop working for them. Your IdP decides who gets in: only people you assign to the Miru app in your IdP can sign in.
+
+Members whose email is outside your verified domains keep signing in as before. To block them from your workspace, turn on [Require SSO](#require-sso).
 
 Each domain belongs to one Miru workspace: the first workspace to verify it. That workspace's IdP handles sign-in for everyone on the domain.
 
@@ -112,10 +114,10 @@ The **Other workspaces** list on the [Security page](https://app.mirurobotics.co
 Members on your verified domains already sign in through your IdP. **Require SSO** goes further: every member must sign in through your IdP, in the browser and when approving the CLI. While it's on:
 
 - Members whose email is outside your verified domains lose access to the workspace.
-- Invites can only go to emails on your verified domains.
+- Invites can only be sent to, and accepted by, emails on your verified domains.
 - Members who sign in another way are asked to sign in through your IdP.
 
-You can turn it on once the connection is active and at least one domain is verified.
+You can turn it on once the connection is active, at least one domain is verified, and your own email is on a verified domain.
 
 Before you do, check **Sign-in rules** on the Security page for members with emails outside your verified domains. They lose access as soon as you turn the setting on. To keep someone, verify their email's domain first.
 
