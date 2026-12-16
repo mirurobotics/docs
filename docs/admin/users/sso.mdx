@@ -5,7 +5,7 @@ title: "Single sign-on"
 import { Framed } from '/snippets/components/framed.jsx';
 import { OwnerBadge } from '/snippets/components/role-badges.jsx';
 
-<Framed background="https://assets.mirurobotics.com/docs/v04/images/users/background.jpeg" image="https://assets.mirurobotics.com/docs/v04/images/sso/header:page.png" borderWidth="24px 0 0 40px" innerRadius="8px 0 0 0" />
+<Framed background="https://assets.mirurobotics.com/docs/images/users/background.jpeg" image="https://assets.mirurobotics.com/docs/images/users/sso/header:page.png" borderWidth="24px 0 0 40px" innerRadius="8px 0 0 0" />
 
 Single sign-on (SSO) lets your team sign in to Miru through your company's identity provider (IdP), such as Okta, Microsoft Entra ID or Google Workspace. Miru supports any IdP that speaks SAML or OIDC.
 
@@ -20,12 +20,12 @@ SSO has two parts, both set up from your workspace's [Security page](https://app
 - **A connection** links your workspace to your IdP. A workspace has one connection.
 - **Verified domains** are the email domains your company owns, such as `example.com`. You prove ownership by adding a DNS record.
 
-Once the connection is active, everyone with an email on a verified domain signs in through your IdP. Email codes and Google, Microsoft or GitHub sign-in stop working for them. Your IdP decides who gets in: only people you assign to the Miru app in your IdP can sign in.
+Once the connection is active, everyone with an email on a verified domain signs in through your IdP. Email codes and Google or Microsoft sign-in stop working for them. Your IdP decides who gets in: only people you assign to the Miru app in your IdP can sign in.
 
 Each domain belongs to one Miru workspace: the first workspace to verify it. That workspace's IdP handles sign-in for everyone on the domain.
 
 <Frame>
-  ![Security Page With SSO Active](https://assets.mirurobotics.com/docs/v04/images/sso/security-page-active.png)
+  ![Security Page With SSO Active](https://assets.mirurobotics.com/docs/images/users/sso/security-page-active.png)
 </Frame>
 
 ## Set up SSO  <OwnerBadge />
@@ -34,10 +34,10 @@ Only the workspace owner can set up and change SSO. Other members see a read-onl
 
 ### Connect your identity provider
 
-To connect your IdP, navigate to the [Security page](https://app.mirurobotics.com/settings/security) and click **Set up SSO**.
+To connect your IdP, navigate to the [Security page](https://app.mirurobotics.com/settings/security) and click **Set up** under **Identity provider**.
 
 <Frame>
-  ![Set Up SSO Button](https://assets.mirurobotics.com/docs/v04/images/sso/setup-button.png)
+  ![Set Up Button](https://assets.mirurobotics.com/docs/images/users/sso/setup-button.png)
 </Frame>
 
 The Admin Portal opens. It is hosted by WorkOS, Miru's SSO provider. Select your IdP and follow its step-by-step instructions, which cover Okta, Microsoft Entra ID, Google Workspace and any other SAML or OIDC provider. Along the way, you will:
@@ -46,27 +46,19 @@ The Admin Portal opens. It is hosted by WorkOS, Miru's SSO provider. Select your
 2. Copy details between your IdP and the Admin Portal.
 3. Enter an IT contact email, who will be warned before your SAML certificate expires.
 
-<Frame>
-  ![Admin Portal IdP Selection](https://assets.mirurobotics.com/docs/v04/images/sso/admin-portal-select-idp.png)
-</Frame>
+Each Admin Portal link expires after five minutes. If yours expires, click **Set up** again for a new one.
 
-Each Admin Portal link expires after five minutes. If yours expires, click **Set up SSO** again for a new one.
-
-Once you finish, the connection shows as **Active** on the Security page.
+Once you finish, your IdP shows as **Connected** on the Security page.
 
 ### Verify your domain
 
-To verify an email domain, click **Add domain** on the [Security page](https://app.mirurobotics.com/settings/security).
+To verify an email domain, click **Add domain** under **Domains** on the [Security page](https://app.mirurobotics.com/settings/security).
 
 <Frame>
-  ![Add Domain Button](https://assets.mirurobotics.com/docs/v04/images/sso/add-domain-button.png)
+  ![Add Domain Button](https://assets.mirurobotics.com/docs/images/users/sso/add-domain-button.png)
 </Frame>
 
-The Admin Portal opens. Enter your domain, then add the TXT record it shows to your domain's DNS. Verification finishes once the record is visible, which can take a while depending on your DNS provider.
-
-<Frame>
-  ![Admin Portal DNS Record](https://assets.mirurobotics.com/docs/v04/images/sso/admin-portal-dns-record.png)
-</Frame>
+The Admin Portal opens. Enter your domain, then add the TXT record it shows to your domain's DNS. Verification finishes once the record is visible, which can take a while depending on your DNS provider. The domain then shows as **Verified**.
 
 Repeat for each email domain your team uses.
 
@@ -87,17 +79,17 @@ Members on a verified domain sign in from the [Miru sign-in page](https://app.mi
 Members can also open Miru from their IdP's app dashboard. The first time, Miru asks for their email.
 
 <Frame>
-  ![Sign In Through IdP](https://assets.mirurobotics.com/docs/v04/images/sso/sign-in.png)
+  ![Miru Sign-In Page](https://assets.mirurobotics.com/docs/images/users/sso/sign-in.png)
 </Frame>
 
 ### New members
 
-People on a verified domain don't need an invite. The first time they sign in through your IdP, they join your workspace as members with the **Role for new members**, viewer by default.
+People on a verified domain don't need an invite. The first time they sign in through your IdP, they join your workspace as members with your **Default roles**, Viewer by default.
 
-To change that role, navigate to the [Security page](https://app.mirurobotics.com/settings/security) and select a new **Role for new members**. It applies to people who join from then on. Existing members keep their roles.
+To change them, navigate to the [Security page](https://app.mirurobotics.com/settings/security) and pick roles under **Default roles**. They apply to people who join from then on. Existing members keep their roles.
 
 <Frame>
-  ![Role For New Members](https://assets.mirurobotics.com/docs/v04/images/sso/role-for-new-members.png)
+  ![Default Roles](https://assets.mirurobotics.com/docs/images/users/sso/default-roles.png)
 </Frame>
 
 Some people join another way:
@@ -109,32 +101,32 @@ Some people join another way:
 
 Some people on your verified domains may already use another Miru workspace. Their accounts stay where they are, and they still sign in through your IdP.
 
-The **Accounts in other workspaces** list on the [Security page](https://app.mirurobotics.com/settings/security) shows them by email. To bring someone into your workspace, [invite them](/admin/users/invites#send-an-invite).
+The **Other workspaces** list on the [Security page](https://app.mirurobotics.com/settings/security) shows them by email. To bring someone into your workspace, click **Invite** next to their email.
 
 <Frame>
-  ![Accounts In Other Workspaces](https://assets.mirurobotics.com/docs/v04/images/sso/accounts-in-other-workspaces.png)
+  ![Other Workspaces](https://assets.mirurobotics.com/docs/images/users/sso/other-workspaces.png)
 </Frame>
 
-## Require SSO for all members  <OwnerBadge />
+## Require SSO  <OwnerBadge />
 
-Members on your verified domains already sign in through your IdP. **Require SSO for all members** goes further: every member must sign in through your IdP. While it's on:
+Members on your verified domains already sign in through your IdP. **Require SSO** goes further: every member must sign in through your IdP, in the browser and when approving the CLI. While it's on:
 
 - Members whose email is outside your verified domains lose access to the workspace.
 - Invites can only go to emails on your verified domains.
-- Members who try another sign-in method see **Sign in with your company's SSO**.
+- Members who sign in another way are asked to sign in through your IdP.
 
 You can turn it on once the connection is active and at least one domain is verified.
 
-Before you do, check the Security page for members with emails outside your verified domains. They lose access as soon as you turn the setting on. To keep someone, verify their email's domain first.
+Before you do, check **Sign-in rules** on the Security page for members with emails outside your verified domains. They lose access as soon as you turn the setting on. To keep someone, verify their email's domain first.
 
 <Frame>
-  ![Members Outside Verified Domains](https://assets.mirurobotics.com/docs/v04/images/sso/members-outside-domains.png)
+  ![Members Outside Verified Domains](https://assets.mirurobotics.com/docs/images/users/sso/members-outside-domains.png)
 </Frame>
 
-To require SSO, navigate to the [Security page](https://app.mirurobotics.com/settings/security) and turn on **Require SSO for all members**.
+To require SSO, navigate to the [Security page](https://app.mirurobotics.com/settings/security), turn on **Require SSO** and confirm. Before you confirm, test signing in through your IdP yourself: you may need to sign in again.
 
 <Frame>
-  ![Require SSO Toggle](https://assets.mirurobotics.com/docs/v04/images/sso/require-sso-toggle.png)
+  ![Require SSO Confirmation](https://assets.mirurobotics.com/docs/images/users/sso/require-sso-confirm.png)
 </Frame>
 
 <Warning>
@@ -147,15 +139,11 @@ If the connection stops being active, for example because it was deleted in the 
 
 ## Manage your connection  <OwnerBadge />
 
-To change your IdP settings, navigate to the [Security page](https://app.mirurobotics.com/settings/security) and open the Admin Portal from the connection.
+To change your IdP settings, navigate to the [Security page](https://app.mirurobotics.com/settings/security) and click **Manage** next to your IdP. The Admin Portal opens.
 
 ### Renew a SAML certificate
 
-SAML certificates expire. Before yours does, WorkOS emails the IT contact you entered during setup. Once it expires, the Security page shows **Requires action** and sign-in through your IdP fails until you upload a new certificate in the Admin Portal.
-
-<Frame>
-  ![Expired SAML Certificate](https://assets.mirurobotics.com/docs/v04/images/sso/certificate-expired.png)
-</Frame>
+SAML certificates expire. Before yours does, WorkOS emails the IT contact you entered during setup. Once it expires, sign-in through your IdP fails until you upload a new certificate in the Admin Portal.
 
 ### Names and emails
 
