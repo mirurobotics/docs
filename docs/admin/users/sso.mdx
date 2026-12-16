@@ -29,7 +29,7 @@ SSO has two parts, both set up from your workspace's [Security page](https://app
 
 Once the connection to your IdP is active, all users with an email on a verified domain sign in through your IdP. All other sign-in methods (Google, email, etc.) stop working.
 
-Your IdP decides who can sign in to Miru and who can't. Be sure to configure your IdP to allow only the individuals who need access to Miru. Individuals who don't yet exist in Miru still get access: they are provisioned automatically the first time they sign in, via [just-in-time provisioning](#new-members).
+Your IdP decides who can sign in to Miru and who can't. Be sure to configure your IdP to allow only the individuals who need access to Miru. Individuals who don't yet exist in Miru still get access: they are provisioned automatically the first time they sign in, via [just-in-time provisioning](#just-in-time-provisioning).
 
 Members whose email is outside your verified domains keep signing in as before. To block them from your workspace, turn on [Require SSO](#require-sso).
 
@@ -65,15 +65,9 @@ The Admin Portal opens. Enter your domain, then add the TXT record it shows to y
 
 Repeat for each email domain your team uses.
 
-<Warning>
-  If another Miru workspace verified your domain first, that workspace keeps control of how your domain's people sign in. Contact [support@mirurobotics.com](mailto:support@mirurobotics.com) if this happens.
-</Warning>
-
 ### Assign people in your identity provider
 
 Only people assigned to the Miru app in your IdP can sign in. Assign everyone who needs Miru, including existing members whose email is on a verified domain: once the connection is active, they can only sign in through your IdP.
-
-Before you roll SSO out to everyone, assign yourself or a test user and sign in once to check the connection.
 
 ## Sign in with SSO
 
@@ -81,7 +75,7 @@ Members on a verified domain sign in from the [Miru sign-in page](https://app.mi
 
 Members can also open Miru from their IdP's app dashboard.
 
-### New members
+### Just-in-time provisioning
 
 People on a verified domain don't need an invite. The first time they sign in through your IdP, they join your workspace as members with your **Default roles**, Viewer by default.
 
@@ -90,11 +84,6 @@ To change them, navigate to the [Security page](https://app.mirurobotics.com/set
 <Frame>
   ![Default Roles](https://assets.mirurobotics.com/docs/images/users/sso/default-roles.png)
 </Frame>
-
-Some people join another way:
-
-- **Invited people** join the workspace that invited them, with the invite's role, even when another workspace sent it.
-- **Suspended members** can't rejoin by signing in. An admin can [invite them back](/admin/users/invites#send-an-invite).
 
 ### People in other workspaces
 
@@ -105,6 +94,8 @@ The **Other workspaces** list on the [Security page](https://app.mirurobotics.co
 <Frame>
   ![Other Workspaces](https://assets.mirurobotics.com/docs/images/users/sso/other-workspaces.png)
 </Frame>
+
+Invites work across workspaces: someone on your domain who accepts another workspace's invite joins that workspace with the invite's role.
 
 ## Require SSO  <OwnerBadge />
 
@@ -150,4 +141,4 @@ Miru keeps members' names and emails in sync with your IdP. When you change eith
 
 ### Remove access
 
-Removing someone from the Miru app in your IdP stops them from signing in again. To end their access right away, also [suspend them](/admin/users/manage#suspend-a-member) in Miru.
+Removing someone from the Miru app in your IdP stops them from signing in again. To end their access right away, also [suspend them](/admin/users/manage#suspend-a-member) in Miru. Suspended members can't rejoin by signing in through your IdP; to bring one back, [invite them](/admin/users/invites#send-an-invite).
