@@ -7,7 +7,7 @@ import { Framed } from '/snippets/components/framed.jsx';
 import { PlatformApiBadge, PlatformApiLink } from '/snippets/components/platform-api-link.jsx';
 import { OperatorBadge } from '/snippets/components/role-badges.jsx';
 
-<Framed background="https://assets.mirurobotics.com/docs/v04/images/releases/background.jpeg" image="https://assets.mirurobotics.com/docs/v04/images/releases/stage/header:page.png" borderWidth="30px 0 0 48px" innerRadius="8px 0 0 0" />
+<Framed background="https://assets.mirurobotics.com/docs/images/releases/background.jpeg" image="https://assets.mirurobotics.com/docs/images/releases/stage/header:page.png" borderWidth="30px 0 0 48px" innerRadius="8px 0 0 0" />
 
 ## Overview
 
@@ -32,13 +32,13 @@ To view a release's staging area, navigate to the
 and click into a release.
 
 <Frame>
-  ![Releases Page](https://assets.mirurobotics.com/docs/v04/images/releases/page.png)
+  ![Releases Page](https://assets.mirurobotics.com/docs/images/releases/page.png)
 </Frame>
 
 Then select the **Stage** tab at the top of the page.
 
 <Frame>
-  ![Staging Area Page](https://assets.mirurobotics.com/docs/v04/images/releases/stage/page.png)
+  ![Staging Area Page](https://assets.mirurobotics.com/docs/images/releases/stage/page.png)
 </Frame>
 
 ## Stage a deployment  <OperatorBadge />
@@ -57,14 +57,14 @@ To stage a deployment from the dashboard, click the **Stage** button in the top 
 staged deployments yet, click **Stage Deployment** in the empty state instead.
 
 <Frame>
-  ![](https://assets.mirurobotics.com/docs/v04/images/releases/stage/empty-staging.png)
+  ![](https://assets.mirurobotics.com/docs/images/releases/stage/empty-staging.png)
 </Frame>
 
 A dialog will appear listing the devices that can be staged for this release. Select the
 device you want to create a staged deployment for.
 
 <Frame>
-  ![](https://assets.mirurobotics.com/docs/v04/images/releases/stage/select-device.png)
+  ![](https://assets.mirurobotics.com/docs/images/releases/stage/select-device.png)
 </Frame>
 
 <Note>
@@ -78,14 +78,14 @@ device's current configurations when available. If the device does not have a cu
 deployment, the editor uses the release schema default values instead.
 
 <Frame>
-  ![](https://assets.mirurobotics.com/docs/v04/images/releases/stage/release-editor-tooltip.png)
+  ![](https://assets.mirurobotics.com/docs/images/releases/stage/release-editor-tooltip.png)
 </Frame>
 
 Review the configuration tabs and make any edits you want. When you are ready, click
 **Stage** in the editor panel.
 
 <Frame>
-  ![](https://assets.mirurobotics.com/docs/v04/images/releases/stage/stage-button.png)
+  ![](https://assets.mirurobotics.com/docs/images/releases/stage/stage-button.png)
 </Frame>
 
 A dialog will appear summarizing the files you changed (for example, `1 file modified`)
@@ -93,14 +93,14 @@ and asking for a description. Enter a description for the staged deployment, the
 **Stage**.
 
 <Frame>
-  ![](https://assets.mirurobotics.com/docs/v04/images/releases/stage/dialog-stage.png)
+  ![](https://assets.mirurobotics.com/docs/images/releases/stage/dialog-stage.png)
 </Frame>
 
 Miru will return you to the staging area, where the new staged deployment appears in the
 list for the selected device.
 
 <Frame>
-  ![](https://assets.mirurobotics.com/docs/v04/images/releases/stage/staged-deployment.png)
+  ![](https://assets.mirurobotics.com/docs/images/releases/stage/staged-deployment.png)
 </Frame>
 
 To stage a deployment programmatically, set the `target_status` field to `staged` when
@@ -116,14 +116,14 @@ To view a deployment in the staging area, select it from the list.
 A panel will open on the right of the page displaying the deployment's details.
 
 <Frame>
-  ![Staged Deployment Panel](https://assets.mirurobotics.com/docs/v04/images/deployments/staged-panel.png)
+  ![Staged Deployment Panel](https://assets.mirurobotics.com/docs/images/deployments/staged-panel.png)
 </Frame>
 
 To view the details of any config instances in the deployment, click into the config
 instance in the **Configurations** section of the panel.
 
 <Frame>
-  ![Staged Deployment Configurations](https://assets.mirurobotics.com/docs/v04/images/deployments/staged-panel:configurations.png)
+  ![Staged Deployment Configurations](https://assets.mirurobotics.com/docs/images/deployments/staged-panel:configurations.png)
 </Frame>
 
 The content tab contains the config instance's parameters, while the metadata tab
@@ -132,12 +132,12 @@ contains audit information—the author, creation date, description, etc.
 <Tabs>
   <Tab title="Content">
     <Frame>
-      ![Staged Deployment Content](https://assets.mirurobotics.com/docs/v04/images/config-instances/panel-content:staged.png)
+      ![Staged Deployment Content](https://assets.mirurobotics.com/docs/images/config-instances/panel-content:staged.png)
     </Frame>
   </Tab>
   <Tab title="Metadata">
     <Frame>
-      ![Staged Deployment Metadata](https://assets.mirurobotics.com/docs/v04/images/config-instances/panel-metadata:staged.png)
+      ![Staged Deployment Metadata](https://assets.mirurobotics.com/docs/images/config-instances/panel-metadata:staged.png)
     </Frame>
   </Tab>
 </Tabs>
@@ -157,14 +157,14 @@ To patch a deployment, click the ellipses (...) on the deployment to patch and s
 **Patch** from the dropdown.
 
 <Frame>
-    ![Patch Deployment Dropdown](https://assets.mirurobotics.com/docs/v04/images/releases/stage/patch-dropdown.png)
+    ![Patch Deployment Dropdown](https://assets.mirurobotics.com/docs/images/releases/stage/patch-dropdown.png)
 </Frame>
 
 The release editor will open with the selected deployment's configurations populated in
 each tab.
 
 <Frame>
-  ![Patch Deployment Editor](https://assets.mirurobotics.com/docs/v04/images/releases/stage/release-editor-patch.png)
+  ![Patch Deployment Editor](https://assets.mirurobotics.com/docs/images/releases/stage/release-editor-patch.png)
 </Frame>
 
 Review the configurations and make any desired edits. When you are ready, click
@@ -193,13 +193,13 @@ To archive a single deployment, click the ellipsis (...) on the deployment and s
 **Archive** from the dropdown.
 
 <Frame>
-  ![Staged Deployment Ellipses Dropdown](https://assets.mirurobotics.com/docs/v04/images/releases/stage/ellipses-dropdown:staged.png)
+  ![Staged Deployment Ellipses Dropdown](https://assets.mirurobotics.com/docs/images/releases/stage/ellipses-dropdown:staged.png)
 </Frame>
 
 A confirmation dialog will appear. Hit **Archive** to confirm.
 
 <Frame>
-  ![Archive Staged Deployment Dialog](https://assets.mirurobotics.com/docs/v04/images/releases/stage/archive-dialog:single.png)
+  ![Archive Staged Deployment Dialog](https://assets.mirurobotics.com/docs/images/releases/stage/archive-dialog:single.png)
 </Frame>
 
 **Multiple Deployments**
@@ -208,19 +208,19 @@ To archive multiple deployments, hover over the deployments you want to archive 
 select the checkbox in the far-left column.
 
 <Frame>
-  ![Select Deployments](https://assets.mirurobotics.com/docs/v04/images/releases/stage/select-devices.png)
+  ![Select Deployments](https://assets.mirurobotics.com/docs/images/releases/stage/select-devices.png)
 </Frame>
 
 At the bottom of the page, click **Archive** from the available bulk actions.
 
 <Frame>
-  ![Bulk Actions](https://assets.mirurobotics.com/docs/v04/images/releases/stage/bulk-actions.png)
+  ![Bulk Actions](https://assets.mirurobotics.com/docs/images/releases/stage/bulk-actions.png)
 </Frame>
 
 A confirmation dialog will appear. Hit **Archive** to confirm.
 
 <Frame>
-  ![Archive Bulk Deployments Dialog](https://assets.mirurobotics.com/docs/v04/images/releases/stage/archive-dialog:bulk.png)
+  ![Archive Bulk Deployments Dialog](https://assets.mirurobotics.com/docs/images/releases/stage/archive-dialog:bulk.png)
 </Frame>
 
 ## Deploy a deployment  <OperatorBadge />
@@ -237,19 +237,19 @@ To deploy one or more deployments, hover over the deployments you want to deploy
 select their checkboxes in the far-left column.
 
 <Frame>
-  ![Select Deployments](https://assets.mirurobotics.com/docs/v04/images/releases/stage/select-devices.png)
+  ![Select Deployments](https://assets.mirurobotics.com/docs/images/releases/stage/select-devices.png)
 </Frame>
 
 At the bottom of the page, click **Deploy** from the available bulk actions.
 
 <Frame>
-  ![Bulk Actions](https://assets.mirurobotics.com/docs/v04/images/releases/stage/bulk-actions.png)
+  ![Bulk Actions](https://assets.mirurobotics.com/docs/images/releases/stage/bulk-actions.png)
 </Frame>
 
 A confirmation dialog will appear. Hit **Deploy** to confirm.
 
 <Frame>
-  ![Deploy Bulk Deployments Dialog](https://assets.mirurobotics.com/docs/v04/images/releases/stage/deploy-dialog:bulk.png)
+  ![Deploy Bulk Deployments Dialog](https://assets.mirurobotics.com/docs/images/releases/stage/deploy-dialog:bulk.png)
 </Frame>
 
 ## Deployment drift
@@ -259,7 +259,7 @@ deployments staged for another release, we say the staged deployment has _drifte
 
 Consider the following example:
 
-![Deployment Drift](https://assets.mirurobotics.com/docs/v04/images/deployments/deployment-drift.png)
+![Deployment Drift](https://assets.mirurobotics.com/docs/images/deployments/deployment-drift.png)
 Our device is currently running deployment `DPL-Npfzv`, which adheres to release `v1.5`.
 Our device is about to be upgraded to release `v1.6` though, so we've staged deployment
 `DPL-Q4CeX` for the upcoming upgrade.
@@ -292,27 +292,27 @@ To review a deployment, click the ellipsis (...) on the deployment and select **
 from the dropdown.
 
 <Frame>
-  ![Drifted Deployment Ellipses Dropdown](https://assets.mirurobotics.com/docs/v04/images/releases/stage/ellipses-dropdown:drifted.png)
+  ![Drifted Deployment Ellipses Dropdown](https://assets.mirurobotics.com/docs/images/releases/stage/ellipses-dropdown:drifted.png)
 </Frame>
 
 A dialog will appear with a list of deployments that have been patched to the device
 since the last time the deployment was reviewed (or when it was initially staged).
 
 <Frame>
-  ![Review Deployments Dialog](https://assets.mirurobotics.com/docs/v04/images/releases/stage/review-dialog:deployments.png)
+  ![Review Deployments Dialog](https://assets.mirurobotics.com/docs/images/releases/stage/review-dialog:deployments.png)
 </Frame>
 
 Clicking a deployment opens the deployment details panel on the right side of the page.
 
 <Frame>
-  ![Review Deployment Panel](https://assets.mirurobotics.com/docs/v04/images/releases/stage/deployment-panel:deployed.png)
+  ![Review Deployment Panel](https://assets.mirurobotics.com/docs/images/releases/stage/deployment-panel:deployed.png)
 </Frame>
 
 Clicking a deployment's listed configuration opens that config instance's details panel,
 with the differences highlighted.
 
 <Frame>
-  ![Review Deployment Config Panel](https://assets.mirurobotics.com/docs/v04/images/releases/stage/config-panel.png)
+  ![Review Deployment Config Panel](https://assets.mirurobotics.com/docs/images/releases/stage/config-panel.png)
 </Frame>
 
 With the deployment's patches available for review, the dialog offers two options:
@@ -326,7 +326,7 @@ that have occurred. This will move the deployment to the `staged` state and allo
 be deployed.
 
 <Frame>
-  ![Review Restage Dialog](https://assets.mirurobotics.com/docs/v04/images/releases/stage/review-dialog:restage.png)
+  ![Review Restage Dialog](https://assets.mirurobotics.com/docs/images/releases/stage/review-dialog:restage.png)
 </Frame>
 
 **Archive**
@@ -337,7 +337,7 @@ the deployment from the staging area and moves it to the `archived` state. Archi
 deployments are available for historical reference but cannot be deployed.
 
 <Frame>
-  ![Review Archive Dialog](https://assets.mirurobotics.com/docs/v04/images/releases/stage/review-dialog:archive.png)
+  ![Review Archive Dialog](https://assets.mirurobotics.com/docs/images/releases/stage/review-dialog:archive.png)
 </Frame>
 
 To list the deployments that have been deployed to a device since a deployment was
