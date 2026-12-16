@@ -1,6 +1,7 @@
 package main
 
 import (
+	"maps"
 	"path"
 	"regexp"
 	"slices"
@@ -24,7 +25,16 @@ func assetKeys(text string) []string {
 }
 
 func contentType(key string) (string, bool) {
-	types := map[string]string{
+	mimeType, ok := mimeTypes()[strings.ToLower(path.Ext(key))]
+	return mimeType, ok
+}
+
+func supportedExtensions() string {
+	return strings.Join(slices.Sorted(maps.Keys(mimeTypes())), ", ")
+}
+
+func mimeTypes() map[string]string {
+	return map[string]string{
 		".png":  "image/png",
 		".jpg":  "image/jpeg",
 		".jpeg": "image/jpeg",
@@ -33,8 +43,6 @@ func contentType(key string) (string, bool) {
 		".svg":  "image/svg+xml",
 		".mp4":  "video/mp4",
 	}
-	mimeType, ok := types[strings.ToLower(path.Ext(key))]
-	return mimeType, ok
 }
 
 func rewriteStaged(text string, staged map[string]bool) string {

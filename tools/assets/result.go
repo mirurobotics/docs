@@ -30,8 +30,7 @@ func (r result) message() string {
 	case uploaded:
 		return "Published " + assetsURL + r.key
 	case unsupportedType:
-		return r.key + ": only .png, .jpg, .jpeg, .gif, .webp, .svg and .mp4 files" +
-			" can be published"
+		return r.key + ": only " + supportedExtensions() + " files can be published"
 	case alreadyPublished:
 		return assetsURL + r.key + " is already published and is never overwritten:" +
 			" put the new image on the images branch under a new name"
