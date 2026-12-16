@@ -20,9 +20,9 @@
 
 ## Images
 
-Pages show images from `https://assets.mirurobotics.com`. To add one, commit it under `assets/docs/` at the path it is served from: `assets/docs/v04/images/sso/setup.png` is served at `https://assets.mirurobotics.com/docs/v04/images/sso/setup.png`. Images are PNG, JPEG, GIF or WebP.
+Pages show images from `https://assets.mirurobotics.com`, and images are never committed to `main`. To add one to a PR on branch `<branch>`, reference its final URL in the page, such as `https://assets.mirurobotics.com/docs/v04/images/sso/setup.png`, and push the image at its path under that URL (`docs/v04/images/sso/setup.png`) to a branch named `images/<branch>` that holds only images (`git add --force`, since `images/` folders are ignored). Push it before the PR branch: the preview and the CI check read it on each PR push. Images are PNG, JPEG, GIF or WebP.
 
-Nothing is uploaded before review. The PR's Mintlify preview is built from a generated `preview/<branch>` branch that serves the new images from the repo, and the `Upload images` workflow uploads them on merge to `main`. Published images are never overwritten: to change one, add it under a new name. CI checks this on the PR.
+The PR's Mintlify preview is built from a generated `preview/<branch>` that serves those images from the repo. CI checks that each new URL is still free. On merge, the `Publish images` workflow uploads the images to R2 and deletes `images/<branch>`; closing the PR without merging deletes both branches. Published images are never overwritten: to change one, use a new name.
 
 ## Dependency audit
 

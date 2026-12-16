@@ -95,10 +95,16 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Check new images
+      - name: Check images
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
-        run: ./scripts/check-images.sh "${BASE_SHA}"
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          images=()
+          if git fetch --quiet origin "+refs/heads/images/${BRANCH}:refs/images" 2> /dev/null; then
+            images=(refs/images)
+          fi
+          ./scripts/check-images.sh "${BASE_SHA}" "${images[@]}"
 
   lint-custom-linter:
     needs: changes

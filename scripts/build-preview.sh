@@ -3,35 +3,36 @@ set -euo pipefail
 
 script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 repo_root="$(cd -- "${script_dir}/.." && pwd)"
+source "${script_dir}/lib/images.sh"
 
 usage() {
   cat <<USAGE
-Usage: $(basename "$0")
+Usage: $(basename "$0") <images>
 
-Rewrite this checkout so its Mintlify preview shows images that are not
-uploaded yet. Copies assets/docs/ to docs/assets/docs/, which Mintlify
-serves at /assets/docs/, and points every https://assets.mirurobotics.com/docs/
-URL under docs/ that has a file under assets/docs/ at that copy.
+Rewrite this checkout so its Mintlify preview shows the images on a PR's
+images branch, fetched as the ref <images>. Copies each image at
+docs/<path> on that branch to docs/assets/docs/<path>, which Mintlify
+serves at /assets/docs/<path>, and points every ${assets_url}/docs/<path>
+URL under docs/ at that copy.
 
 Only for preview branches: never commit the result to a pull request.
 USAGE
 }
 
-if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" || $# -ne 1 ]]; then
   usage
   exit 0
 fi
 
+images="$1"
+
 cd "${repo_root}"
 
-if [[ ! -d assets/docs ]]; then
-  echo "No images under assets/docs/."
-  exit 0
-fi
+while IFS= read -r key; do
+  mkdir -p "docs/assets/$(dirname -- "${key}")"
+  git show "${images}:${key}" > "docs/assets/${key}"
+done < <(branch_images "${images}")
 
-mkdir -p docs/assets
-cp -R assets/docs docs/assets/
-
-grep -rlIZ 'https://assets.mirurobotics.com/docs/' docs \
-  | xargs -0 -r perl -pi -e \
-    's{https://assets\.mirurobotics\.com/(docs/[^\s"'"'"'()<>]+)}{-f "assets/$1" ? "/assets/$1" : $&}ge'
+grep -rlIFZ "${assets_url}/docs/" docs \
+  | ASSETS_URL="${assets_url}" xargs -0 -r perl -pi -e \
+    's{\Q$ENV{ASSETS_URL}\E/(docs/[^\s"'"'"'()<>]+)}{-f "docs/assets/$1" ? "/assets/$1" : $&}ge'
