@@ -2,7 +2,7 @@
 // Format reference: https://containers.dev/implementors/json_reference/
 {
   "name": "docs",
-  "image": "mcr.microsoft.com/devcontainers/typescript-node:1-20-bookworm",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:1-22-bookworm",
   "features": {
     "ghcr.io/devcontainers/features/github-cli:1": {},
     // tools/lint is a Go module (go 1.25.3) and scripts/preflight.sh runs it.
