@@ -88,7 +88,7 @@ jobs:
             git checkout --quiet --detach refs/base-images
             git -c user.name='github-actions[bot]' \
               -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-              merge --quiet --no-edit --allow-unrelated-histories refs/images
+              merge --quiet --no-edit --allow-unrelated-histories -X theirs refs/images
           else
             git checkout --quiet --detach refs/images
           fi
