@@ -2,7 +2,7 @@
 // Format reference: https://containers.dev/implementors/json_reference/
 {
   "name": "docs",
-  "image": "mcr.microsoft.com/devcontainers/typescript-node:1-20-bookworm",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:1-22-bookworm",
   "features": {
     "ghcr.io/devcontainers/features/github-cli:1": {},
     // Must satisfy the go directive in tools/lint/go.mod (run by scripts/preflight.sh).
