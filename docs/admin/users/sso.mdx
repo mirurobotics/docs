@@ -5,7 +5,7 @@ title: "Single sign-on"
 import { Framed } from '/snippets/components/framed.jsx';
 import { OwnerBadge } from '/snippets/components/role-badges.jsx';
 
-<Framed background="https://assets.mirurobotics.com/docs/images/users/background.jpeg" image="https://assets.mirurobotics.com/docs/images/users/sso/header:page.png" borderWidth="24px 0 0 40px" innerRadius="8px 0 0 0" />
+<Framed background="https://assets.mirurobotics.com/docs/images/users/background.jpeg" image="https://assets.mirurobotics.com/docs/images/users/sso/header:page.v2.png" borderWidth="24px 0 0 40px" innerRadius="8px 0 0 0" />
 
 Single sign-on (SSO) lets your team sign in to Miru through your company's identity provider (IdP), such as Okta, Microsoft Entra ID or Google Workspace. Miru supports any IdP that speaks SAML or OIDC.
 
@@ -15,7 +15,7 @@ Single sign-on (SSO) lets your team sign in to Miru through your company's ident
 
 ## How SSO works
 
-SSO has two parts, both set up from your workspace's [Security page](https://app.mirurobotics.com/settings/security):
+SSO has two parts, both set up from your workspace's [Authentication page](https://app.mirurobotics.com/settings/authentication):
 
 - **A connection** links your workspace to your IdP.
   - Workspaces can only have one connection.
@@ -24,7 +24,7 @@ SSO has two parts, both set up from your workspace's [Security page](https://app
   - Once a workspace claims a domain, it cannot be used in any other workspace.
 
 <Frame>
-  ![Security Page With SSO Active](https://assets.mirurobotics.com/docs/images/users/sso/security-page-active.png)
+  ![Authentication Page With SSO Active](https://assets.mirurobotics.com/docs/images/users/sso/authentication-page-active.png)
 </Frame>
 
 Once the connection to your IdP is active, all users with an email on a verified domain sign in through your IdP. All other sign-in methods (Google, email, etc.) stop working.
@@ -35,11 +35,11 @@ Members whose email addresses are outside your verified domains can still sign i
 
 ## Set up SSO  <OwnerBadge />
 
-Only the workspace owner can set up and change SSO. Other members see a read-only summary on the Security page.
+Only the workspace owner can set up and change SSO. Other members see a read-only summary on the Authentication page.
 
 ### Connect your identity provider
 
-To connect your IdP, navigate to the [Security page](https://app.mirurobotics.com/settings/security) and click **Set up** under **Identity provider**.
+To connect your IdP, navigate to the [Authentication page](https://app.mirurobotics.com/settings/authentication) and click **Set up** under **Identity provider**.
 
 <Frame>
   ![Set Up Button](https://assets.mirurobotics.com/docs/images/users/sso/setup-button.png)
@@ -51,14 +51,14 @@ The Admin Portal opens. Select your IdP and follow its step-by-step instructions
 2. Copy details between your IdP and the Admin Portal.
 3. Enter an IT contact email, who will be warned before your SAML certificate expires.
 
-Once you finish, your IdP shows as **Active** on the Security page.
+Once you finish, your IdP shows as **Active** on the Authentication page.
 
 ### Verify your domain
 
-To verify an email domain, click **Add domain** under **Domains** on the [Security page](https://app.mirurobotics.com/settings/security).
+To verify an email domain, click **Add domain** under **Domains** on the [Authentication page](https://app.mirurobotics.com/settings/authentication).
 
 <Frame>
-  ![Add Domain Button](https://assets.mirurobotics.com/docs/images/users/sso/add-domain-button.png)
+  ![Add Domain Button](https://assets.mirurobotics.com/docs/images/users/sso/add-domain-button.v2.png)
 </Frame>
 
 The Admin Portal opens. Enter your domain, then add the TXT record it shows to your domain's DNS. Verification finishes once the record is visible, which can take a while depending on your DNS provider. The domain then shows as **Verified**.
@@ -73,17 +73,17 @@ Members on a verified domain sign in from the [sign-in page](https://app.mirurob
 
 People on a verified domain don't need an invite. The first time they sign in through your IdP, they join your workspace as members with your **Default roles** (Viewer by default).
 
-To change the default roles, navigate to the [Security page](https://app.mirurobotics.com/settings/security) and pick roles under **Default roles**. Anyone who joins via just-in-time provisioning then receives these roles. Existing members keep their roles.
+To change the default roles, navigate to the [Authentication page](https://app.mirurobotics.com/settings/authentication) and pick roles under **Default roles**. Anyone who joins via just-in-time provisioning then receives these roles. Existing members keep their roles.
 
 <Frame>
-  ![Default Roles](https://assets.mirurobotics.com/docs/images/users/sso/default-roles.png)
+  ![Default Roles](https://assets.mirurobotics.com/docs/images/users/sso/default-roles.v2.png)
 </Frame>
 
 ### People in other workspaces
 
 Some people on your verified domains may already use another Miru workspace. Their accounts stay where they are but are required to sign in through your IdP.
 
-The **Other workspaces** list on the [Security page](https://app.mirurobotics.com/settings/security) enumerates these users by email. To bring someone into your workspace, click **Invite** next to their email.
+The **Other workspaces** list on the [Authentication page](https://app.mirurobotics.com/settings/authentication) enumerates these users by email. To bring someone into your workspace, click **Invite** next to their email.
 
 <Frame>
   ![Other Workspaces](https://assets.mirurobotics.com/docs/images/users/sso/other-workspaces.png)
@@ -102,15 +102,15 @@ Require SSO can be turned on once the connection to your IdP is active and at le
 
 ### Enable
 
-To require SSO, navigate to the [Security page](https://app.mirurobotics.com/settings/security) and click **Enable** next to **Require SSO** under **Sign-in rules**.
+To require SSO, navigate to the [Authentication page](https://app.mirurobotics.com/settings/authentication) and turn on **Require SSO** under **Sign-in rules**.
 
 <Frame>
-  ![Require SSO Enable Button](https://assets.mirurobotics.com/docs/images/users/sso/require-sso-enable.png)
+  ![Require SSO Toggle](https://assets.mirurobotics.com/docs/images/users/sso/require-sso-enable.v2.png)
 </Frame>
 
 ## Manage your connection  <OwnerBadge />
 
-To change your IdP settings, navigate to the [Security page](https://app.mirurobotics.com/settings/security) and click **Manage** next to your IdP. The Admin Portal opens.
+To change your IdP settings, navigate to the [Authentication page](https://app.mirurobotics.com/settings/authentication) and click **Manage** next to your IdP. The Admin Portal opens.
 
 ### Renew a SAML certificate
 
