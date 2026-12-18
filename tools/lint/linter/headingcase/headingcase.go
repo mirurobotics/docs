@@ -102,6 +102,8 @@ func allowlist() map[string]struct{} {
 		"S3":      {},
 		"ARN":     {},
 		"SigV4":   {},
+		"SSO":     {},
+		"SAML":    {},
 
 		"Miru":    {},
 		"GitHub":  {},
