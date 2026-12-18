@@ -24,6 +24,8 @@ Pages show images from `https://assets.mirurobotics.com`, and images are never c
 
 The PR's Mintlify preview is built from a generated `preview/<branch>` that serves those images from the repo. CI checks that each new URL is still free and that a line the PR adds uses each staged image. When the PR closes, both branches are deleted, and if it merged, the `Publish images` workflow first uploads the images to R2. Published images are never overwritten: to change one, add a version to its name, such as `setup.v2.png`.
 
+A PR into another PR's branch works the same way. When it merges, its images branch is merged into the base PR's images branch. The base PR's checks start on that merge too, often before the images move, so re-run its `check-images` and Preview runs if they report missing images.
+
 ## Dependency audit
 
 CI runs `./scripts/audit.sh` (`pnpm audit`). It covers the packages in `pnpm-lock.yaml`: `cspell`, the ESLint and MDX lint tooling, and the `mint` CLI's install-time dependencies. Since `mint` 4.3, the CLI bundles or fetches its preview and validation tooling at runtime, so the audit and `pnpm.overrides` no longer reach it. Fix advisories with `pnpm.overrides` in `package.json`. Ignore an advisory in `pnpm.auditConfig.ignoreCves` (or `ignoreGhsas` when it has no CVE) only when no patched release exists that its dependents can use, and record it below.
