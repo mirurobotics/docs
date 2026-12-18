@@ -60,6 +60,42 @@ jobs:
         if: steps.images.outputs.ref != ''
         run: gh api --method DELETE "repos/${REPO}/git/refs/heads/${BRANCH}"
 
+  stack:
+    name: Move the images to the base branch
+    if: >-
+      github.event.pull_request.merged &&
+      github.event.pull_request.base.ref != github.event.repository.default_branch &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest # standard GitHub-hosted runners are free in public repos
+    timeout-minutes: 5
+    env:
+      BRANCH: images/${{ github.head_ref }}
+      BASE_BRANCH: images/${{ github.base_ref }}
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+
+    steps:
+      - name: Check out main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Merge the images branch into the base's
+        run: |
+          git fetch --quiet origin "+refs/heads/${BRANCH}:refs/images" 2> /dev/null || exit 0
+          if git fetch --quiet origin "+refs/heads/${BASE_BRANCH}:refs/base-images" 2> /dev/null; then
+            git checkout --quiet --detach refs/base-images
+            git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              merge --quiet --no-edit --allow-unrelated-histories refs/images
+          else
+            git checkout --quiet --detach refs/images
+          fi
+          git push --quiet "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" \
+            "HEAD:refs/heads/${BASE_BRANCH}"
+          gh api --method DELETE "repos/${REPO}/git/refs/heads/${BRANCH}"
+
   discard:
     name: Delete the images branch
     if: >-
