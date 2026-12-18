@@ -68,8 +68,6 @@ jobs:
       github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest # standard GitHub-hosted runners are free in public repos
     timeout-minutes: 5
-    concurrency:
-      group: images-stack-${{ github.base_ref }}
     env:
       BRANCH: images/${{ github.head_ref }}
       BASE_BRANCH: images/${{ github.base_ref }}
@@ -82,16 +80,22 @@ jobs:
           git init --quiet
           git remote add origin "https://github.com/${REPO}.git"
           git fetch --quiet origin "+refs/heads/${BRANCH}:refs/images" 2> /dev/null || exit 0
-          if git fetch --quiet origin "+refs/heads/${BASE_BRANCH}:refs/base-images" 2> /dev/null; then
-            git checkout --quiet --detach refs/base-images
-            git -c user.name='github-actions[bot]' \
-              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-              merge --quiet --no-edit --allow-unrelated-histories -X theirs refs/images
-          else
-            git checkout --quiet --detach refs/images
-          fi
-          git push --quiet "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" \
-            "HEAD:refs/heads/${BASE_BRANCH}"
+          for attempt in 1 2 3 4 5; do
+            if git fetch --quiet origin "+refs/heads/${BASE_BRANCH}:refs/base-images" 2> /dev/null; then
+              git checkout --quiet --force --detach refs/base-images
+              git -c user.name='github-actions[bot]' \
+                -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+                merge --quiet --no-edit --allow-unrelated-histories -X theirs refs/images
+            else
+              git checkout --quiet --force --detach refs/images
+            fi
+            if git push --quiet "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" \
+              "HEAD:refs/heads/${BASE_BRANCH}"; then
+              break
+            fi
+            [ "${attempt}" -lt 5 ] || exit 1
+            sleep $((attempt * 5))
+          done
           gh api --method DELETE "repos/${REPO}/git/refs/heads/${BRANCH}"
 
   discard:
