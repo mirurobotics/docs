@@ -24,7 +24,7 @@ Pages show images from `https://assets.mirurobotics.com`, and images are never c
 
 The PR's Mintlify preview is built from a generated `preview/<branch>` that serves those images from the repo. CI checks that each new URL is still free and that a line the PR adds uses each staged image. When the PR closes, both branches are deleted, and if it merged, the `Publish images` workflow first uploads the images to R2. Published images are never overwritten: to change one, add a version to its name, such as `setup.v2.png`.
 
-A PR into another PR's branch works the same way. When it merges, its images branch is merged into the base PR's images branch, which the base PR's checks then read.
+A PR into another PR's branch works the same way. When it merges, its images branch is merged into the base PR's images branch. The base PR's checks start on that merge too, often before the images move, so re-run its `check-images` and Preview runs if they report missing images.
 
 ## Dependency audit
 
