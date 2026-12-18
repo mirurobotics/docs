@@ -5,9 +5,9 @@
   "image": "mcr.microsoft.com/devcontainers/typescript-node:1-22-bookworm",
   "features": {
     "ghcr.io/devcontainers/features/github-cli:1": {},
-    // tools/lint is a Go module (go 1.25.3) and scripts/preflight.sh runs it.
+    // Must satisfy the go directive in tools/lint/go.mod (run by scripts/preflight.sh).
     "ghcr.io/devcontainers/features/go:1": {
-      "version": "1.25"
+      "version": "1.26"
     }
   },
   // Mintlify dev server plus the Go lint tool; no compilation of consequence.
