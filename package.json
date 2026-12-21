@@ -12,7 +12,7 @@
     "cspell": "10.7.0",
     "eslint": "10.17.0",
     "eslint-plugin-mdx": "3.10.2",
-    "mint": "4.3.171"
+    "mint": "4.3.191"
   },
   "pnpm": {
     "overrides": {
