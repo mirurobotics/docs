@@ -1,5 +1,6 @@
 lint:
   paths: .
   exclude: tempdir
-covgate:
+covgate: &covgate
   src-prefix: .
+covratchet: *covgate
