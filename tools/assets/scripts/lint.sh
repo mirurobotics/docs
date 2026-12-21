@@ -7,7 +7,7 @@ Usage: LINT_FIX=0 ./tools/assets/scripts/lint.sh
 
 Runs gotools (custom linter + gofumpt + golangci-lint + deadcode)
 against docs/tools/assets/, excluding the tempdir rule. Set LINT_FIX=0
-to run in check-only mode (for CI and preflight); omit or set
+to run in check-only mode (for CI); omit or set
 LINT_FIX=1 for auto-fix mode (default for local runs).
 EOF
 }
