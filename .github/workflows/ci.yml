@@ -16,26 +16,6 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  changes:
-    runs-on: ubuntu-latest # standard GitHub-hosted runners are free in public repos
-    permissions:
-      contents: read
-      pull-requests: read
-    outputs:
-      custom-linter: ${{ github.event_name != 'pull_request' || steps.filter.outputs.custom-linter == 'true' }}
-      assets-tool: ${{ github.event_name != 'pull_request' || steps.filter.outputs.assets-tool == 'true' }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
-        id: filter
-        if: github.event_name == 'pull_request'
-        with:
-          filters: |
-            custom-linter:
-              - 'tools/lint/**'
-            assets-tool:
-              - 'tools/assets/**'
-
   lint:
     runs-on: ubuntu-latest # standard GitHub-hosted runners are free in public repos
 
@@ -119,88 +99,36 @@ jobs:
           "${RUNNER_TEMP}/assets" check "${BASE_SHA}" "${images[@]}"
 
   lint-custom-linter:
-    needs: changes
-    # Gate steps, not the job, so this required check always reports a result.
-    timeout-minutes: 10
-    runs-on: ubuntu-latest # standard GitHub-hosted runners are free in public repos
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Set up Go
-        if: needs.changes.outputs.custom-linter == 'true'
-        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-        with:
-          go-version-file: tools/lint/go.mod
-          cache-dependency-path: tools/lint/go.sum
-
-      - name: Run Go lint on tools/lint
-        if: needs.changes.outputs.custom-linter == 'true'
-        env:
-          LINT_FIX: "0"
-        run: ./tools/lint/scripts/lint.sh
+    permissions:
+      contents: read
+    uses: mirurobotics/workflows/.github/workflows/go-lint.yml@b3f34cf4d1a38300546f9b56b42a8a4fdb3a63ca
+    with:
+      runs-on: ubuntu-latest
+      working-directory: tools/lint
 
   test-custom-linter:
-    needs: changes
-    # Gate steps, not the job, so this required check always reports a result.
-    timeout-minutes: 10
-    runs-on: ubuntu-latest # standard GitHub-hosted runners are free in public repos
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Set up Go
-        if: needs.changes.outputs.custom-linter == 'true'
-        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-        with:
-          go-version-file: tools/lint/go.mod
-          cache-dependency-path: tools/lint/go.sum
-
-      - name: Run coverage gate for tools/lint
-        if: needs.changes.outputs.custom-linter == 'true'
-        run: ./tools/lint/scripts/covgate.sh
+    permissions:
+      contents: read
+    uses: mirurobotics/workflows/.github/workflows/go-test.yml@b3f34cf4d1a38300546f9b56b42a8a4fdb3a63ca
+    with:
+      runs-on: ubuntu-latest
+      working-directory: tools/lint
 
   lint-assets-tool:
-    needs: changes
-    # Gate steps, not the job, so this required check always reports a result.
-    timeout-minutes: 10
-    runs-on: ubuntu-latest # standard GitHub-hosted runners are free in public repos
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Set up Go
-        if: needs.changes.outputs.assets-tool == 'true'
-        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-        with:
-          go-version-file: tools/assets/go.mod
-          cache-dependency-path: tools/assets/go.sum
-
-      - name: Run Go lint on tools/assets
-        if: needs.changes.outputs.assets-tool == 'true'
-        env:
-          LINT_FIX: "0"
-        run: ./tools/assets/scripts/lint.sh
+    permissions:
+      contents: read
+    uses: mirurobotics/workflows/.github/workflows/go-lint.yml@b3f34cf4d1a38300546f9b56b42a8a4fdb3a63ca
+    with:
+      runs-on: ubuntu-latest
+      working-directory: tools/assets
 
   test-assets-tool:
-    needs: changes
-    # Gate steps, not the job, so this required check always reports a result.
-    timeout-minutes: 10
-    runs-on: ubuntu-latest # standard GitHub-hosted runners are free in public repos
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Set up Go
-        if: needs.changes.outputs.assets-tool == 'true'
-        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-        with:
-          go-version-file: tools/assets/go.mod
-          cache-dependency-path: tools/assets/go.sum
-
-      - name: Run coverage gate for tools/assets
-        if: needs.changes.outputs.assets-tool == 'true'
-        run: ./tools/assets/scripts/covgate.sh
+    permissions:
+      contents: read
+    uses: mirurobotics/workflows/.github/workflows/go-test.yml@b3f34cf4d1a38300546f9b56b42a8a4fdb3a63ca
+    with:
+      runs-on: ubuntu-latest
+      working-directory: tools/assets
 
   python-lint:
     permissions:
