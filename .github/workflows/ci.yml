@@ -101,28 +101,28 @@ jobs:
   lint-custom-linter:
     permissions:
       contents: read
-    uses: mirurobotics/workflows/.github/workflows/go-lint.yml@c3a3df305cdbe8dc3851c23fb061ca9fceab236f
+    uses: mirurobotics/workflows/.github/workflows/go-lint.yml@b3f34cf4d1a38300546f9b56b42a8a4fdb3a63ca
     with:
       working-directory: tools/lint
 
   test-custom-linter:
     permissions:
       contents: read
-    uses: mirurobotics/workflows/.github/workflows/go-test.yml@c3a3df305cdbe8dc3851c23fb061ca9fceab236f
+    uses: mirurobotics/workflows/.github/workflows/go-test.yml@b3f34cf4d1a38300546f9b56b42a8a4fdb3a63ca
     with:
       working-directory: tools/lint
 
   lint-assets-tool:
     permissions:
       contents: read
-    uses: mirurobotics/workflows/.github/workflows/go-lint.yml@c3a3df305cdbe8dc3851c23fb061ca9fceab236f
+    uses: mirurobotics/workflows/.github/workflows/go-lint.yml@b3f34cf4d1a38300546f9b56b42a8a4fdb3a63ca
     with:
       working-directory: tools/assets
 
   test-assets-tool:
     permissions:
       contents: read
-    uses: mirurobotics/workflows/.github/workflows/go-test.yml@c3a3df305cdbe8dc3851c23fb061ca9fceab236f
+    uses: mirurobotics/workflows/.github/workflows/go-test.yml@b3f34cf4d1a38300546f9b56b42a8a4fdb3a63ca
     with:
       working-directory: tools/assets
 
