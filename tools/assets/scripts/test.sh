@@ -2,7 +2,7 @@
 set -euo pipefail
 
 usage() {
-	cat <<'EOF'
+    cat <<'EOF'
 Usage: ./tools/assets/scripts/test.sh [-- extra args]
 
 Runs Go tests for docs/tools/assets/ via go tool miru test.
@@ -11,10 +11,10 @@ EOF
 }
 
 case "${1:-}" in
-	-h|--help)
-		usage
-		exit 0
-		;;
+    -h | --help)
+        usage
+        exit 0
+        ;;
 esac
 
 script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"

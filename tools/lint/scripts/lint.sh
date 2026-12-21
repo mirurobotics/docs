@@ -2,7 +2,7 @@
 set -euo pipefail
 
 usage() {
-	cat <<'EOF'
+    cat <<'EOF'
 Usage: LINT_FIX=0 ./tools/lint/scripts/lint.sh
 
 Runs gotools (custom linter + gofumpt + golangci-lint + deadcode)
@@ -13,10 +13,10 @@ EOF
 }
 
 case "${1:-}" in
-	-h|--help)
-		usage
-		exit 0
-		;;
+    -h | --help)
+        usage
+        exit 0
+        ;;
 esac
 
 script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
@@ -24,7 +24,7 @@ lint_dir="$(cd -- "${script_dir}/.." && pwd)"
 
 FIX="--fix"
 if [ "${LINT_FIX:-1}" = "0" ]; then
-	FIX="--fix=false"
+    FIX="--fix=false"
 fi
 
 cd "${lint_dir}"

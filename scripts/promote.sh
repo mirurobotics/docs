@@ -6,7 +6,7 @@ script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 repo_root="$(cd -- "${script_dir}/.." && pwd)"
 
 usage() {
-  cat <<EOF
+    cat <<EOF
 Usage: $(basename "$0") <ref> <environment>
 
 Promote a git ref to a target environment branch.
@@ -29,13 +29,13 @@ EOF
 }
 
 if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
-  usage
-  exit 0
+    usage
+    exit 0
 fi
 
 if [[ $# -ne 2 ]]; then
-  usage >&2
-  exit 1
+    usage >&2
+    exit 1
 fi
 
 ref="$1"
@@ -43,9 +43,9 @@ environment="$2"
 
 # Write a key=value pair to $GITHUB_OUTPUT if the variable is set.
 gh_output() {
-  if [[ -n "${GITHUB_OUTPUT:-}" ]]; then
-    echo "$1" >> "$GITHUB_OUTPUT"
-  fi
+    if [[ -n "${GITHUB_OUTPUT:-}" ]]; then
+        echo "$1" >>"$GITHUB_OUTPUT"
+    fi
 }
 
 cd "${repo_root}"
@@ -54,20 +54,20 @@ cd "${repo_root}"
 # 1. Resolve ref and verify it is reachable from main
 # ---------------------------------------------------------------------------
 if [[ ! "${ref}" =~ ^[A-Za-z0-9][A-Za-z0-9._/-]*$ ]]; then
-  echo "::error::Ref must be a tag, branch or commit SHA: letters, digits, '.', '_', '/' or '-', starting with a letter or digit."
-  exit 1
+    echo "::error::Ref must be a tag, branch or commit SHA: letters, digits, '.', '_', '/' or '-', starting with a letter or digit."
+    exit 1
 fi
 
 git fetch origin --tags --force
 
 if ! sha=$(git rev-parse --verify "${ref}^{commit}" 2>/dev/null); then
-  echo "::error::Could not resolve '${ref}' to a commit."
-  exit 1
+    echo "::error::Could not resolve '${ref}' to a commit."
+    exit 1
 fi
 
 if ! git merge-base --is-ancestor "$sha" origin/main; then
-  echo "::error::Commit ${sha} is not reachable from main. Only code merged to main can be promoted."
-  exit 1
+    echo "::error::Commit ${sha} is not reachable from main. Only code merged to main can be promoted."
+    exit 1
 fi
 
 echo "Resolved ${ref} → ${sha} (verified on main)"
@@ -78,46 +78,46 @@ gh_output "sha=${sha}"
 # ---------------------------------------------------------------------------
 target_sha=""
 if git ls-remote --exit-code --heads origin "${environment}" >/dev/null 2>&1; then
-  git fetch origin "${environment}:refs/remotes/origin/${environment}"
-  target_sha=$(git rev-parse "origin/${environment}")
+    git fetch origin "${environment}:refs/remotes/origin/${environment}"
+    target_sha=$(git rev-parse "origin/${environment}")
 fi
 
 if [[ "${target_sha}" == "${sha}" ]]; then
-  echo "Target ${environment} already at ${sha} — no-op."
-  gh_output "noop=true"
-  gh_output "target_sha=${target_sha}"
-  noop=true
+    echo "Target ${environment} already at ${sha} — no-op."
+    gh_output "noop=true"
+    gh_output "target_sha=${target_sha}"
+    noop=true
 else
-  gh_output "noop=false"
-  gh_output "target_sha=${target_sha}"
-  noop=false
+    gh_output "noop=false"
+    gh_output "target_sha=${target_sha}"
+    noop=false
 fi
 
 # ---------------------------------------------------------------------------
 # 3. Push to target branch (unless no-op)
 # ---------------------------------------------------------------------------
 if [[ "${noop}" != "true" ]]; then
-  if [[ -n "${target_sha}" ]]; then
-    git push --force-with-lease="refs/heads/${environment}:${target_sha}" \
-      origin "${sha}:refs/heads/${environment}"
-  else
-    git push origin "${sha}:refs/heads/${environment}"
-  fi
+    if [[ -n "${target_sha}" ]]; then
+        git push --force-with-lease="refs/heads/${environment}:${target_sha}" \
+            origin "${sha}:refs/heads/${environment}"
+    else
+        git push origin "${sha}:refs/heads/${environment}"
+    fi
 fi
 
 # ---------------------------------------------------------------------------
 # 4. Summary
 # ---------------------------------------------------------------------------
 if [[ -n "${GITHUB_STEP_SUMMARY:-}" ]]; then
-  {
-    echo "### Promote ${ref} → ${environment}"
-    echo ""
-    echo "- **Ref:** \`${ref}\` → \`${sha}\`"
-    echo "- **Previous ${environment} SHA:** \`${target_sha:-"(none — first promote)"}\`"
-    if [[ "${noop}" == "true" ]]; then
-      echo "- **Result:** no-op"
-    else
-      echo "- **Result:** promoted"
-    fi
-  } >> "$GITHUB_STEP_SUMMARY"
+    {
+        echo "### Promote ${ref} → ${environment}"
+        echo ""
+        echo "- **Ref:** \`${ref}\` → \`${sha}\`"
+        echo "- **Previous ${environment} SHA:** \`${target_sha:-"(none — first promote)"}\`"
+        if [[ "${noop}" == "true" ]]; then
+            echo "- **Result:** no-op"
+        else
+            echo "- **Result:** promoted"
+        fi
+    } >>"$GITHUB_STEP_SUMMARY"
 fi
