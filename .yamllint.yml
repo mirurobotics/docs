@@ -1,0 +1,16 @@
+extends: default
+ignore: |
+  docs/references/
+  node_modules/
+  pnpm-lock.yaml
+  tests/lint-fixtures/
+rules:
+  document-start:
+    present: false
+  line-length:
+    level: warning
+    allow-non-breakable-inline-mappings: true
+  truthy:
+    check-keys: false
+  comments:
+    min-spaces-from-content: 1
