@@ -9,11 +9,11 @@ pnpm run test:lint
 echo ""
 
 echo "=== Go Lint (tools/lint) ==="
-LINT_FIX=0 ./tools/lint/scripts/lint.sh
+go -C tools/lint tool miru lint --fix=false
 echo ""
 
 echo "=== Go Coverage (tools/lint) ==="
-./tools/lint/scripts/covgate.sh
+go -C tools/lint tool miru covgate
 echo ""
 
 echo "=== Lint ==="

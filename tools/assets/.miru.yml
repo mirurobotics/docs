@@ -1,0 +1,5 @@
+lint:
+  paths: .
+  exclude: tempdir
+covgate:
+  src-prefix: .
