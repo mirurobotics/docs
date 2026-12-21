@@ -36,6 +36,7 @@ if [ ! -d ".venv" ]; then
 	echo "Creating virtual environment..."
 	python3 -m venv .venv
 fi
+# shellcheck source=/dev/null
 . .venv/bin/activate
 
 # ensure python3 and pyyaml are installed

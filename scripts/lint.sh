@@ -79,8 +79,8 @@ pnpm exec cspell lint --no-progress --config "${cspell_config}" "${spell_targets
 
 echo "== OpenAPI =="
 for spec in "${openapi_targets[@]}"; do
-  echo "Checking ${spec#${repo_root}/}"
-  pnpm exec mint openapi-check "${spec#${repo_root}/}"
+  echo "Checking ${spec#"${repo_root}"/}"
+  pnpm exec mint openapi-check "${spec#"${repo_root}"/}"
 done
 
 echo "All documentation lint checks passed."
