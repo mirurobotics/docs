@@ -103,6 +103,7 @@ jobs:
       contents: read
     uses: mirurobotics/workflows/.github/workflows/go-lint.yml@b3f34cf4d1a38300546f9b56b42a8a4fdb3a63ca
     with:
+      runs-on: ubuntu-latest
       working-directory: tools/lint
 
   test-custom-linter:
@@ -110,6 +111,7 @@ jobs:
       contents: read
     uses: mirurobotics/workflows/.github/workflows/go-test.yml@b3f34cf4d1a38300546f9b56b42a8a4fdb3a63ca
     with:
+      runs-on: ubuntu-latest
       working-directory: tools/lint
 
   lint-assets-tool:
@@ -117,6 +119,7 @@ jobs:
       contents: read
     uses: mirurobotics/workflows/.github/workflows/go-lint.yml@b3f34cf4d1a38300546f9b56b42a8a4fdb3a63ca
     with:
+      runs-on: ubuntu-latest
       working-directory: tools/assets
 
   test-assets-tool:
@@ -124,6 +127,7 @@ jobs:
       contents: read
     uses: mirurobotics/workflows/.github/workflows/go-test.yml@b3f34cf4d1a38300546f9b56b42a8a4fdb3a63ca
     with:
+      runs-on: ubuntu-latest
       working-directory: tools/assets
 
   python-lint:
