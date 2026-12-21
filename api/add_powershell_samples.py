@@ -11,6 +11,15 @@ from urllib.parse import urlparse
 import yaml
 
 from output import write_line
+from spec import (
+    Operation,
+    code_presenter,
+    is_streaming,
+    operation_label,
+    operations,
+    read_spec,
+    write_spec,
+)
 
 LANG: Final = "powershell"
 LABEL: Final = "PowerShell (Windows)"
@@ -19,7 +28,6 @@ DISCOVERY_FILE: Final = '"$env:ProgramData\\Miru\\device-api\\device-api.json"'
 READ_DISCOVERY_FILE: Final = (
     f"$api = Get-Content -Raw {DISCOVERY_FILE} | ConvertFrom-Json; `"
 )
-METHODS: Final = ("get", "post", "put", "patch", "delete", "head", "options")
 
 
 def main() -> None:
@@ -39,16 +47,14 @@ def add_powershell_examples(spec_path: Path) -> None:
     """Add or replace the PowerShell example on every operation in the spec."""
     spec = load_spec(spec_path)
     version_path = api_version_path(spec, spec_path)
-    for path, path_item in spec["paths"].items():
-        if isinstance(path_item, dict):
-            add_path_examples(path, path_item, version_path)
-    write_spec(spec_path, spec)
+    for operation in operations(spec):
+        add_example(operation, version_path)
+    save_spec(spec_path, spec)
 
 
 def load_spec(spec_path: Path) -> dict[str, Any]:
     try:
-        with spec_path.open(encoding="utf-8") as file:
-            spec = yaml.safe_load(file)
+        spec = read_spec(spec_path)
     except (OSError, yaml.YAMLError) as err:
         write_line(f"❌ Error reading {spec_path}: {err}")
         sys.exit(1)
@@ -68,26 +74,18 @@ def api_version_path(spec: dict[str, Any], spec_path: Path) -> str:
     return urlparse(url).path.rstrip("/")
 
 
-def add_path_examples(path: str, path_item: dict[str, Any], version_path: str) -> None:
-    for method, operation in path_item.items():
-        if method in METHODS and isinstance(operation, dict):
-            add_example(path, method, operation, version_path)
-
-
-def add_example(
-    path: str, method: str, operation: dict[str, Any], version_path: str
-) -> None:
-    code_samples = operation.get("x-codeSamples")
+def add_example(operation: Operation, version_path: str) -> None:
+    code_samples = operation.body.get("x-codeSamples")
     if not isinstance(code_samples, list):
         code_samples = []
-        operation["x-codeSamples"] = code_samples
+        operation.body["x-codeSamples"] = code_samples
 
-    streaming = is_streaming_operation(operation)
+    streaming = is_streaming(operation.body)
     example = {
         "lang": LANG,
         "label": LABEL,
         "source": build_powershell_command(
-            path, method, version_path, streaming=streaming
+            operation.path, operation.method, version_path, streaming=streaming
         ),
     }
 
@@ -98,19 +96,10 @@ def add_example(
     ]
     if existing:
         code_samples[existing[0]] = example
-        write_line(f"✅ Updated PowerShell example for {method.upper()} {path}")
+        write_line(f"✅ Updated PowerShell example for {operation_label(operation)}")
     else:
         code_samples.insert(insert_index(code_samples), example)
-        write_line(f"✅ Added PowerShell example to {method.upper()} {path}")
-
-
-def is_streaming_operation(operation: dict[str, Any]) -> bool:
-    """Return True if the operation produces a text/event-stream response."""
-    for resp in operation.get("responses", {}).values():
-        content = resp.get("content", {}) if isinstance(resp, dict) else {}
-        if "text/event-stream" in content:
-            return True
-    return False
+        write_line(f"✅ Added PowerShell example to {operation_label(operation)}")
 
 
 def build_powershell_command(
@@ -144,27 +133,13 @@ def insert_index(code_samples: list[Any]) -> int:
     return 0
 
 
-def write_spec(spec_path: Path, spec: dict[str, Any]) -> None:
-    yaml.add_representer(str, str_presenter)
+def save_spec(spec_path: Path, spec: dict[str, Any]) -> None:
     try:
-        with spec_path.open("w", encoding="utf-8") as file:
-            yaml.dump(
-                spec,
-                file,
-                default_flow_style=False,
-                sort_keys=False,
-                allow_unicode=True,
-            )
+        write_spec(spec_path, spec, code_presenter)
     except OSError as err:
         write_line(f"❌ Error writing {spec_path}: {err}")
         sys.exit(1)
     write_line(f"\n✅ Updated file: {spec_path}")
-
-
-def str_presenter(dumper: yaml.Dumper, data: str) -> yaml.ScalarNode:
-    if "\n" in data or "\\" in data:
-        return dumper.represent_scalar("tag:yaml.org,2002:str", data, style="|")
-    return dumper.represent_scalar("tag:yaml.org,2002:str", data)
 
 
 if __name__ == "__main__":

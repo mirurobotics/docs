@@ -5,13 +5,20 @@ from __future__ import annotations
 
 import sys
 from pathlib import Path
-from typing import Any, Final
+from typing import Any
 
 import yaml
 
 from output import write_line
-
-METHODS: Final = ("get", "post", "put", "patch", "delete", "head", "options")
+from spec import (
+    Operation,
+    code_presenter,
+    is_streaming,
+    operation_label,
+    operations,
+    read_spec,
+    write_spec,
+)
 
 
 def main() -> None:
@@ -43,21 +50,19 @@ def add_curl_examples_to_spec(spec_path: Path) -> None:
         return
 
     base_url = server_url(spec, spec_path)
-    modified = False
-    for path, path_item in spec["paths"].items():
-        if isinstance(path_item, dict):
-            modified |= add_path_examples(path, path_item, base_url)
+    spec_operations = operations(spec)
+    for operation in spec_operations:
+        add_curl_example(operation, base_url)
 
-    if modified:
-        write_spec(spec_path, spec)
+    if spec_operations:
+        save_spec(spec_path, spec)
     else:
-        write_line(f"ℹ️  No changes needed for {spec_path}")
+        write_line(f"ℹ️  No changes needed for {spec_path}")  # noqa: RUF001
 
 
 def load_spec(spec_path: Path) -> dict[str, Any]:
     try:
-        with spec_path.open(encoding="utf-8") as file:
-            spec = yaml.safe_load(file)
+        spec = read_spec(spec_path)
     except yaml.YAMLError as err:
         write_line(f"❌ Error parsing YAML: {err}")
         sys.exit(1)
@@ -87,44 +92,25 @@ def server_url(spec: dict[str, Any], spec_path: Path) -> str:
     return url
 
 
-def add_path_examples(path: str, path_item: dict[str, Any], base_url: str) -> bool:
-    modified = False
-    for method, operation in path_item.items():
-        if method in METHODS and isinstance(operation, dict):
-            add_curl_example(path, method, operation, base_url)
-            modified = True
-    return modified
-
-
-def add_curl_example(
-    path: str, method: str, operation: dict[str, Any], base_url: str
-) -> None:
-    code_samples = operation.get("x-codeSamples")
+def add_curl_example(operation: Operation, base_url: str) -> None:
+    code_samples = operation.body.get("x-codeSamples")
     if not isinstance(code_samples, list):
         code_samples = []
-        operation["x-codeSamples"] = code_samples
+        operation.body["x-codeSamples"] = code_samples
 
-    streaming = is_streaming_operation(operation)
-    curl_cmd = build_curl_command(path, method, base_url, streaming=streaming)
+    streaming = is_streaming(operation.body)
+    curl_cmd = build_curl_command(
+        operation.path, operation.method, base_url, streaming=streaming
+    )
     curl_index = find_curl_index(code_samples)
     curl_example = {"lang": "curl", "label": "curl (Linux)", "source": curl_cmd}
 
     if curl_index is not None:
         code_samples[curl_index] = curl_example
-        write_line(f"✅ Updated curl example for {method.upper()} {path}")
+        write_line(f"✅ Updated curl example for {operation_label(operation)}")
     else:
         code_samples.insert(0, curl_example)
-        write_line(f"✅ Added curl example to {method.upper()} {path}")
-
-
-def is_streaming_operation(operation: dict[str, Any]) -> bool:
-    """Return True if the operation produces a text/event-stream response."""
-    responses = operation.get("responses", {})
-    for resp in responses.values():
-        content = resp.get("content", {}) if isinstance(resp, dict) else {}
-        if "text/event-stream" in content:
-            return True
-    return False
+        write_line(f"✅ Added curl example to {operation_label(operation)}")
 
 
 def build_curl_command(
@@ -151,27 +137,13 @@ def find_curl_index(code_samples: list[Any]) -> int | None:
     return None
 
 
-def write_spec(spec_path: Path, spec: dict[str, Any]) -> None:
+def save_spec(spec_path: Path, spec: dict[str, Any]) -> None:
     try:
-        yaml.add_representer(str, str_presenter)
-        with spec_path.open("w", encoding="utf-8") as file:
-            yaml.dump(
-                spec,
-                file,
-                default_flow_style=False,
-                sort_keys=False,
-                allow_unicode=True,
-            )
+        write_spec(spec_path, spec, code_presenter)
         write_line(f"\n✅ Updated file: {spec_path}")
     except (OSError, yaml.YAMLError) as err:
         write_line(f"❌ Error writing file: {err}")
         sys.exit(1)
-
-
-def str_presenter(dumper: yaml.Dumper, data: str) -> yaml.ScalarNode:
-    if "\n" in data or "\\" in data:
-        return dumper.represent_scalar("tag:yaml.org,2002:str", data, style="|")
-    return dumper.represent_scalar("tag:yaml.org,2002:str", data)
 
 
 if __name__ == "__main__":
