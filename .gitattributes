@@ -1,0 +1,4 @@
+docs/references/**/*.yaml linguist-generated
+docs/references/device-api/*/events/** linguist-generated
+go.sum linguist-generated
+pnpm-lock.yaml linguist-generated
