@@ -38,9 +38,9 @@ def operation_label(operation: Operation) -> str:
     return f"{operation.method.upper()} {operation.path}"
 
 
-def is_streaming(operation: dict[str, Any]) -> bool:
+def is_streaming(operation: Operation) -> bool:
     """Return True if the operation produces a text/event-stream response."""
-    for resp in operation.get("responses", {}).values():
+    for resp in operation.body.get("responses", {}).values():
         content = resp.get("content", {}) if isinstance(resp, dict) else {}
         if "text/event-stream" in content:
             return True
@@ -52,10 +52,18 @@ def write_spec(
     spec: dict[str, Any],
     presenter: Callable[[yaml.Dumper, str], yaml.ScalarNode],
 ) -> None:
-    yaml.add_representer(str, presenter)
+    class SpecDumper(yaml.Dumper):
+        pass
+
+    SpecDumper.add_representer(str, presenter)
     with spec_path.open("w", encoding="utf-8") as file:
         yaml.dump(
-            spec, file, default_flow_style=False, sort_keys=False, allow_unicode=True
+            spec,
+            file,
+            Dumper=SpecDumper,
+            default_flow_style=False,
+            sort_keys=False,
+            allow_unicode=True,
         )
 
 

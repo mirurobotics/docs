@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Add Unix socket curl examples to device API endpoints."""
+"""Add Unix socket curl examples to device API endpoints; the socket is Linux-only."""
 
 from __future__ import annotations
 
@@ -98,7 +98,7 @@ def add_curl_example(operation: Operation, base_url: str) -> None:
         code_samples = []
         operation.body["x-codeSamples"] = code_samples
 
-    streaming = is_streaming(operation.body)
+    streaming = is_streaming(operation)
     curl_cmd = build_curl_command(
         operation.path, operation.method, base_url, streaming=streaming
     )

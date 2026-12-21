@@ -10,9 +10,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-import yaml
-
 from output import write_line
+from spec import read_spec
 
 
 def main() -> None:
@@ -27,8 +26,10 @@ def main() -> None:
         write_line(f"❌ OpenAPI spec not found: {spec_path}")
         sys.exit(1)
 
-    with spec_path.open(encoding="utf-8") as file:
-        spec = yaml.safe_load(file)
+    spec = read_spec(spec_path)
+    if not isinstance(spec, dict):
+        write_line(f"❌ {spec_path} does not contain an OpenAPI spec")
+        sys.exit(1)
 
     schemas = spec.get("components", {}).get("schemas", {})
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -89,7 +90,7 @@ def event_page(
 
 
 def schema_name_to_event_type(name: str) -> str | None:
-    """Derive the event type string from a schema name."""
+    """Derive e.g. deployment.deployed from DeploymentDeployedEvent."""
     stem = name.removesuffix("Event")
     words = re.findall(r"[A-Z][a-z]+", stem)
     if len(words) < 2:

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Inject x-scopes into x-mint content tables for Mintlify rendering."""
+"""Inject x-scopes as tables placed before any existing x-mint content for Mintlify."""
 
 from __future__ import annotations
 

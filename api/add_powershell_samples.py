@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Add Windows PowerShell examples to device API endpoints."""
+"""Add PowerShell examples that call loopback TCP with the discovery file's token."""
 
 from __future__ import annotations
 
@@ -80,7 +80,7 @@ def add_example(operation: Operation, version_path: str) -> None:
         code_samples = []
         operation.body["x-codeSamples"] = code_samples
 
-    streaming = is_streaming(operation.body)
+    streaming = is_streaming(operation)
     example = {
         "lang": LANG,
         "label": LABEL,
@@ -105,7 +105,7 @@ def add_example(operation: Operation, version_path: str) -> None:
 def build_powershell_command(
     path: str, method: str, version_path: str, *, streaming: bool = False
 ) -> str:
-    """Build a paste-safe PowerShell example that reads the discovery file first."""
+    """Build a paste-safe PowerShell example; streaming endpoints use curl.exe."""
     url = f'"http://127.0.0.1:$($api.port){version_path}{path}"'
     if streaming:
         lines = [
