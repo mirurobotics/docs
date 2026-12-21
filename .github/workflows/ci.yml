@@ -99,21 +99,21 @@ jobs:
           "${RUNNER_TEMP}/assets" check "${BASE_SHA}" "${images[@]}"
 
   lint-custom-linter:
-    uses: mirurobotics/workflows/.github/workflows/go-lint.yml@38702971a86bb27388be1a31dc0a6663b705edc0
+    uses: mirurobotics/workflows/.github/workflows/go-lint.yml@c3a3df305cdbe8dc3851c23fb061ca9fceab236f
     with:
       working-directory: tools/lint
 
   test-custom-linter:
-    uses: mirurobotics/workflows/.github/workflows/go-test.yml@38702971a86bb27388be1a31dc0a6663b705edc0
+    uses: mirurobotics/workflows/.github/workflows/go-test.yml@c3a3df305cdbe8dc3851c23fb061ca9fceab236f
     with:
       working-directory: tools/lint
 
   lint-assets-tool:
-    uses: mirurobotics/workflows/.github/workflows/go-lint.yml@38702971a86bb27388be1a31dc0a6663b705edc0
+    uses: mirurobotics/workflows/.github/workflows/go-lint.yml@c3a3df305cdbe8dc3851c23fb061ca9fceab236f
     with:
       working-directory: tools/assets
 
   test-assets-tool:
-    uses: mirurobotics/workflows/.github/workflows/go-test.yml@38702971a86bb27388be1a31dc0a6663b705edc0
+    uses: mirurobotics/workflows/.github/workflows/go-test.yml@c3a3df305cdbe8dc3851c23fb061ca9fceab236f
     with:
       working-directory: tools/assets
