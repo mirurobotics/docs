@@ -5,7 +5,7 @@
   "image": "mcr.microsoft.com/devcontainers/typescript-node:1-22-bookworm",
   "features": {
     "ghcr.io/devcontainers/features/github-cli:1": {},
-    // Must satisfy the go directive in tools/lint/go.mod (run by scripts/preflight.sh).
+    // Must satisfy the go directive in tools/lint/go.mod (built by scripts/lint.sh).
     "ghcr.io/devcontainers/features/go:1": {
       "version": "1.26"
     }
@@ -42,6 +42,7 @@
       ],
       "settings": {
         "editor.formatOnSave": true,
+        "shellformat.flag": "-i 4 -ci",
         "[go]": {
           "editor.defaultFormatter": "golang.go"
         }
