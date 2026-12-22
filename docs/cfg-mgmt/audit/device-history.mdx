@@ -16,6 +16,10 @@ release. Staged deployments aren't listed.
 
 Use the buttons in the bottom left corner to switch between two views:
 
+<Frame>
+  ![View Buttons](https://assets.mirurobotics.com/docs/images/devices/history/switch-views.png)
+</Frame>
+
 - **List** (list icon): shows the deployments in a full-width table that you can filter.
 - **Diff** (columns icon, the default): shows what each deployment changed, next to the
   list of deployments.
@@ -27,8 +31,16 @@ On windows narrower than 1280 pixels, the buttons are hidden and the list is sho
 In the **Diff** view, select a deployment to compare it with its parent, the deployment
 it was based on.
 
+<Frame>
+  ![Deployment in the Diff View](https://assets.mirurobotics.com/docs/images/devices/history/diff-view.png)
+</Frame>
+
 In the **List** view, click a deployment to open a panel. Its **Overview** tab shows the
 deployment's properties, including its **Parent**, and a timeline of its statuses.
+
+<Frame>
+  ![Deployment Panel](https://assets.mirurobotics.com/docs/images/devices/history/deployment-panel.png)
+</Frame>
 
 To copy a deployment's short ID, full ID or description, right-click it in either view.
 
@@ -54,12 +66,7 @@ Redeploying creates a new deployment with the same release and config instances 
 archived one.
 
 1. In either view, right-click the archived deployment and select **Redeploy**.
-2. If the config editor has unsaved changes for the device, a warning appears. Click
-   **Discard** to continue. The changes are lost once you redeploy.
-3. Edit the description if needed, and type the device's name to confirm. The name isn't
+2. Edit the description if needed, and type the device's name to confirm. The name isn't
    required if [Skip deploy confirmation](/cfg-mgmt/deploy/config-editor#editor-settings)
    is on.
-4. Click **Redeploy**.
-
-You can't redeploy to an offline device unless
-[Allow offline deployments](/cfg-mgmt/deploy/config-editor#editor-settings) is on.
+3. Click **Redeploy**.
