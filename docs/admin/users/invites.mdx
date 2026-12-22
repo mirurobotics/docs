@@ -2,16 +2,15 @@
 title: "Invites"
 ---
 
-import { MutableBadge, ImmutableBadge } from '/snippets/components/field-badges.jsx';
+import { ImmutableBadge } from '/snippets/components/field-badges.jsx';
 import { Framed } from '/snippets/components/framed.jsx';
 import { AdminBadge } from '/snippets/components/role-badges.jsx';
-import { ROLE_TOOLTIP } from '/snippets/components/users/roles.jsx';
 import { LEFT_TOOLTIP } from '/snippets/components/users/statuses.jsx';
 import InviteDef from '/snippets/definitions/invite.mdx';
 
 <Framed 
   background="https://assets.mirurobotics.com/docs/images/users/background.jpeg" 
-  image="https://assets.mirurobotics.com/docs/images/invites/header:join-workspace.png" 
+  image="https://assets.mirurobotics.com/docs/images/invites/header:join-workspace.v2.png" 
   borderWidth="40px" 
   innerRadius="10px"
   outerRadius="12px"
@@ -37,13 +36,27 @@ import InviteDef from '/snippets/definitions/invite.mdx';
   Examples: `2025-11-19T12:00:00Z`
 </ParamField>
 
-<ParamField path="role" type="enum">
-  <MutableBadge />
+<ParamField path="type" type="enum">
+  <ImmutableBadge />
 
-  The <Tooltip tip={ROLE_TOOLTIP.tip} cta={ROLE_TOOLTIP.cta} href={ROLE_TOOLTIP.href}>role</Tooltip> of the invitee when they join the workspace. Must be one of the following:
+  The [user type](/admin/users/access-control#user-types) of the invitee when they join the workspace.
 
+  Allowed values:
   - `admin`
   - `member`
+
+</ParamField>
+
+<ParamField path="roles" type="[]enum">
+  <ImmutableBadge />
+
+  The workspace [roles](/admin/users/access-control#roles) of the invitee when they join the workspace. Members always have the `viewer` role; admins have no roles.
+
+  Allowed values:
+  - `viewer`
+  - `operator`
+  - `provisioner`
+  - `publisher`
 
 </ParamField>
 
@@ -53,35 +66,31 @@ import InviteDef from '/snippets/definitions/invite.mdx';
 
 To invite a member to your workspace, navigate to the [members](https://app.mirurobotics.com/settings/members) page and click **Invite** in the top right corner.
 
-Next, supply the email addresses of the members you want to invite as a comma-separated list, select their <Tooltip tip={ROLE_TOOLTIP.tip} cta={ROLE_TOOLTIP.cta} href={ROLE_TOOLTIP.href}>role</Tooltip>, and hit **Send**.
+Next, enter the email addresses of the people you want to invite, separated by commas. Select their **Type**, either Admin or Member. For members, also select their **Roles**. Then hit **Send**.
 
 <Frame>
-  ![Send Invite Dialog](https://assets.mirurobotics.com/docs/images/invites/send-invite-dialog.png)
+  ![Invite Dialog](https://assets.mirurobotics.com/docs/images/invites/send-invite-dialog.v2.png)
 </Frame>
 
-An email will be sent to each member with a link to accept the invite.
+An email will be sent to each person with a link to accept the invite.
 
-Invites expire after seven days. Once the invite expires, a new invite must be issued for a member to join your workspace.
+Invites expire after seven days. Once the invite expires, a new invite must be issued for them to join your workspace.
 
 ### Revoke an invite  <AdminBadge />
 
-To revoke an invite, click the **pending invites** button in the top right.
+To revoke an invite, click the pending invites button in the top right of the [members](https://app.mirurobotics.com/settings/members) page. It shows the number of pending invites, and only appears when there are some.
 
 <Frame>
-  ![Pending Invites Button](https://assets.mirurobotics.com/docs/images/invites/pending-invites-button.png)
+  ![Pending Invites Button](https://assets.mirurobotics.com/docs/images/invites/pending-invites-button.v2.png)
 </Frame>
 
-A panel will appear on the right side of the screen with a list of pending invites. Click the ellipses (...) of the invite to revoke and hit **Revoke Invite**.
+In the panel that opens, click the ellipses (...) of the invite and hit **Revoke invite**.
 
 <Frame>
-  ![Pending Invite Dropdown](https://assets.mirurobotics.com/docs/images/invites/pending-invite-dropdown.png)
+  ![Pending Invite Menu](https://assets.mirurobotics.com/docs/images/invites/pending-invite-dropdown.v2.png)
 </Frame>
 
-Finally, confirm the revocation by clicking **Revoke** in the confirmation dialog.
-
-<Frame>
-  ![Revoke Invite Dialog](https://assets.mirurobotics.com/docs/images/invites/revoke-invite-dialog.png)
-</Frame>
+Then click **Revoke** to confirm.
 
 ### Resend an invite  <AdminBadge />
 
@@ -89,17 +98,7 @@ Resending an invite sends a new email to the invitee but does not affect the inv
 
 Since resending an invite does not extend its expiration date, invitees must still accept it within seven days of its original creation. To give the invitee more time to accept, create a new invite.
 
-To resend an invite, click the **pending invites** button in the top right.
-
-<Frame>
-  ![Pending Invites Button](https://assets.mirurobotics.com/docs/images/invites/pending-invites-button.png)
-</Frame>
-
-A panel will appear on the right side of the screen with a list of pending invites. Click the ellipses (...) of the invite to resend and hit **Resend Invite**.
-
-<Frame>
-  ![Pending Invite Dropdown](https://assets.mirurobotics.com/docs/images/invites/pending-invite-dropdown.png)
-</Frame>
+To resend an invite, open the pending invites panel as you would to [revoke one](#revoke-an-invite), click the ellipses (...) of the invite, and hit **Resend invite**.
 
 ## Receiving invites
 
@@ -113,26 +112,20 @@ Since user accounts can only belong to a single workspace, accepting an invite f
 - Your status in your current workspace will be set to <Tooltip tip={LEFT_TOOLTIP.tip} cta={LEFT_TOOLTIP.cta} href={LEFT_TOOLTIP.href}>left</Tooltip>
 - Logging in gives you access to the workspace you've accepted the invite from
 
-Accepting an invite is reversible if you are _not the only active member_. An admin from the workspace you left can invite you back at any time.
+If you own your current workspace and it has other active members, you must [transfer ownership](/admin/workspace#transfer-ownership) before accepting.
+
+Accepting an invite is reversible if you are _not the only active member_. An admin from the workspace you left can [invite you back](/admin/users/manage#invite-a-member-back) at any time.
 
 However, if you are _the only_ active member of your current workspace, accepting an invite will delete the workspace and all associated resources.
 
-To accept an invite from another workspace, navigate to the [Profile page](https://app.mirurobotics.com/settings/profile) and hit **Join**.
+To accept an invite from another workspace, navigate to the [Profile page](https://app.mirurobotics.com/settings/profile) and hit **Join** on the invite you want to accept.
 
 <Frame>
-  ![Invitations Panel](https://assets.mirurobotics.com/docs/images/users/profile/invitations.png)
+  ![Join Button](https://assets.mirurobotics.com/docs/images/invites/join-workspace-button.png)
 </Frame>
 
 Finally, click **Join workspace** to accept the invite and transfer workspaces.
 
-<Frame>
-  ![Accept Invite Dialog](https://assets.mirurobotics.com/docs/images/users/profile/accept-invite-dialog.png)
-</Frame>
-
 ### Decline an invite
 
 To decline an invite, navigate to your [Profile page](https://app.mirurobotics.com/settings/profile) and hit **Decline** on the invite you want to decline.
-
-<Frame>
-  ![Invitations Panel](https://assets.mirurobotics.com/docs/images/users/profile/invitations.png)
-</Frame>

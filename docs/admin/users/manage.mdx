@@ -5,28 +5,43 @@ title: "Manage members"
 import { Framed } from '/snippets/components/framed.jsx';
 import { PlatformUnsupportedBadge } from '/snippets/components/platform-api-link.jsx';
 import { AdminBadge } from '/snippets/components/role-badges.jsx';
-import { ROLE_TOOLTIP } from '/snippets/components/users/roles.jsx';
 import { SUSPENDED_TOOLTIP } from '/snippets/components/users/statuses.jsx';
 
-<Framed background="https://assets.mirurobotics.com/docs/images/users/background.jpeg" image="https://assets.mirurobotics.com/docs/images/users/members/header:page2.png" borderWidth="20px" />
+<Framed background="https://assets.mirurobotics.com/docs/images/users/background.jpeg" image="https://assets.mirurobotics.com/docs/images/users/members/header:roles.png" borderWidth="28px" innerRadius="10px" />
 
 ## Change a member's access <AdminBadge />
 
 <PlatformUnsupportedBadge />
 
-To change a member's <Tooltip tip={ROLE_TOOLTIP.tip} cta={ROLE_TOOLTIP.cta} href={ROLE_TOOLTIP.href}>role</Tooltip>, first navigate to the [members](https://app.mirurobotics.com/settings/members) page.
+A member's access is their [user type](/admin/users/access-control#user-types) and, unless they are an admin, their [workspace roles](/admin/users/access-control#roles).
 
-Next, click the ellipses (...) of the member you want to change the role of, and hit **Change role**.
+To change it, navigate to the [members](https://app.mirurobotics.com/settings/members) page, click the ellipses (...) of the member, and hit **Manage access**.
 
 <Frame>
-  ![Change Role Dropdown](https://assets.mirurobotics.com/docs/images/users/members/dropdown.png)
+  ![Member Menu](https://assets.mirurobotics.com/docs/images/users/members/dropdown.v2.png)
 </Frame>
 
-Select the new role and hit **Save**.
+In the panel that opens, set the **User Type** and **Workspace Roles**. Changes save as you make them. The panel also lists the member's [group roles](/concepts/groups/members).
+
+<Frame>
+  ![Manage Access Panel](https://assets.mirurobotics.com/docs/images/users/members/manage-access.png)
+</Frame>
+
+You can also change the type and roles directly in the members table.
 
 <Info>
-  Changing the owner's role is not possible. Owners must transfer workspace ownership to another member to change their own role.
+  Changing the owner's access is not possible. Owners must [transfer ownership](/admin/workspace#transfer-ownership) to another member to change their own access.
 </Info>
+
+## Update a member's name <AdminBadge />
+
+<PlatformUnsupportedBadge />
+
+On the [members](https://app.mirurobotics.com/settings/members) page, click the ellipses (...) of the member and hit **Update name**. Enter their first and last name, then click **Save**.
+
+<Frame>
+  ![Update Name Dialog](https://assets.mirurobotics.com/docs/images/users/members/update-name.png)
+</Frame>
 
 ## Suspend a member  <AdminBadge />
 
@@ -35,18 +50,35 @@ Select the new role and hit **Save**.
 Suspending a member immediately revokes their access to the workspace and sets their status to <Tooltip tip={SUSPENDED_TOOLTIP.tip} cta={SUSPENDED_TOOLTIP.cta} href={SUSPENDED_TOOLTIP.href}>suspended</Tooltip>:
 
 - They are immediately logged out
+- Their workspace and group roles are removed
 - They cannot log in to this workspace or access any resources (signing in with the same email address creates a new workspace with a new account)
 
-Suspending a member is reversible. An admin can invite them back to the workspace at any time.
+Suspending a member is reversible. An admin can [invite them back](#invite-a-member-back) at any time.
 
 <Info>
   Suspending the owner is not possible. Owners must transfer workspace ownership to another member to be eligible for suspension.
 </Info>
 
-To suspend a member, first navigate to the [members](https://app.mirurobotics.com/settings/members) page
-
-Next, click the ellipses (...) of the member you want to suspend, and hit **Suspend user**.
+To suspend a member, navigate to the [members](https://app.mirurobotics.com/settings/members) page, click the ellipses (...) of the member, and hit **Suspend user**.
 
 <Frame>
-  ![Suspend User Dropdown](https://assets.mirurobotics.com/docs/images/users/members/dropdown.png)
+  ![Suspend User](https://assets.mirurobotics.com/docs/images/users/members/suspend-user.png)
 </Frame>
+
+Then click **Suspend** to confirm.
+
+## Invite a member back <AdminBadge />
+
+<PlatformUnsupportedBadge />
+
+To bring back a member who was suspended or left the workspace, navigate to the [members](https://app.mirurobotics.com/settings/members) page and switch the status filter from **Active** to **Suspended** or **Left workspace**.
+
+Next, click the ellipses (...) of the member and hit **Invite back**.
+
+<Frame>
+  ![Invite Back](https://assets.mirurobotics.com/docs/images/users/members/invite-back.png)
+</Frame>
+
+They receive an email with a link to accept the [invite](/admin/users/invites).
+
+The member returns with only the viewer workspace role. To give them more access, [change it](#change-a-members-access) once they accept.
