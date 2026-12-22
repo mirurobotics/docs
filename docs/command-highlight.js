@@ -54,12 +54,14 @@
     }
     let isFirst = startsCommand && !isPrompt;
     for (const match of text.matchAll(shell.token)) {
-      const [tok, space, cont, operator, option, string, variable, word] = match;
+      const [tok, space, cont, operator, option, string, variable, word] =
+        match;
       let kind = "plain";
       if (cont) kind = "continuation";
       else if (option) kind = "option";
       else if (variable) kind = "variable";
-      else if (word && isFirst && shell.hasCmdlets && CMDLET.test(word)) kind = "cmdlet";
+      else if (word && isFirst && shell.hasCmdlets && CMDLET.test(word))
+        kind = "cmdlet";
       else if (word) kind = isFirst ? "command" : "argument";
       if (string) tokens.push(...stringTokens(string));
       else tokens.push([tok, kind]);
@@ -91,7 +93,9 @@
   function isUncolored(code) {
     const colors = [COLORS.command[1], COLORS.option[1]];
     return ![...code.querySelectorAll("span[style]")].some((span) =>
-      colors.includes(span.style.getPropertyValue("--shiki-dark").toUpperCase()),
+      colors.includes(
+        span.style.getPropertyValue("--shiki-dark").toUpperCase(),
+      ),
     );
   }
 
@@ -111,7 +115,9 @@
         (!hasPrompt || isPrompt) && COMMAND_LINE.test(text.replace(PROMPT, ""));
       const isCommand = startsCommand || inCommand;
       if (isCommand && !line.dataset.highlighted) {
-        line.replaceChildren(...tokenize(text, startsCommand, isPrompt, shell).map(toSpan));
+        line.replaceChildren(
+          ...tokenize(text, startsCommand, isPrompt, shell).map(toSpan),
+        );
         line.dataset.highlighted = "true";
       }
       inCommand = isCommand && endsContinued.test(text);

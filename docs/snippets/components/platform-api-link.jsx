@@ -13,7 +13,11 @@
 export const PlatformApiLink = ({ endpoint, newTab, children }) => {
   const href = `/references/platform-api/2026-11-16/endpoints/${endpoint}`;
   if (newTab) {
-    return <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>;
+    return (
+      <a href={href} target="_blank" rel="noopener noreferrer">
+        {children}
+      </a>
+    );
   }
   return <a href={href}>{children}</a>;
 };
@@ -27,11 +31,11 @@ export const PlatformApiBadge = ({ endpoint, label = "Platform API" }) => {
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        style={{ textDecoration: 'none', borderBottom: 'none' }}
+        style={{ textDecoration: "none", borderBottom: "none" }}
       >
         <span
           className="inline-flex items-center gap-1.5 rounded-lg px-2 py-0.5 text-sm text-[rgb(var(--gray-500))] dark:text-[rgb(var(--gray-400))] hover:bg-[rgb(var(--gray-100))] dark:hover:bg-[rgb(var(--gray-800))] hover:text-[rgb(var(--gray-700))] dark:hover:text-[rgb(var(--gray-200))]"
-          style={{ marginLeft: '-0.5rem' }}
+          style={{ marginLeft: "-0.5rem" }}
         >
           {label} <Icon icon="arrow-up-right" size={13} color="currentColor" />
         </span>
@@ -46,7 +50,7 @@ export const PlatformUnsupportedBadge = () => {
     <Tooltip tip="Platform API does not support this operation">
       <span
         className="inline-flex items-center gap-1.5 rounded-lg px-2 py-0.5 text-sm text-[rgb(var(--gray-500))] dark:text-[rgb(var(--gray-400))]"
-        style={{ marginLeft: '-0.5rem', cursor: 'default' }}
+        style={{ marginLeft: "-0.5rem", cursor: "default" }}
       >
         <Icon icon="ban" size={13} color="currentColor" /> Platform API
       </span>
