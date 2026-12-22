@@ -16,35 +16,37 @@ release. Staged deployments aren't listed.
 
 Use the buttons in the bottom left corner to switch between two views:
 
-- **Diff** (default): shows what each deployment changed, next to the list of
-  deployments.
-- **List**: shows the deployments in a full-width table that you can filter.
+- **List** (list icon): shows the deployments in a full-width table that you can filter.
+- **Diff** (columns icon, the default): shows what each deployment changed, next to the
+  list of deployments.
 
 On windows narrower than 1280 pixels, the buttons are hidden and the list is shown.
 
 ## View a deployment
 
 In the **Diff** view, select a deployment to compare it with its parent, the deployment
-it was based on. The panel on the right has two tabs:
+it was based on.
 
-- **Changes**: the config instances that differ from the parent, each with a count of
-  its changes, or **ADDED** or **REMOVED**.
-- **Files**: every config instance in the deployment, without the comparison.
+In the **List** view, click a deployment to open a panel. Its **Overview** tab shows the
+deployment's properties, including its **Parent**, and a timeline of its statuses.
 
-In the **List** view, click a deployment to open a panel with its details. The panel has
-the same **Changes** and **Files** tabs, plus an **Overview** tab with the deployment's
-properties, including its **Parent**, and a timeline of its statuses.
+To copy a deployment's short ID, full ID or description, right-click it in either view.
 
 ## View a config instance
 
-Select a config instance under **Changes** to see what changed since the parent
-deployment, or under **Files** to see the file on its own.
+Both views show a deployment's config instances under two tabs:
+
+- **Changes**: the config instances that differ from the parent deployment, each with a
+  count of its changes, or **ADDED**, **REMOVED** or **DIFFERENT FORMAT**. The **Diff**
+  view shows one at a time, and the **List** view's panel shows them all together.
+- **Files**: every config instance in the deployment, one at a time, without the
+  comparison.
 
 ## Filter deployments
 
 In the **List** view, use the **All** and **Failed** tabs to switch between every
 deployment and only the failed ones. To narrow the list further, open the filter menu in
-the top right corner and choose a **Status** or **Release**.
+the top right corner and filter by **Status**, **Release** or both.
 
 ## Redeploy a deployment  <OperatorBadge />
 
@@ -52,8 +54,8 @@ Redeploying creates a new deployment with the same release and config instances 
 archived one.
 
 1. In either view, right-click the archived deployment and select **Redeploy**.
-2. If the config editor has unsaved changes for the device, click **Discard** to drop
-   them and continue.
+2. If the config editor has unsaved changes for the device, a warning appears. Click
+   **Discard** to continue. The changes are lost once you redeploy.
 3. Edit the description if needed, and type the device's name to confirm. The name isn't
    required if [Skip deploy confirmation](/cfg-mgmt/deploy/config-editor#editor-settings)
    is on.
@@ -61,5 +63,3 @@ archived one.
 
 You can't redeploy to an offline device unless
 [Allow offline deployments](/cfg-mgmt/deploy/config-editor#editor-settings) is on.
-
-The same menu can copy the deployment's short ID, full ID or description.
