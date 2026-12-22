@@ -40,7 +40,7 @@ jobs:
         run: pnpm run test:lint
 
       - name: Run documentation lint
-        run: ./scripts/lint.sh
+        run: pnpm run lint --no-fix
 
       - name: Validate documentation build
         run: pnpm run validate
