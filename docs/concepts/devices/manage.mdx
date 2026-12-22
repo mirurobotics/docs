@@ -22,7 +22,8 @@ To view a device in Miru, navigate to the
 **Details**
 
 - **Properties**: the device's [status](/concepts/devices/overview#status), group, current
-  release, and agent version, along with when it last connected and who created it
+  release, and agent version, along with when it connected or was last seen and who created
+  it
 - **System**: the operating system, kernel, architecture, and hostname, reported by Miru
   Agent `v0.11.0` or later
 - **Access**: the [members](/concepts/groups/members) of the device's group and their roles
@@ -33,8 +34,8 @@ To view a device in Miru, navigate to the
   ![Staged Deployments and Activity](https://assets.mirurobotics.com/docs/images/devices/manage/activity.png)
 </Frame>
 
-**Staged** lists the device's [staged deployments](/cfg-mgmt/deploy/staging-area). Click one
-to open it in the staging area.
+**Staged** lists the device's [staged deployments](/cfg-mgmt/deploy/staging-area). If there
+are several, click the stack to expand it. Click a deployment to open it in the staging area.
 
 **Activity** lists the device's deployments by month, with the most recent at the top. Click
 a deployment to see its details, changes, and files.
@@ -100,7 +101,7 @@ Archiving a device:
 - Prevents new deployments to the device
 - Frees up a device slot in your plan's device limit (archived devices do not count toward billing)
 
-Archiving keeps the device's full deployment and configuration history. No data is lost when archiving a device and it can be restored at any time.
+Archiving keeps the device's full deployment and configuration history. No data is lost when archiving a device, and it can be [restored](#restore-an-archived-device) later.
 
 To archive a device, click the ellipses (...) of the device and hit **Archive**.
 
@@ -114,8 +115,12 @@ A confirmation dialog will appear. Click **Archive** to confirm.
 
 Archived devices can't be unarchived directly. To bring an archived device back, you
 must [reprovision](/provision-devices/reprovision) it: open the Archived tab, click the
-ellipses (...) of the device, and hit **Reprovision**. The device returns to
-`activating` and then `online`, and keeps its deployment history.
+ellipses (...) of the device, hit **Reprovision**, and run the command from the dialog on
+the device. The device returns to `activating` and then `online`, and keeps its deployment
+history.
+
+Reprovisioning requires Miru Agent `v0.9.0` or later, so a device that was never provisioned
+can't be restored.
 
 Restoring a device counts toward your plan's device limit and will be billed accordingly.
 

@@ -71,7 +71,7 @@ Configurations are deployed to devices via the Miru Agent, a lightweight backgro
 
   The version of the Miru Agent running on the device.
 
-  The agent version exists only if the device has a status of `online` or `offline`. If the device is `inactive` or `activating`, the agent version is `null`.
+  The agent version exists only if the device has a status of `online` or `offline`. If the device is `inactive` or `activating`, the agent version is `null`. An `archived` device keeps its last reported version.
 
   Examples: `v0.6.0`
 </ParamField>
@@ -176,7 +176,7 @@ The only exception to this is when a device is [reprovisioned](/provision-device
 A device enters the `archived` state when it is [archived](/concepts/devices/manage#archive-a-device), and
 leaves it when it is [restored](/concepts/devices/manage#restore-an-archived-device).
 
-The dot next to a device's name on the [Devices page](https://app.mirurobotics.com/devices) shows its status. Hover over the name to see when the device connected or was last seen.
+The dot next to a device's name on the [Devices page](https://app.mirurobotics.com/devices) shows its status. Hover over the name of an online or offline device to see when it connected or was last seen.
 
 <Frame>
   ![Device Status Hover](https://assets.mirurobotics.com/docs/images/devices/status-hover.v2.png)
