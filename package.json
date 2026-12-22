@@ -14,7 +14,7 @@
     "eslint-plugin-mdx": "3.10.2",
     "mint": "4.3.191",
     "tstools": "github:mirurobotics/tstools#3b1359dc41c0e0fa023ea3692f0e6e9e30668ea1",
-    "typescript": "^7.1.2"
+    "typescript": "6.0.3"
   },
   "pnpm": {
     "overrides": {
