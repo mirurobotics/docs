@@ -8,9 +8,12 @@ export const Framed = ({
     innerRadius = "6px",
 }) => {
     const expandEdges = (edges) => {
-        const [top, right = top, bottom = top, left = right] = edges.split(/\s+/);
+        const values = String(edges).trim().split(/\s+/);
+        const [top, right = top, bottom = top, left = right] = values;
         return [top, right, bottom, left];
     };
+    const isZero = (width) => parseFloat(width) === 0;
+    const cutOutCorner = ({ position, radius }) => `radial-gradient(circle at ${position}, transparent ${radius}, black ${radius})`;
     const [top, right, bottom, left] = expandEdges(borderWidth);
     const radii = expandEdges(outerRadius);
     const corners = [
@@ -20,8 +23,8 @@ export const Framed = ({
         { position: "0% 100%", radius: radii[3], paddings: [bottom, left] },
     ];
     const cornerMask = corners
-        .filter(({ paddings }) => !paddings.some(parseFloat))
-        .map(({ position, radius }) => `radial-gradient(circle at ${position}, transparent ${radius}, black ${radius})`)
+        .filter(({ paddings }) => paddings.every(isZero))
+        .map(cutOutCorner)
         .join(", ");
     const backgroundStyle = {
         position: "absolute",
