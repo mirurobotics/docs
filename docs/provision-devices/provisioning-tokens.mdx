@@ -116,7 +116,9 @@ Provisioning performs the following actions:
 
 ### Troubleshooting
 
-If the machine you're provisioning on has already been provisioned, the provisioning command is treated as a no-op and exits successfully.
+If the machine is already provisioned, the provisioning command fails and exits with status `1`. Before Miru Agent [v0.12.2](/changelog/agent#v0-12-2), it exits with `0` without contacting Miru.
+
+To check first in a script, run [`provision --check`](/developers/agent/commands#provisioning-status).
 
 To reassociate the machine with an existing Miru device, follow the [reprovisioning](/provision-devices/reprovision) documentation.
 

@@ -10,7 +10,7 @@ The provisioning script is a legacy method for provisioning devices that will so
 
 Installing the Miru Agent with the provisioning script requires:
 
-- Miru Agent `v0.8.1` and below 
+- Miru Agent `v0.6.0` to `v0.8.1`
 - Linux machine
 
 If you are installing Miru Agent `v0.9.0+` or are using a Windows machine, please use a different [provisioning method](/provision-devices/overview).
@@ -35,6 +35,7 @@ Execute the [provisioning script](https://github.com/mirurobotics/agent/blob/v0.
 
 ```bash wrap
 curl -fsSL https://raw.githubusercontent.com/mirurobotics/agent/v0.13.0/scripts/install/provision.sh | sh -s -- \
+  --version=v0.8.1 \
   --device-name=$HOSTNAME \
   --allow-reactivation=true
 ```
@@ -42,7 +43,7 @@ curl -fsSL https://raw.githubusercontent.com/mirurobotics/agent/v0.13.0/scripts/
 The provision script performs the following actions:
 
 1. **Creates the device** - creates a new device in the Miru dashboard if a device with the provided name doesn't already exist
-1. **Downloads the agent** - fetches the latest Miru Agent Debian package
+1. **Downloads the agent** - fetches the Miru Agent Debian package for the given version
 1. **Installs the service** - installs the agent as a `systemd` service
 1. **Provisions the device** - registers the agent with the Miru control plane
 
@@ -64,10 +65,10 @@ The provision script supports the following parameters to tune your installation
   Default: `false`
 </ParamField>
 
-<ParamField path="--version" type="string">
-  The agent version to install (e.g., `v0.6.0`).
+<ParamField path="--version" type="string" required>
+  The agent version to install, from `v0.6.0` to `v0.8.1`. See all [available versions](https://github.com/mirurobotics/agent/releases).
 
-  Defaults to the [latest release](https://github.com/mirurobotics/agent/releases/latest). See all [available versions](https://github.com/mirurobotics/agent/releases).
+  Without this flag, the script selects the latest release, which it can't install, and fails.
 </ParamField>
 
 ## Verify installation
