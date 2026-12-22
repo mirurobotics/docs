@@ -14,5 +14,3 @@ jobs:
   pr-metadata:
     # yamllint disable-line rule:line-length
     uses: mirurobotics/workflows/.github/workflows/pr-metadata.yml@9f2dcbb6d2dd42cf188222286c66fdb19f7e3f41
-    with:
-      max-lines: 0
