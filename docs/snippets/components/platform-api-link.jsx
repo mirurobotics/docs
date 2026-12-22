@@ -6,7 +6,7 @@
  * build its own href — when the latest API version changes, bump it in each.
  */
 
-/** Links to an endpoint of the latest Platform API version; bump the version here and in PlatformApiBadge. */
+/** Links to an endpoint of the latest Platform API version. */
 export const PlatformApiLink = ({ endpoint, newTab, children }) => {
   const href = `/references/platform-api/2026-11-16/endpoints/${endpoint}`;
   if (newTab) {

@@ -1,6 +1,6 @@
 /* global React */
 
-/** Rotates its chevron with an inline style: Mintlify leaves the variables Tailwind's rotate-90 needs unset. */
+/** Clips its chevron so it can't overflow the page; rotates it inline because Mintlify voids Tailwind's rotate-90. */
 export const Dropdown = ({
     title,
     defaultOpen = false,
