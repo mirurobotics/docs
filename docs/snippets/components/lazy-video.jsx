@@ -1,3 +1,5 @@
+/* global React */
+
 export const LazyVideo = ({ src, alt, className, aspectRatio }) => {
     const ref = React.useRef(null);
 
@@ -7,11 +9,8 @@ export const LazyVideo = ({ src, alt, className, aspectRatio }) => {
 
         const observer = new IntersectionObserver(
             ([entry]) => {
-                if (entry.isIntersecting) {
-                    video.play().catch(() => {});
-                } else {
-                    video.pause();
-                }
+                if (entry.isIntersecting) video.play().catch(() => {});
+                else video.pause();
             },
             { threshold: 0.25 },
         );

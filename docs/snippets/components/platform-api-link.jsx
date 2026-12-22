@@ -1,16 +1,15 @@
+/* global Icon, Tooltip */
+
 /*
  * Mintlify only evaluates the exported bindings in a snippet file, so module-level
  * helpers and constants are not in scope at render time. Each component below must
  * build its own href — when the latest API version changes, bump it in each.
+ *
+ * Place a badge on its own line directly beneath the section heading. Where a section
+ * covers several endpoints, link the primary one and keep the generic label.
  */
 
-/**
- * Link to a Platform API endpoint using the latest API version.
- *
- * @param {string} endpoint - Path after /endpoints/, e.g. "deployments/get" or "devices/list#parameter-id"
- * @param {boolean} [newTab] - Open link in a new tab
- * @param {React.ReactNode} children - Link text
- */
+/** Links to an endpoint of the latest Platform API version. */
 export const PlatformApiLink = ({ endpoint, newTab, children }) => {
   const href = `/references/platform-api/2026-11-16/endpoints/${endpoint}`;
   if (newTab) {
@@ -19,20 +18,7 @@ export const PlatformApiLink = ({ endpoint, newTab, children }) => {
   return <a href={href}>{children}</a>;
 };
 
-/**
- * Clickable badge marking an operation as available in the Platform API.
- * Place on its own line directly beneath the section heading. Opens the endpoint
- * reference in a new tab so the reader keeps their place in the dashboard steps.
- *
- * Where a section covers several endpoints, link the primary one and keep the
- * generic label.
- *
- * Mintlify tags bare MDX anchors with `class="link"`, which underlines them with
- * a border-bottom rather than text-decoration — both have to be cleared here.
- *
- * @param {string} endpoint - Path after /endpoints/, e.g. "groups/create"
- * @param {string} [label] - Badge text
- */
+/** Marks an operation as available in the Platform API; clears both underlines Mintlify gives a bare link. */
 export const PlatformApiBadge = ({ endpoint, label = "Platform API" }) => {
   const href = `/references/platform-api/2026-11-16/endpoints/${endpoint}`;
   return (
@@ -54,16 +40,7 @@ export const PlatformApiBadge = ({ endpoint, label = "Platform API" }) => {
   );
 };
 
-/**
- * Inert counterpart to PlatformApiBadge for operations with no Platform API
- * endpoint. Same ghost styling and placement, but no link, arrow, or hover
- * background — it must not read as clickable. The slash icon plus hover tip
- * carry the "not supported" signal.
- *
- * When an endpoint ships for a marked operation, replace this with a
- * PlatformApiBadge — grep the docs for PlatformUnsupportedBadge when new endpoints
- * are released.
- */
+/** Marks an operation the Platform API lacks; swap it for PlatformApiBadge once an endpoint ships. */
 export const PlatformUnsupportedBadge = () => {
   return (
     <Tooltip tip="Platform API does not support this operation">

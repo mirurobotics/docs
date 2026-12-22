@@ -1,3 +1,5 @@
+/* global Badge, Tooltip */
+
 export const NullableBadge = ({ size = "sm" }) => {
     return (
         <Tooltip tip="Property does not need to be set">

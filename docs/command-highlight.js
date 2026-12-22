@@ -3,7 +3,10 @@
 // leaves native commands and their flags uncolored, and its hosted bash
 // highlighting leaves some blocks uncolored too. Its custom-language support
 // does not load on hosted sites (https://github.com/orgs/mintlify/discussions/3401).
-(() => {
+/* global document, MutationObserver, requestAnimationFrame */
+"use strict";
+
+{
   // [light, dark] colors Mintlify's default code themes (github-light-default,
   // dark-plus) give the matching bash tokens.
   const COLORS = {
@@ -41,6 +44,7 @@
     );
   }
 
+  // The word after "=" or "|" is the next command, as in bash.
   function tokenize(text, startsCommand, isPrompt, shell) {
     const tokens = [];
     if (isPrompt) {
@@ -59,7 +63,6 @@
       else if (word) kind = isFirst ? "command" : "argument";
       if (string) tokens.push(...stringTokens(string));
       else tokens.push([tok, kind]);
-      // The word after "=" or "|" is the next command, as in bash.
       if (operator) isFirst = true;
       else if (!space) isFirst = false;
     }
@@ -92,12 +95,13 @@
     );
   }
 
+  // In a block with "$ " prompts, the other lines are the command's output. A
+  // continuation after ";" starts a new statement, not a continued command.
   function highlight(code) {
     const shell = SHELLS[code.getAttribute("language")];
     if (shell === SHELLS.shellscript && !isUncolored(code)) return;
     const endsContinued = new RegExp(`[^;\\s]\\s+\\${shell.cont}\\s*$`);
     const lines = [...code.querySelectorAll(".line")];
-    // In a block with "$ " prompts, the other lines are the command's output.
     const hasPrompt = lines.some((line) => PROMPT.test(line.textContent));
     let inCommand = false;
     for (const line of lines) {
@@ -110,7 +114,6 @@
         line.replaceChildren(...tokenize(text, startsCommand, isPrompt, shell).map(toSpan));
         line.dataset.highlighted = "true";
       }
-      // A continuation after ";" starts a new statement, not a continued command.
       inCommand = isCommand && endsContinued.test(text);
     }
   }
@@ -133,4 +136,4 @@
     subtree: true,
   });
   schedule();
-})();
+}
