@@ -3,44 +3,63 @@ title: "Device history"
 ---
 
 import { Framed } from '/snippets/components/framed.jsx';
+import { OperatorBadge } from '/snippets/components/role-badges.jsx';
 
-<Framed background="https://assets.mirurobotics.com/docs/images/devices/background.jpeg" image="https://assets.mirurobotics.com/docs/images/devices/deployments/header:page.png" borderWidth={"24px 30px 0 30px"} innerRadius={"12px 12px 0 0"} outerRadius="14px" />
+<Framed background="https://assets.mirurobotics.com/docs/images/devices/background.jpeg" image="https://assets.mirurobotics.com/docs/images/devices/history/header:page.png" borderWidth={"24px 30px 0 30px"} innerRadius={"12px 12px 0 0"} outerRadius="14px" />
 
-Each device has its own deployment history, accessible by clicking the device on the [Devices page](https://app.mirurobotics.com/devices) and selecting the **Deployments** tab.
+Each device has its own deployment history, accessible by clicking the device on the [Devices page](https://app.mirurobotics.com/devices) and selecting the **History** tab.
 
-The list shows every deployment sent to the device, newest first, under a heading for
-each release. Staged deployments aren't listed.
+It shows every deployment sent to the device, newest first, under a heading for each
+release. Staged deployments aren't listed.
+
+## Switch views
+
+Use the buttons in the bottom left corner to switch between two views:
+
+- **Diff** (default): shows what each deployment changed, next to the list of
+  deployments.
+- **List**: shows the deployments in a full-width table that you can filter.
+
+On windows narrower than 1280 pixels, the buttons are hidden and the list is shown.
 
 ## View a deployment
 
-To view a deployment, select it from the list. A panel will open with its details,
-including its **Parent**, the deployment it was based on. Under **Configurations**, each
-config instance shows how it changed since the parent: **ADDED**, **UNCHANGED**, or a
-count of its changes.
+In the **Diff** view, select a deployment to compare it with its parent, the deployment
+it was based on. The panel on the right has two tabs:
 
-<Frame>
-  ![Deployed Panel](https://assets.mirurobotics.com/docs/images/deployments/deployed-panel.png)
-</Frame>
+- **Changes**: the config instances that differ from the parent, each with a count of
+  its changes, or **ADDED** or **REMOVED**.
+- **Files**: every config instance in the deployment, without the comparison.
+
+In the **List** view, click a deployment to open a panel with its details. The panel has
+the same **Changes** and **Files** tabs, plus an **Overview** tab with the deployment's
+properties, including its **Parent**, and a timeline of its statuses.
 
 ## View a config instance
 
-To view a config instance, click it under **Configurations**. It opens in **Diff** mode,
-showing what changed since the parent deployment. Switch to **Read-only** to see the
-file on its own.
+Select a config instance under **Changes** to see what changed since the parent
+deployment, or under **Files** to see the file on its own.
 
-<Frame>
-  ![Deployed Panel Configurations](https://assets.mirurobotics.com/docs/images/deployments/deployed-panel:configurations.png)
-</Frame>
+## Filter deployments
 
-<Tabs>
-  <Tab title="Content">
-    <Frame>
-      ![Config Instance Content](https://assets.mirurobotics.com/docs/images/config-instances/panel-content:deployed.png)
-    </Frame>
-  </Tab>
-  <Tab title="Metadata">
-    <Frame>
-      ![Config Instance Metadata](https://assets.mirurobotics.com/docs/images/config-instances/panel-metadata:deployed.png)
-    </Frame>
-  </Tab>
-</Tabs>
+In the **List** view, use the **All** and **Failed** tabs to switch between every
+deployment and only the failed ones. To narrow the list further, open the filter menu in
+the top right corner and choose a **Status** or **Release**.
+
+## Redeploy a deployment  <OperatorBadge />
+
+Redeploying creates a new deployment with the same release and config instances as an
+archived one.
+
+1. In either view, right-click the archived deployment and select **Redeploy**.
+2. If the config editor has unsaved changes for the device, click **Discard** to drop
+   them and continue.
+3. Edit the description if needed, and type the device's name to confirm. The name isn't
+   required if [Skip deploy confirmation](/cfg-mgmt/deploy/config-editor#editor-settings)
+   is on.
+4. Click **Redeploy**.
+
+You can't redeploy to an offline device unless
+[Allow offline deployments](/cfg-mgmt/deploy/config-editor#editor-settings) is on.
+
+The same menu can copy the deployment's short ID, full ID or description.
