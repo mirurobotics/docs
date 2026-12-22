@@ -5,254 +5,130 @@ title: "Config editor"
 import { Framed } from '/snippets/components/framed.jsx';
 import { OperatorBadge } from '/snippets/components/role-badges.jsx';
 
-<Framed 
-    background="https://assets.mirurobotics.com/docs/images/devices/background.jpeg" 
-    image="https://assets.mirurobotics.com/docs/images/editor/hero.png" 
-    borderWidth="30px 30px 0 0" 
-    innerRadius="0 8px 0 0" 
+<Framed
+    background="https://assets.mirurobotics.com/docs/images/devices/background.jpeg"
+    image="https://assets.mirurobotics.com/docs/images/editor/header:page.png"
+    borderWidth="0 28px 28px 0"
+    innerRadius="0 0 8px 0"
+    outerRadius="14px"
 />
 
-The config editor is the primary way to view and edit a device's configuration files. To edit a device's configurations, you must hold the <OperatorBadge size="sm"/> role.
+The config editor is the primary way to view and edit a device's configuration files. To use it, you must hold the <OperatorBadge size="sm"/> role.
 
 Open the editor by clicking into a device from the
-[Devices page](https://app.mirurobotics.com/devices) and selecting the **Editor**
-tab at the top.
+[Devices page](https://app.mirurobotics.com/devices) and selecting the **Editor** tab.
 
 ## Layout
 
 The editor has three resizable panels:
 
 - **Config panel:** the device's config files. Each file shows how many changes it has,
-  or its errors in red.
-- **Code editor:** the open files, as tabs. Hover over a tab and click the x **(×)** to
-  close it.
-- **Draft and History:** your pending changes and past deployments, described below.
+  or its number of errors in red.
+- **Code editor:** the open files, as tabs, with the [schema panel](#schema-panel) below.
+- **Changes panel:** your pending changes and the **Deploy** button.
 
----
+## Edit configs
 
-## Draft
+The editor opens with the configurations from the device's current deployment. For a
+device that has never been deployed to, you
+[select a release](/cfg-mgmt/deploy/initial-deployment#select-a-release) first, and the
+editor fills with its default values.
 
-When the **Draft** tab is selected, the editor enters edit mode. You can modify any
-configuration file directly in the editor. Changes are tracked locally until you
-deploy them.
+Your edits aren't sent to the device until you deploy them. They're kept while you move
+around the dashboard, but lost if you close or reload the page.
 
-A draft is automatically created when you open the editor. If the device has
-existing deployments, the draft is based on the most recent one. If this is a
-new device with no deployments, the draft is initialized from the release's
-default configuration.
+### Review changes
 
-### Change list
+The Changes panel lists the values you added (**A**), modified (**M**), or deleted
+(**D**), grouped by file. Syntax and schema errors are listed at the top.
 
-The **Draft** panel lists your pending changes:
-
-- **Errors:** syntax and schema errors, described in [Validation](#validation). Click
-  one to jump to it.
-- **Changes:** each value you added, modified, or deleted, with its old and new values.
-  Click a change to jump to it, or hover over it and click the undo icon to discard it.
-- **Removed:** [slots](#instance-slots) you removed from the draft.
-
-The icons next to **Changes** hide the old and new values and discard every change.
+- Click a change or an error to jump to it.
+- Hover over a change and click the arrow on its left to see the old and new values.
+- Hover over a change or a file and click the undo icon to discard it.
 
 <Frame>
-  ![Change list](https://assets.mirurobotics.com/docs/images/editor/change-list.png)
+  ![Changes Panel](https://assets.mirurobotics.com/docs/images/editor/changes-panel.png)
 </Frame>
 
 ### Instance slots
 
 A config type with several
 [instance slots](/cfg-mgmt/concepts/schemas/annotations#instance-slots) shows as a
-folder in the config panel, with one file per slot. A device's first draft includes only
-its required slots.
+folder in the config panel, with one file per slot. A device's first deployment starts
+with only the required slots.
 
 To add an optional slot, hover over the folder, click the plus **(+)**, and pick the
 slot.
 
 <Frame>
-  ![Add a slot](https://assets.mirurobotics.com/docs/images/editor/add-slot-menu.png)
+  ![Add a Slot](https://assets.mirurobotics.com/docs/images/editor/add-slot-button.png)
 </Frame>
 
-To remove one, right-click its file and hit **Remove file**; hit **Restore file** to
-bring it back. Removed slots are listed under **Removed** and aren't deployed.
+To remove one, right-click its file and select **Remove file**. To bring it back,
+right-click it again and select **Restore file**. Removed files aren't deployed.
 
 ### Validation
 
 As you type, Miru checks each file's syntax and validates JSON and YAML files against
 their [schema](/cfg-mgmt/concepts/schemas/validation). Errors are underlined in the file
-and listed under **Errors**.
+and listed in the Changes panel. You can't deploy until they're fixed.
 
-### Deploying changes
+### Schema panel
 
-Click the **Deploy** button to start the deployment process.
+For JSON and YAML files with a JSON Schema, a panel below the code shows what the schema
+allows. Click **Schema** at the bottom of the editor to open or close it. It has three
+tabs:
+
+- **Schema:** the description, type, default and limits of the field at your cursor.
+- **Browse:** the fields that aren't in the file yet. Click one to preview it in the
+  file, then click **Add** to insert it.
+- **Problems:** the errors and warnings in the open file.
 
 <Frame>
-  ![Deploy Dialog](https://assets.mirurobotics.com/docs/images/devices/editor/deploy-dialog.png)
+  ![Browse a Schema](https://assets.mirurobotics.com/docs/images/editor/browse-schema.png)
 </Frame>
+
+## Deploy changes
+
+Click Deploy in the Changes panel to open the deploy dialog.
 
 <Steps>
-    <Step title="Review the summary">
-        See the summary of changes for each file.
-    </Step>
-    <Step title="Add a description">
-        Enter a description for the deployment. This field is required.
-    </Step>
-    <Step title="Confirm the device name">
-        Type the device name exactly as shown to confirm the deployment.
-    </Step>
-    <Step title="Deploy">
-        Click **Deploy** to push the changes. After a successful deployment, the
-        editor automatically switches to the History tab and selects the new
-        deployment.
-    </Step>
+  <Step title="Review the summary">
+    See the summary of changes for each file.
+  </Step>
+  <Step title="Add a description">
+    Describe the purpose of the deployment.
+  </Step>
+  <Step title="Confirm the device name">
+    Skipped when [Skip deploy confirmation](#editor-settings) is on.
+  </Step>
+  <Step title="Deploy">
+    A message appears with a **View changes** button, which opens the deployment in the
+    device's **History** tab.
+  </Step>
 </Steps>
 
-<Note>
-  **Deploy** stays disabled while a file has errors, when there are no changes, when
-  every config is removed, or when the device is offline (unless
-  [offline deployments](#editor-settings) are allowed). Hover over the **Deploy**
-  button to see why.
-</Note>
+If the Deploy button is disabled, hover over it to see why.
 
----
-
-## History
-
-When the **History** tab is selected, the editor switches to read-only mode and
-displays past deployments.
-
-### Deployment list
-
-The **History** tab lists all deployments grouped by release version. Within
-each group, deployments are listed from most recent to oldest with each entry showing:
-
-- Description
-- Deployment status and ID
-- Who created it and when
-
-Click a deployment to view it's contents. The selected deployment is called the
-**head** deployment, and its configuration files are loaded into the editor.
-The head deployment is highlighted with a solid left border and a subtle
-background. When a base deployment is selected for diffing, it is indicated with
-a dashed left border.
-
-<Frame>
-  ![History List](https://assets.mirurobotics.com/docs/images/devices/editor/history-list.png)
-</Frame>
-
-**Right-click** a deployment to open a context menu with options to:
-
-- **Redeploy** — Restore an archived deployment (see [Redeploy](#redeploy)).
-- **Set as diff base** — Use this deployment as the comparison baseline.
-- **Copy short ID**, **Copy full ID**, or **Copy description**.
-
-<Frame>
-  ![Context Menu](https://assets.mirurobotics.com/docs/images/devices/editor/history-context-menu.png)
-</Frame>
-
-### Diff and read-only modes
-
-In the History tab, the editor supports two view modes:
-
-- **Read-only** — Displays the head deployment's files without any diff
-  highlighting.
-- **Diff** — Highlights the differences between the head and base deployments
-  using color-coded decorations:
-  - **Green** — Added lines.
-  - **Yellow** — Modified lines, showing the old and new values.
-  - **Red** — Deleted lines, showing the removed content.
-    content.
-<Frame>
-  ![View Modes](https://assets.mirurobotics.com/docs/images/devices/editor/view-modes.png)
-</Frame>
-
-### Diff navigation
-
-When viewing a diff, navigation controls appear as a floating overlay above the
-footer:
-
-- **Change navigation** — Step through individual changes within the current
-  file using the previous/next buttons. A position label (e.g., "1 of 3")
-  tracks your place. Open the changes dropdown to see all changes listed by
-  type and JSON path, and jump to any one directly.
-- **File navigation** — When multiple files contain changes, use the file
-  navigation controls to jump between them. A label (e.g., "1 of 3 files")
-  shows your position.
-
-The currently focused change is highlighted with a flash animation.
-
-<Frame>
-  ![Diff Navigation](https://assets.mirurobotics.com/docs/images/devices/editor/diff-navigation.png)
-</Frame>
-
-### Base vs. Head
-
-The diff view compares two deployments:
-
-- **Base** — The older deployment used as the comparison starting point.
-  Defaults to the deployment immediately before the head. You can change it
-  using the diff selector in the toolbar or by right-clicking a deployment and
-  selecting "Set as diff base." Only deployments older than the head are
-  available as a base.
-- **Head** — The currently selected deployment. Shown as a read-only label in
-  the diff selector.
-
-<Frame>
-  ![Base vs. Head](https://assets.mirurobotics.com/docs/images/devices/editor/base-head.png)
-</Frame>
-
-### Redeploy
-
-You can redeploy the configurations from any archived deployment. Right-click the
-deployment in the history list and select **Redeploy** to open the redeploy
-dialog.
-
-The redeploy dialog shows:
-
-- A card with the original deployment's details (description, status, ID,
-  creator, and date).
-- A description field (pre-filled with a reference to the original deployment).
-
-<Frame>
-  ![Redeploy Dialog](https://assets.mirurobotics.com/docs/images/devices/editor/redeploy.png)
-</Frame>
-
----
+To see past deployments or restore one, use the device's
+[deployment history](/cfg-mgmt/audit/device-history#redeploy-a-deployment).
 
 ## Deployment alert
 
-If another user (or system) deploys to the same device while you have the editor
-open, a **New deployment detected** alert appears with the new deployment's details.
-The only option is **Acknowledge**, which loads the new deployment into the editor.
-
-If you have unsaved edits, acknowledging discards them.
-
-<Frame>
-  ![Deployment Alert](https://assets.mirurobotics.com/docs/images/devices/editor/depl-alert.png)
-</Frame>  
-
----
+If someone else deploys to the device while you have the editor open, a **New deployment
+detected** alert appears. Click **Acknowledge** to load the new deployment into the
+editor. This discards any edits you haven't deployed.
 
 ## Editor settings
 
-Three **admin-only** workspace settings control how the editor behaves.
+Workspace admins control how the editor behaves in
+[Settings > Editor](https://app.mirurobotics.com/settings/editor):
 
-<Frame>
-  ![Editor Settings](https://assets.mirurobotics.com/docs/images/devices/editor/settings.png)
-</Frame>
+- **Allow offline deployments** (off by default): allow deployments to devices that are
+  currently offline.
+- **Skip deploy confirmation** (off by default): deploy without typing the device's name.
+- **Format JSON files on deploy** (on by default): format the JSON files you edited
+  before deploying or staging. YAML files are never reformatted.
 
-- **Allow offline deployments** (off by default) — Allow deployments to
-  devices that are currently offline. When off, the Deploy button is disabled
-  on offline devices.
-- **Skip deploy confirmation** (off by default) — Remove the device-name
-  confirmation step from the [deploy dialog](#deploying-changes). When off,
-  you must type the device name to confirm each deployment.
-- **Format files on deploy** (on by default) — Automatically format config
-  files before each deployment.
-
-Formatting fires when the deploy dialog opens. With this setting off, you can
-still format any open file manually from the editor's overflow menu (**⋯**) —
-click **Format file** or press **⌘⇧F** (Mac) / **Ctrl+Shift+F**
-(Windows/Linux).
-
-<Frame>
-  ![Format action](https://assets.mirurobotics.com/docs/images/devices/editor/format-action.png)
-</Frame>
+To format an open JSON file yourself, click the ellipses **(⋯)** above the code and
+select **Format file**, or press **⌘⇧F** (Mac) or **Ctrl+Shift+F** (Windows/Linux).
