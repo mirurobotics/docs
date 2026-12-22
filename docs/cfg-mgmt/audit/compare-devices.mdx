@@ -41,8 +41,8 @@ To see what changed between two deployments on the same device, click the
   ![Compare Over Time Button](https://assets.mirurobotics.com/docs/images/devices/compare/compare-over-time.png)
 </Frame>
 
-The deployment is compared with its parent, the deployment it was based on. Choose another
-deployment on either side to compare a different pair. To return this device to the
+The deployment is compared with its parent, the deployment it was based on, and a menu
+opens so you can choose a different one. To return this device to the
 deployment it's running now, click the **Back to current deployment** (undo) button.
 
 ## Read the summary
@@ -64,15 +64,15 @@ The label next to a file's name shows how it differs:
 
 | Label | Meaning |
 |-------|---------|
-| `1A` `2M` `1D` | The number of values added, modified and deleted. |
+| `1D` `2M` `1A` | The number of values deleted, modified and added. |
 | `ADDED` | The file is only in the head deployment. |
 | `REMOVED` | The file is only in the base deployment. |
 | `DIFFERENT FORMAT` | The file's format differs, such as JSON and YAML, so Miru can't diff it. |
 | `UNCHANGED` | The file is the same in both deployments. |
 
 Files from a config type with several
-[instance slots](/cfg-mgmt/concepts/schemas/annotations#instance-slots) show the slot name
-first, then the config type.
+[instance slots](/cfg-mgmt/concepts/schemas/annotations#instance-slots) show the config type
+first, then the slot name.
 
 In a diff, added lines are green, deleted lines are red, and modified lines are yellow with
 the old and new values side by side. Click a row such as "16 unchanged lines" to show the
@@ -81,5 +81,4 @@ lines it hides.
 ## Share a comparison
 
 Click the **Copy link** button in the top right corner to copy a link to the comparison.
-If you haven't chosen a deployment for the device you opened, the link always shows its
-current one.
+If you haven't chosen a deployment on a side, the link may show a newer one later.
