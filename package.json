@@ -4,7 +4,7 @@
   "packageManager": "pnpm@10.17.0",
   "scripts": {
     "dev": "cd docs && mint dev",
-    "lint": "./scripts/lint.sh && tstools lint --paths '**/*.js,**/*.jsx,**/*.mjs'",
+    "lint": "./scripts/lint.sh && tstools lint",
     "validate": "cd docs && mint validate",
     "test:lint": "./tests/test-lint.sh"
   },
@@ -15,7 +15,7 @@
     "eslint-plugin-react-hooks": "7.1.1",
     "eslint-plugin-simple-import-sort": "14.0.0",
     "mint": "4.3.191",
-    "tstools": "github:mirurobotics/tstools#3b1359dc41c0e0fa023ea3692f0e6e9e30668ea1",
+    "tstools": "github:mirurobotics/tstools#dca3a6c6b012dd27c142236fc450217035020904",
     "typescript": "6.0.3",
     "typescript-eslint": "8.77.0"
   },
