@@ -8,7 +8,6 @@ export const Dropdown = ({
 }) => {
     const [isOpen, setIsOpen] = React.useState(defaultOpen);
     const chevron = {
-        className: "transition-transform duration-200 opacity-50 flex-shrink-0",
         style: { transform: isOpen ? "rotate(90deg)" : undefined },
         width: "16",
         height: "16",
@@ -32,7 +31,7 @@ export const Dropdown = ({
                     {title}
                 </span>
                 <span className="flex flex-shrink-0 w-4 h-4 overflow-hidden">
-                    <svg {...chevron}>
+                    <svg className="transition-transform duration-200 opacity-50 flex-shrink-0" {...chevron}>
                         <polyline points="6 4 10 8 6 12"></polyline>
                     </svg>
                 </span>
