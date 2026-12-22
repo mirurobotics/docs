@@ -10,15 +10,15 @@ export default [
       "node_modules/**",
       "output/**",
       "videos/**",
-      "changelog/**"
-    ]
+      "changelog/**",
+    ],
   },
   {
     ...mdx.flat,
     files: ["docs/**/*.mdx", "tests/lint-fixtures/**/*.mdx"],
     rules: {
       ...mdx.flat.rules,
-      "mdx/remark": "off"
-    }
-  }
+      "mdx/remark": "off",
+    },
+  },
 ];

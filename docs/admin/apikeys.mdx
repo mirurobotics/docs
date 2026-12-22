@@ -8,7 +8,7 @@ import { AdminBadge } from '/snippets/components/role-badges.jsx';
 
 <Framed 
 background="https://assets.mirurobotics.com/docs/images/apikeys/background.jpeg" 
-image="https://assets.mirurobotics.com/docs/images/apikeys/hero.png" 
+image="https://assets.mirurobotics.com/docs/images/apikeys/hero.v2.png" 
 borderWidth="28px"
 innerRadius="10px"
 outerRadius="12px"
@@ -23,11 +23,11 @@ Your API keys carry many privileges, so be sure to keep them secure! Do not shar
 <PlatformUnsupportedBadge />
 
 To create an API key, navigate to the
-[API Keys page](https://app.mirurobotics.com/settings/secrets) and click **New API Key**
-in the top right.
+[API Keys page](https://app.mirurobotics.com/settings/secrets) and click **+ API key**
+in the top right corner of the list.
 
 <Frame>
-  ![New API Key Button](https://assets.mirurobotics.com/docs/images/apikeys/create-button-v2.png)
+  ![API Key Button](https://assets.mirurobotics.com/docs/images/apikeys/create-button.v3.png)
 </Frame>
 
 The **Create API Key** page will open. Enter a name and an optional description, then
@@ -36,7 +36,7 @@ of its row. Click **Create**. For a full reference of available scopes, see the 
 API [Authorization](/developers/platform-api/authz) page.
 
 <Frame>
-  ![Create API Key Page](https://assets.mirurobotics.com/docs/images/apikeys/create-page.png)
+  ![API Key Scopes](https://assets.mirurobotics.com/docs/images/apikeys/scopes.png)
 </Frame>
 
 A dialog will appear with the new key. Copy it before clicking **Done**. It can never be
@@ -47,17 +47,16 @@ retrieved again; if you lose it, create a new one.
 <PlatformApiBadge endpoint="api-keys/list" />
 
 To view your workspace's API keys, navigate to the
-[API Keys page](https://app.mirurobotics.com/settings/secrets). Each key is listed by
-name; click a key to expand it and see its details:
+[API Keys page](https://app.mirurobotics.com/settings/secrets). Each key is listed with
+its name and when it was last used. Click a key to expand it and see its details:
 
-- **Last used:** when the key was last used, or Never used.
 - **Description:** what the key is for, or None.
 - **Created:** when the key was created.
 - **Created by:** who created the key.
 - **Scopes:** what the key can access.
 
 <Frame>
-  ![API Key Details](https://assets.mirurobotics.com/docs/images/apikeys/details.png)
+  ![API Key Details](https://assets.mirurobotics.com/docs/images/apikeys/details.v2.png)
 </Frame>
 
 ## Edit an API key  <AdminBadge />
@@ -68,28 +67,20 @@ To edit an API key, click the ellipses **(...)** on the key, or right-click it, 
 select **Edit**.
 
 <Frame>
-  ![Edit API Key Menu](https://assets.mirurobotics.com/docs/images/apikeys/edit-menu.png)
+  ![API Key Menu](https://assets.mirurobotics.com/docs/images/apikeys/key-menu.png)
 </Frame>
 
 The **Edit API Key** page will open. Change the key's name, description, or scopes, then
-click **Save**. The key itself doesn't change, so anything using it keeps working with
-the new scopes.
-
-<Frame>
-  ![Edit API Key Page](https://assets.mirurobotics.com/docs/images/apikeys/edit-page.png)
-</Frame>
+click **Save**. The key itself doesn't change, so you don't need to replace it. Scope
+changes take effect within 30 seconds, after which requests that need a removed scope fail.
 
 ## Delete an API key  <AdminBadge />
 
 <PlatformUnsupportedBadge />
 
-Deleting an API key immediately revokes it. Attempting to authenticate with a deleted API key will fail. Furthermore, deleting an API key is irreversible. Once an API key is deleted, it cannot be recovered.
+Deleting an API key revokes it within 30 seconds, after which requests using it fail. This action is irreversible.
 
-To delete an API key, click the ellipses **(...)** on the key, or right-click it, and
+To delete an API key, click the ellipses (...) on the key, or right-click it, and
 select **Delete**.
 
-<Frame>
-  ![Delete API Key Menu](https://assets.mirurobotics.com/docs/images/apikeys/delete-menu.png)
-</Frame>
-
-A confirmation dialog will appear. Hit **Delete** to confirm the deletion.
+A confirmation dialog will appear. Click Delete to confirm.
