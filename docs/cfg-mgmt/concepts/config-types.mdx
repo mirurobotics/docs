@@ -8,7 +8,7 @@ import { PlatformApiBadge, PlatformUnsupportedBadge } from '/snippets/components
 import { AdminBadge, PublisherBadge } from '/snippets/components/role-badges.jsx';
 import ConfigTypeDef from '/snippets/definitions/config-type.mdx';
 
-<Framed image="https://assets.mirurobotics.com/docs/images/config-types/header:page.png" background="https://assets.mirurobotics.com/docs/images/config-types/background.jpeg" borderWidth="24px 0 0 32px" innerRadius="8px 0 0 0" />
+<Framed image="https://assets.mirurobotics.com/docs/images/config-types/header:page.v2.png" background="https://assets.mirurobotics.com/docs/images/config-types/background.jpeg" borderWidth="24px 0 0 32px" innerRadius="8px 0 0 0" />
 
 <ConfigTypeDef />
 
@@ -42,42 +42,42 @@ import ConfigTypeDef from '/snippets/definitions/config-type.mdx';
 
 <PlatformApiBadge endpoint="config-types/get" />
 
-To view your workspace's config types, navigate to the [Config Types page](https://app.mirurobotics.com/configs).
+To view your workspace's config types, navigate to the [Config Types page](https://app.mirurobotics.com/settings/configs).
 
 ## Create a config type  <PublisherBadge />
 
 <PlatformApiBadge endpoint="config-types/create" />
 
-Navigate to the [Config Types page](https://app.mirurobotics.com/configs) and click **New Config Type** in the top right corner.
+Navigate to the [Config Types page](https://app.mirurobotics.com/settings/configs) and click **+ Config** in the top right corner of the list.
 
 <Frame>
-  ![Create Config Type Page](https://assets.mirurobotics.com/docs/images/config-types/create-page.png)
+  ![Create Config Type Page](https://assets.mirurobotics.com/docs/images/config-types/create-page.v2.png)
 </Frame>
 
 Fill in the fields, then click **Create**.
 
 <Frame>
-  ![Create Config Type Dialog](https://assets.mirurobotics.com/docs/images/config-types/create-dialog.png)
+  ![Create Config Type Dialog](https://assets.mirurobotics.com/docs/images/config-types/create-dialog.v2.png)
 </Frame>
 
 <Warning>
   Config type slugs are immutable and cannot be modified after creation.
 </Warning>
 
-## Edit a config type  <PublisherBadge />
+## Rename a config type  <PublisherBadge />
 
 <PlatformApiBadge endpoint="config-types/update" />
 
-Navigate to the [Config Types page](https://app.mirurobotics.com/configs), click the ellipses (...) on the config type you want to edit, and hit **Edit**.
+Navigate to the [Config Types page](https://app.mirurobotics.com/settings/configs), click the ellipses (...) on the config type you want to rename, and hit **Rename**.
 
 <Frame>
-  ![Config Type Ellipses Dropdown](https://assets.mirurobotics.com/docs/images/config-types/ellipses-dropdown.png)
+  ![Config Type Rename Action](https://assets.mirurobotics.com/docs/images/config-types/rename-menu.png)
 </Frame>
 
-Update the desired fields, then click **Save**.
+Update the name, then click **Rename**.
 
 <Frame>
-  ![Edit Config Type Dialog](https://assets.mirurobotics.com/docs/images/config-types/edit-dialog.png)
+  ![Rename Config Type Dialog](https://assets.mirurobotics.com/docs/images/config-types/rename-dialog.png)
 </Frame>
 
 ## Archive a config type  <PublisherBadge />
@@ -98,7 +98,7 @@ To archive a config type, click the ellipses (...) on the config type and select
 **Archive**.
 
 <Frame>
-  ![Config Type Ellipses Dropdown](https://assets.mirurobotics.com/docs/images/config-types/ellipses-dropdown.png)
+  ![Config Type Archive Action](https://assets.mirurobotics.com/docs/images/config-types/archive-menu.png)
 </Frame>
 
 A dialog will appear. Hit **Archive** to confirm the archive.
@@ -107,13 +107,19 @@ A dialog will appear. Hit **Archive** to confirm the archive.
   ![Archive Config Type Dialog](https://assets.mirurobotics.com/docs/images/config-types/archive-dialog.png)
 </Frame>
 
-## Unarchive a config type
+## Unarchive a config type  <PublisherBadge />
 
 <PlatformUnsupportedBadge />
 
 Unarchiving removes the archive restrictions placed on it, allowing releases and schemas to be created with it again.
 
-To unarchive a config type, click the ellipses (...) on the archived config type and select **Unarchive**.
+Archived config types are hidden at the bottom of the list. Click **Show _N_ archived config types** to reveal them, then click the ellipses (...) on the config type you want to unarchive and select **Unarchive**.
+
+<Frame>
+  ![Config Type Unarchive Action](https://assets.mirurobotics.com/docs/images/config-types/unarchive-menu.png)
+</Frame>
+
+A dialog will appear. Hit **Unarchive** to confirm.
 
 ## Delete a config type  <AdminBadge />
 
@@ -121,12 +127,12 @@ To unarchive a config type, click the ellipses (...) on the archived config type
 
 Deleting a config type is irreversible. Once a config type is deleted, it cannot be recovered.
 
-Deleting a config type is only possible if there are no config instances for that config type. If a config type cannot be deleted, try [archiving](#archive-a-config-type) it instead.
+Deleting a config type is only possible if it has no [config schemas](/cfg-mgmt/concepts/schemas/manage). If a config type cannot be deleted, try [archiving](#archive-a-config-type) it instead.
 
 To delete a config type, click the ellipses of the config type you want to delete and select **Delete**.
 
 <Frame>
-  ![Config Type Ellipses Dropdown](https://assets.mirurobotics.com/docs/images/config-types/ellipses-dropdown.png)
+  ![Config Type Delete Action](https://assets.mirurobotics.com/docs/images/config-types/delete-menu.png)
 </Frame>
 
 A confirmation dialog will appear. Hit **Delete** to confirm the deletion.
