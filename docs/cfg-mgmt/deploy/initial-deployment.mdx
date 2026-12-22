@@ -14,17 +14,16 @@ To deploy configurations to a device, you must hold the <OperatorBadge size="sm"
 To create a device's initial deployment, navigate to the
 [Devices page](https://app.mirurobotics.com/devices).
 
+Only devices that have been [provisioned](/provision-devices/overview), but never deployed to, are candidates for an initial deployment. Click the device you want to initialize, then open its **Editor** tab if it isn't already open.
+
+## Select a release
+
+In the empty editor, click **Select a release**, then click the release for the device's
+first deployment.
+
 <Frame>
-  ![Initial Deployment Devices Page](https://assets.mirurobotics.com/docs/images/editor/init/devices-page.png)
+  ![Select a release](https://assets.mirurobotics.com/docs/images/editor/init/select-release.png)
 </Frame>
-
-Only devices that have been [provisioned](/provision-devices/overview), but never deployed to, are candidates for an initial deployment. Click the device you want to initialize.
-
-## Set the release
-
-The editor opens with the **Set Release** dialog. Choose the release for the device's
-first deployment and click **Select**. If the dialog doesn't appear, click **Select a
-release** in the editor.
 
 <Note>
   If no releases are shown, you will need to
@@ -34,12 +33,12 @@ release** in the editor.
 
 ## Edit configs
 
-Once the release is set, the editor opens in **draft mode**. Since this is the 
-first deployment, it automatically fills with default values from your release's 
-config schemas.
+Once you select a release, the editor fills with default values from the release's
+config schemas. Edit the files as needed. The **Changes** panel lists every file as
+added, since this is the first deployment.
 
 <Frame>
-  ![First Draft](https://assets.mirurobotics.com/docs/images/editor/init/first-draft.png)
+  ![First Draft](https://assets.mirurobotics.com/docs/images/editor/init/first-draft.v2.png)
 </Frame>
 
 <Info>
@@ -50,7 +49,8 @@ For a detailed overview of the editor interface see the
 ## Deploy
 
 Once you're satisfied with the configuration, click **Deploy** to open the deploy
-dialog.
+dialog. If the device is offline, **Deploy** is disabled unless
+[Allow offline deployments](/cfg-mgmt/deploy/config-editor#editor-settings) is on.
 
 <Steps>
   <Step title="Review changes">
@@ -69,19 +69,15 @@ dialog.
   </Step>
 </Steps>
 
-After a successful deployment, the editor switches to the **History** tab and
-displays the new deployment. The deployment status will turn green, indicating that the
+After a successful deployment, a message appears with a **View changes** button. Click it
+to open the deployment in the device's **History** tab. Its status turns green once the
 device has received the configurations.
-
-<Frame>
-  ![Initial Deployment History](https://assets.mirurobotics.com/docs/images/editor/init/history.png)
-</Frame>
 
 ## Summary
 
 | Step | What happens |
 |------|-------------|
-| **Select device** | Click a device on the Devices page to open the editor. |
-| **Set release** | Choose a release version to define the device's config schema. |
+| **Select device** | Click a device on the Devices page and open its **Editor** tab. |
+| **Select a release** | Choose the release that defines the device's config schemas. |
 | **Edit configs** | Modify the default configuration values in the editor. |
 | **Deploy** | Queue the configurations for deployment. |
