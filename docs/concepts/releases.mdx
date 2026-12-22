@@ -6,11 +6,11 @@ import { CliBadge } from '/snippets/components/cli-link.jsx';
 import { ImmutableBadge } from '/snippets/components/field-badges.jsx';
 import { Framed } from '/snippets/components/framed.jsx';
 import { PlatformApiBadge } from '/snippets/components/platform-api-link.jsx';
-import { AdminBadge, PublisherBadge } from '/snippets/components/role-badges.jsx';
+import { AdminBadge, OperatorBadge, PublisherBadge } from '/snippets/components/role-badges.jsx';
 import ReleaseDef from '/snippets/definitions/release.mdx';
 import SemVer from '/snippets/releases/semver.mdx';
 
-<Framed background="https://assets.mirurobotics.com/docs/images/releases/background.jpeg" image="https://assets.mirurobotics.com/docs/images/releases/hero.png" borderWidth="36px 0 0 56px" innerRadius="8px 0 0 0" />
+<Framed background="https://assets.mirurobotics.com/docs/images/releases/background.jpeg" image="https://assets.mirurobotics.com/docs/images/releases/header:list.png" borderWidth="24px" innerRadius="8px" />
 
 <ReleaseDef />
 
@@ -44,8 +44,11 @@ import SemVer from '/snippets/releases/semver.mdx';
 <PlatformApiBadge endpoint="releases/get" />
 
 To view a release, click into it from the
-[Releases page](https://app.mirurobotics.com/releases) and open the **Overview** tab:
+[Releases page](https://app.mirurobotics.com/releases) and select the **Overview** tab in the
+left navigation:
 
+- **Created** and **Commit:** when the release was created and by whom, and its
+  [Git commit](/cfg-mgmt/create-a-release#git-commit).
 - **Active** and **Staged:** how many devices are on this release, and how many have a
   deployment staged for it.
 - **Schemas:** the release's config schemas. Click one to view it.
@@ -53,8 +56,51 @@ To view a release, click into it from the
   [file rules](/data-uploads/concepts/file-rules/overview#view-a-file-rule).
 
 <Frame>
-  ![Release Overview](https://assets.mirurobotics.com/docs/images/releases/overview-tab.png)
+  ![Release Overview](https://assets.mirurobotics.com/docs/images/releases/overview-tab.v2.png)
 </Frame>
+
+## View staged devices
+
+A release's **Staging** tab lists every device with a deployment
+[staged](/cfg-mgmt/deploy/staging-area) on the release. To view it, click into the release
+and select the Staging tab in the left navigation.
+
+<Frame>
+  ![Release Staging Tab](https://assets.mirurobotics.com/docs/images/releases/staging-tab.png)
+</Frame>
+
+Click a row to view its deployment, or click the device's name to open the device's own
+Staging tab, where deployments are
+[staged](/cfg-mgmt/deploy/staging-area#stage-a-deployment) and
+[edited](/cfg-mgmt/deploy/staging-area#edit-a-deployment).
+
+## Deploy or archive staged deployments  <OperatorBadge />
+
+<PlatformApiBadge endpoint="deployments/deploy" />
+<PlatformApiBadge endpoint="deployments/archive" />
+
+**Single deployment**
+
+In the release's Staging tab, click the ellipses **(...)** on the deployment, or right-click
+it, and select **Deploy** or **Archive**.
+
+<Frame>
+  ![Staged Deployment Actions](https://assets.mirurobotics.com/docs/images/releases/staging-menu.png)
+</Frame>
+
+**Multiple deployments**
+
+Select the checkboxes of the deployments, then click Deploy or Archive at the bottom of the
+page.
+
+<Frame>
+  ![Bulk Deploy and Archive](https://assets.mirurobotics.com/docs/images/releases/staging-bulk-actions.png)
+</Frame>
+
+A dialog will appear. Hit Deploy or Archive to confirm.
+
+[Drifted](/cfg-mgmt/deploy/staging-area#deployment-drift) deployments can't be deployed until
+you [resolve the drift](/cfg-mgmt/deploy/staging-area#resolve-drift).
 
 ## Create a release  <PublisherBadge />
 
@@ -68,14 +114,18 @@ Releases are created via the CLI — visit the config management [create a relea
 Duplicating a release creates a new release with the same config schemas, file rules,
 and git information, under a new version. Deployments aren't copied.
 
-To duplicate a release, click the ellipses **(...)** on the release, or right-click it,
-and select **Duplicate**.
+On the [Releases page](https://app.mirurobotics.com/releases), click the ellipses (...) on the
+release, or right-click it, and select **Duplicate**.
 
 <Frame>
-  ![Release Ellipses Dropdown](https://assets.mirurobotics.com/docs/images/releases/duplicate-menu.png)
+  ![Release Ellipses Dropdown](https://assets.mirurobotics.com/docs/images/releases/duplicate-menu.v2.png)
 </Frame>
 
-A dialog will appear. Input the new version name and hit **Create**.
+Enter the new release's version and hit **Create**.
+
+<Frame>
+  ![Duplicate Release Dialog](https://assets.mirurobotics.com/docs/images/releases/duplicate-dialog.png)
+</Frame>
 
 ## Archive a release  <PublisherBadge />
 
@@ -87,29 +137,29 @@ New devices cannot be deployed with an archived release and existing devices can
 
 Archiving a release retains its config schemas and deployment history, and releases can be unarchived at any time.
 
-To archive a release, click the ellipses **(...)** on the release, or right-click it, and
-select **Archive**.
+On the [Releases page](https://app.mirurobotics.com/releases), click the ellipses (...) on the
+release, or right-click it, and select Archive.
 
 <Frame>
-  ![Archive Release Ellipses Dropdown](https://assets.mirurobotics.com/docs/images/releases/archive-menu.png)
+  ![Archive Release Ellipses Dropdown](https://assets.mirurobotics.com/docs/images/releases/archive-menu.v2.png)
 </Frame>
 
-A dialog will appear. Hit **Archive** to confirm the archive.
+A dialog will appear. Hit Archive to confirm the archive.
 
-## Unarchive a release
+## Unarchive a release  <PublisherBadge />
 
 <PlatformApiBadge endpoint="releases/unarchive" />
 
 Unarchiving a release makes it available for any device to deploy from it again.
 
-Find the release among the archived releases, click the ellipses **(...)**, or
-right-click it, and select **Unarchive**.
+On the [Releases page](https://app.mirurobotics.com/releases), select the **Archived** tab. Click
+the ellipses (...) on the release, or right-click it, and select **Unarchive**.
 
 <Frame>
-  ![Unarchive Release Ellipses Dropdown](https://assets.mirurobotics.com/docs/images/releases/unarchive-menu.png)
+  ![Unarchive Release Ellipses Dropdown](https://assets.mirurobotics.com/docs/images/releases/unarchive-menu.v2.png)
 </Frame>
 
-A dialog will appear. Hit **Unarchive** to confirm the unarchive.
+A dialog will appear. Hit Unarchive to confirm the unarchive.
 
 ## Delete a release  <AdminBadge />
 
@@ -117,11 +167,11 @@ A dialog will appear. Hit **Unarchive** to confirm the unarchive.
 
 A release can only be deleted if it has no deployments, including staged ones. Otherwise, the release cannot be deleted; [archive it](#archive-a-release) instead.
 
-To delete a release, click the ellipses **(...)** on the release, or right-click it, and
-hit **Delete**.
+On the [Releases page](https://app.mirurobotics.com/releases), click the ellipses (...) on the
+release, or right-click it, and select **Delete**.
 
 <Frame>
-  ![Release Ellipses Dropdown](https://assets.mirurobotics.com/docs/images/releases/delete-menu.png)
+  ![Release Ellipses Dropdown](https://assets.mirurobotics.com/docs/images/releases/delete-menu.v2.png)
 </Frame>
 
-A confirmation dialog will appear. Hit **Delete** to confirm the deletion.
+A confirmation dialog will appear. Hit Delete to confirm the deletion.
