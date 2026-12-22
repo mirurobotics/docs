@@ -1,3 +1,5 @@
+/* global Badge, Tooltip */
+
 export const SupportedBadge = ({ size = "sm" }) => (
     <Tooltip tip="Actively maintained with bug fixes and security patches">
         <Badge icon="circle-check" color="green" size={size}>Supported</Badge>

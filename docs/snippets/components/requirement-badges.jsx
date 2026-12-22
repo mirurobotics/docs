@@ -1,3 +1,5 @@
+/* global Badge, Tooltip */
+
 export const RequiredBadge = ({ size = "sm" }) => {
     return (
         <Tooltip tip="Required when creating a release">

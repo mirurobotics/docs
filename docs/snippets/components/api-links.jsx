@@ -1,11 +1,4 @@
-/**
- * Link to a Device API endpoint on the latest reference.
- * The /references/device-api/latest redirect in docs.json is what moves when a version ships.
- *
- * @param {string} endpoint - Path after /endpoints/, e.g. "calibrations/create"
- * @param {boolean} [newTab] - Open link in a new tab
- * @param {React.ReactNode} children - Link text
- */
+/** Links to the latest Device API reference; docs.json redirects /latest to the newest version. */
 export const DeviceApiLink = ({ endpoint, newTab, children }) => {
   const href = `/references/device-api/latest/endpoints/${endpoint}`;
   if (newTab) {

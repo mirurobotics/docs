@@ -1,3 +1,5 @@
+/* global Badge, Tooltip */
+
 export const OwnerBadge = ({ size = "md" }) => {
     return (
         <Tooltip 

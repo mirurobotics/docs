@@ -1,3 +1,5 @@
+/* global Card, React */
+
 export const CardNewTab = ({ children, ...props }) => {
   const ref = React.useRef(null);
 
