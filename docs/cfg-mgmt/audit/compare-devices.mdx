@@ -6,133 +6,80 @@ import { Framed } from '/snippets/components/framed.jsx';
 
 <Framed
     background="https://assets.mirurobotics.com/docs/images/devices/background.jpeg"
-    image="https://assets.mirurobotics.com/docs/images/devices/compare/hero.png"
-    borderWidth="30px 0 0 30px"
-    innerRadius="8px 0 0 0"
+    image="https://assets.mirurobotics.com/docs/images/devices/compare/hero.v2.png"
+    borderWidth="28px"
+    innerRadius="8px"
+    outerRadius="14px"
 />
 
-Compare lets you inspect the configuration differences between two device
-deployments side by side — whether that's two different devices or two
-deployments on the same device. It's read-only, so anyone on your workspace can
-use it.
+Compare shows the configuration differences between two deployments, whether they're on
+two different devices or on the same device. It's read-only, so anyone in your workspace
+can use it.
 
-Open it from the sidebar under **Devices → Compare**.
+To open it, click a device on the [Devices page](https://app.mirurobotics.com/devices) and
+select the **Compare** tab.
 
-## Layout
+## Compare two devices
 
-The page is split into three stacked regions:
+A comparison shows what changes from the **Base** on the left to the **Head** on the
+right. The device you opened is the head, and you choose the base.
 
-- **Selection** — Pick the **Base** (left) and **Head** (right)
-  device and deployment, with a swap button between them.
-- **Summary** — A collapsible overview of every difference across all files.
-- **Files** — A per-file diff card for each configuration file.
+1. Under Base, click **Select device...** and choose a device. Devices without a current
+   deployment can't be selected.
+2. Both sides start on the device's current deployment. To compare a different one, click
+   the deployment under either device and choose another.
 
----
+To switch the base and head, click the arrows between them. To choose a different device,
+open the device menu again, or click the **Clear device** (X) button to start over.
 
-## Selection
+## Compare over time
 
-Each side — **Base** and **Head** — has a device picker and a deployment
-picker. Make your selections to load the comparison.
-
-<Frame>
-  ![Selection Header](https://assets.mirurobotics.com/docs/images/devices/compare/selection.png)
-</Frame>
-
-<Steps>
-    <Step title="Pick a base device">
-        Click the device picker (**Select device...**) and choose a device. Devices 
-        with no deployments are disabled since there's nothing to compare.
-    </Step>
-    <Step title="Pick a base deployment">
-        The deployment picker (**Select deployment...**) is enabled once a
-        device is selected. Each row shows the deployment ID and description, and
-        the device's live deployment is marked with a **current** badge. It
-        defaults to the current deployment.
-    </Step>
-    <Step title="Repeat for the head">
-        Choose a device and deployment for the **Head** side the same way.
-    </Step>
-</Steps>
-
-<Note>
-    **You can compare a device against itself.** You don't need two devices —
-    pick the **same device** for both **Base** and **Head**, then choose two
-    different deployments to see exactly what changed between them.
-</Note>
-
----
-
-## Summary
-
-The summary card sits above the files and totals every difference at a glance.
-Its header reads, for example, **"17 diffs across 3 of 3 files"**, or
-**"No differences — configurations are identical"** when the two deployments
-match.
-
-When there are changes, click the header to expand a per-file breakdown.
+To see what changed between two deployments on the same device, click the
+**Compare over time** (clock) button.
 
 <Frame>
-  ![Compare Summary](https://assets.mirurobotics.com/docs/images/devices/compare/summary.png)
+  ![Compare Over Time Button](https://assets.mirurobotics.com/docs/images/devices/compare/compare-over-time.png)
 </Frame>
 
-Each file section shows the file name and a label — **ADDED**, **REMOVED**,
-**DIFFERENT FORMAT**, or a change count (e.g. "5 changes"). Within a section, every
-change lists:
+The deployment is compared with its parent, the deployment it was based on. Choose another
+deployment on either side to compare a different pair. To return this device to the
+deployment it's running now, click the **Back to current deployment** (undo) button.
 
-- The **type** of change — added, modified, or deleted — color-coded green,
-  yellow, or red respectively.
-- The **JSON path** of the affected value (e.g.
-  `kinematics > slip_compensation_enabled`). Long paths are truncated to the
-  first and last segments; hover to see the full path.
+## Read the summary
 
----
-
-## Files
-
-Below the summary, every configuration file appears as its own collapsible
-card.
+The summary counts the differences across all files. Click it to list every change by
+file, with its type and its path within the file.
 
 <Frame>
-  ![Compare Files](https://assets.mirurobotics.com/docs/images/devices/compare/files.png)
+  ![Compare Summary](https://assets.mirurobotics.com/docs/images/devices/compare/summary.v2.png)
 </Frame>
 
-Each card shows the file name and a status badge:
+## Read the file diffs
 
-- **UNCHANGED** — No differences between the two deployments.
-- **ADDED** (green) — The file exists only in the head deployment.
-- **REMOVED** (red) — The file exists only in the base deployment.
-- **DIFFERENT FORMAT** — The file has a different format in each deployment (for
-  example, JSON and YAML). Miru doesn't diff across formats.
-- For files with changes, a compact per-operation count — using **D** for deleted,
-  **M** for modified, and **A** for added, each color-coded.
+Each configuration file has its own card under **Files**, with changed files first. The
+first changed file is already open. Click a card to open or close it, or use the button
+to the right of Files to expand or collapse them all.
+
+The label next to a file's name shows how it differs:
+
+| Label | Meaning |
+|-------|---------|
+| `1A` `2M` `1D` | The number of values added, modified and deleted. |
+| `ADDED` | The file is only in the head deployment. |
+| `REMOVED` | The file is only in the base deployment. |
+| `DIFFERENT FORMAT` | The file's format differs, such as JSON and YAML, so Miru can't diff it. |
+| `UNCHANGED` | The file is the same in both deployments. |
 
 Files from a config type with several
-[instance slots](/cfg-mgmt/concepts/schemas/annotations#instance-slots) show the slot
-name first, then the config type.
+[instance slots](/cfg-mgmt/concepts/schemas/annotations#instance-slots) show the slot name
+first, then the config type.
 
-The first changed file is expanded by default. Expand any file to see the
-inline diff, with changes highlighted by color:
+In a diff, added lines are green, deleted lines are red, and modified lines are yellow with
+the old and new values side by side. Click a row such as "16 unchanged lines" to show the
+lines it hides.
 
-- **Green** — Added lines.
-- **Yellow** — Modified lines, showing the old and new value inline
-  (e.g. `old → new`).
-- **Red** — Removed lines.
+## Share a comparison
 
-Long runs of unchanged lines are collapsed into a summary row (e.g. "75
-unchanged lines"); click it to reveal the hidden lines.
-
-If Miru can't diff a file, the card says why above the file, for example "This file
-couldn't be parsed."
-
-<Info>
-    The toolbar has an expand/collapse-all toggle.
-</Info>
-
----
-
-## Sharing
-
-Your selections are saved in the page URL, so a comparison link always reopens the exact
-same view. Click the **copy-link** button in the top-right of the page header to
-copy the current URL and share it with your team.
-
+Click the **Copy link** button in the top right corner to copy a link to the comparison.
+If you haven't chosen a deployment for the device you opened, the link always shows its
+current one.
