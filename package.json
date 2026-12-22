@@ -4,7 +4,7 @@
   "packageManager": "pnpm@10.17.0",
   "scripts": {
     "dev": "cd docs && mint dev",
-    "lint": "./scripts/lint.sh && tstools lint",
+    "lint": "./scripts/lint.sh && tstools lint --paths '**/*.cjs,**/*.js,**/*.jsx,**/*.mjs'",
     "validate": "cd docs && mint validate",
     "test:lint": "./tests/test-lint.sh"
   },
