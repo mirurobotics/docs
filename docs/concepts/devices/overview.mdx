@@ -8,9 +8,9 @@ import DeviceDef from '/snippets/definitions/device.mdx';
 
 <Framed 
   background="https://assets.mirurobotics.com/docs/images/devices/background.jpeg" 
-  image="https://assets.mirurobotics.com/docs/images/devices/overview.png" 
-  borderWidth={"24px 0 0 36px"} 
-  innerRadius={"8px 0 0 0"} 
+  image="https://assets.mirurobotics.com/docs/images/devices/header:page.png" 
+  borderWidth="28px"
+  innerRadius="10px"
 />
 
 <DeviceDef />
@@ -46,6 +46,7 @@ Configurations are deployed to devices via the Miru Agent, a lightweight backgro
   - `activating`
   - `online`
   - `offline`
+  - `archived`
 
 </ParamField>
 
@@ -175,8 +176,8 @@ The only exception to this is when a device is [reprovisioned](/provision-device
 A device enters the `archived` state when it is [archived](/concepts/devices/manage#archive-a-device), and
 leaves it when it is [restored](/concepts/devices/manage#restore-an-archived-device).
 
-To view a device's status, hover over its name on the Devices page.
+The dot next to a device's name on the [Devices page](https://app.mirurobotics.com/devices) shows its status. Hover over the name to see when the device connected or was last seen.
 
 <Frame>
-  ![Device Status Hover](https://assets.mirurobotics.com/docs/images/devices/status-hover.png)
+  ![Device Status Hover](https://assets.mirurobotics.com/docs/images/devices/status-hover.v2.png)
 </Frame>
