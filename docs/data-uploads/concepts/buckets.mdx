@@ -61,13 +61,14 @@ To connect a bucket, follow the [GCS](/data-uploads/connect-a-bucket/gcs) or
 
 ## Verification
 
-When you connect a bucket or change its Role ARN, Miru checks its access before saving:
+When you connect a bucket, change its Role ARN, or unarchive it, Miru checks its access
+before saving:
 
 - It uploads an empty object under `.miru/probe/`, then tries to delete it. With the
   write-only access the connect guides grant, the object stays in the bucket.
 - For AWS buckets, it also confirms your role can't be assumed without the external ID.
 
-If a check fails, the bucket isn't saved.
+If a check fails, nothing is saved.
 
 ## Edit a bucket  <AdminBadge />
 
@@ -133,8 +134,8 @@ A confirmation dialog will appear. Click **Archive** to confirm.
 Unarchiving a bucket lets data uploads be written to it again.
 
 Archived buckets are hidden at the bottom of the list. Click **Show _N_ archived buckets**,
-then click the ellipses **(...)** on the bucket and select **Unarchive**. The bucket is
-unarchived right away, without a confirmation dialog.
+then click the ellipses **(...)** on the bucket and select **Unarchive**. There is
+no confirmation dialog. Miru [verifies](#verification) the bucket, then unarchives it.
 
 <Frame>
   ![Unarchive in an archived bucket's menu](https://assets.mirurobotics.com/docs/images/buckets/unarchive-menu.png)
