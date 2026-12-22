@@ -36,9 +36,17 @@ Open the device's Staging tab and click **Stage release**. If the device already
 staged releases, click the plus **(+)** at the top of the list instead. Then select the
 release to stage.
 
+<Frame>
+  ![Stage Release](https://assets.mirurobotics.com/docs/images/devices/staging/stage-release.png)
+</Frame>
+
 The staging editor opens with the device's current configurations. Configurations the
 device doesn't have yet start from the release's default values. If the release is
 already staged for the device, the editor opens with the staged configurations instead.
+
+<Frame>
+  ![Staging Editor](https://assets.mirurobotics.com/docs/images/devices/staging/editor.png)
+</Frame>
 
 Make any edits, then click **Stage**. Enter a description and click Stage again to
 confirm.
@@ -64,6 +72,10 @@ In a device's Staging tab, select a release from the list to see:
 - **Changes:** the differences from the deployment it was based on.
 - **Configurations:** the full contents of each config instance.
 
+<Frame>
+  ![Staged Changes](https://assets.mirurobotics.com/docs/images/devices/staging/changes.png)
+</Frame>
+
 ## Edit a deployment  <OperatorBadge />
 
 <PlatformApiBadge endpoint="deployments/create" />
@@ -87,6 +99,10 @@ device name to confirm, unless
 [**Skip deploy confirmation**](/cfg-mgmt/deploy/config-editor#editor-settings) is on, then
 click Deploy.
 
+<Frame>
+  ![Deploy Staged Deployment](https://assets.mirurobotics.com/docs/images/devices/staging/deploy.png)
+</Frame>
+
 Drifted deployments and deployments for devices that aren't activated can't be deployed.
 
 ## Archive a deployment  <OperatorBadge />
@@ -99,6 +115,10 @@ historical reference.
 
 Open the device's Staging tab, select the release, click the ellipses (...), and hit
 **Archive**. Click Archive again to confirm.
+
+<Frame>
+  ![Archive Staged Deployment](https://assets.mirurobotics.com/docs/images/devices/staging/archive.png)
+</Frame>
 
 ## Deployment drift
 
