@@ -4,6 +4,9 @@
  * Mintlify only evaluates the exported bindings in a snippet file, so module-level
  * helpers and constants are not in scope at render time. Each component below must
  * build its own href — when the latest API version changes, bump it in each.
+ *
+ * Place a badge on its own line directly beneath the section heading. Where a section
+ * covers several endpoints, link the primary one and keep the generic label.
  */
 
 /** Links to an endpoint of the latest Platform API version. */

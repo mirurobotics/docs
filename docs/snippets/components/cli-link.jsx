@@ -4,6 +4,8 @@
  * Mintlify only evaluates the exported bindings in a snippet file, so module-level
  * helpers and constants are not in scope at render time. Each component below must
  * build its own href.
+ *
+ * Place the badge on its own line directly beneath the section heading.
  */
 
 /** Marks an operation as available in the CLI; clears both underlines Mintlify gives a bare link. */
