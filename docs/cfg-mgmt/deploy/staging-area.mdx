@@ -11,35 +11,21 @@ import { OperatorBadge } from '/snippets/components/role-badges.jsx';
 
 ## Overview
 
-Staging a deployment prepares a release's configurations for a device without deploying
-them, so you can review them before rolling them out.
+Staging a deployment prepares configurations for a device without deploying them, so you
+can review them before rolling them out.
 
-A device can have one staged deployment per release. This allows you to prepare a device
+A device can have one deployment staged per release. This allows you to prepare a device
 for several releases at once.
 
-Staged deployments appear in two places:
-
-- **A device's Staging tab** lists the releases staged for that device. Stage, edit,
-  deploy, restage, and archive them here.
-- **A release's Staging tab** lists the devices staged on that release. Deploy or archive
-  them here, one at a time or in bulk.
-
-Once a staged deployment is deployed or archived, it leaves both tabs. Find it in the
-device's [history](/cfg-mgmt/audit/device-history) instead.
+A device's **Staging** tab lists the releases staged for it. Once a staged deployment is
+deployed or archived, it leaves the tab. Find it in the device's
+[history](/cfg-mgmt/audit/device-history) instead.
 
 ## View the staging area
 
 To view the releases staged for a device, navigate to the
 [Devices page](https://app.mirurobotics.com/devices), click into a device, and select the
 **Staging** tab in the left navigation.
-
-To view the devices staged on a release, navigate to the
-[Releases page](https://app.mirurobotics.com/releases), click into a release, and select
-the **Staging** tab in the left navigation.
-
-<Frame>
-  ![Release Staging Tab](https://assets.mirurobotics.com/docs/images/releases/staging/page.png)
-</Frame>
 
 ## Stage a deployment  <OperatorBadge />
 
@@ -78,9 +64,6 @@ In a device's **Staging** tab, select a release from the list to see:
 - **Changes:** the differences from the deployment it was based on.
 - **Configurations:** the full contents of each config instance.
 
-In a release's **Staging** tab, click a row to open the deployment in a panel, or click
-the device's name to go to its **Staging** tab.
-
 ## Edit a deployment  <OperatorBadge />
 
 <PlatformApiBadge endpoint="deployments/create" />
@@ -99,21 +82,12 @@ existing staged deployment and creates a new one in its place.
 Deploying a staged deployment replaces the device's current deployment. The replaced
 deployment is archived. To restore its configurations, you must create a new deployment.
 
-**Single deployment**
-
 Open the device's **Staging** tab, select the release, and click **Deploy**. Type the
 device name to confirm, unless
 [**Skip deploy confirmation**](/cfg-mgmt/deploy/config-editor#editor-settings) is on, then
 click **Deploy**.
 
-**Multiple deployments**
-
-Open the release's **Staging** tab, select the checkbox of each device to deploy to, and
-click **Deploy** at the bottom of the page. Click **Deploy** again to confirm.
-
 Drifted deployments and deployments for devices that aren't activated can't be deployed.
-If your selection includes any, the button shows how many will be deployed, such as
-**Deploy (1)**.
 
 ## Archive a deployment  <OperatorBadge />
 
@@ -123,15 +97,8 @@ Archiving a staged deployment removes it from the staging area. This action is
 irreversible: an archived deployment can never be deployed, but it remains available for
 historical reference.
 
-**Single deployment**
-
 Open the device's **Staging** tab, select the release, click the ellipses (...), and hit
 **Archive**. Click **Archive** again to confirm.
-
-**Multiple deployments**
-
-Open the release's **Staging** tab, select the checkbox of each deployment to archive, and
-click **Archive** at the bottom of the page. Click **Archive** again to confirm.
 
 ## Deployment drift
 
