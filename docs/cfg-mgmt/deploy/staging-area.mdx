@@ -25,14 +25,14 @@ deployed or archived, it leaves the tab. Find it in the device's
 
 To view the releases staged for a device, navigate to the
 [Devices page](https://app.mirurobotics.com/devices), click into a device, and select the
-**Staging** tab in the left navigation.
+Staging tab in the left navigation.
 
 ## Stage a deployment  <OperatorBadge />
 
 <CliBadge command="device-stage" />
 <PlatformApiBadge endpoint="deployments/create" />
 
-Open the device's **Staging** tab and click **Stage release**. If the device already has
+Open the device's Staging tab and click **Stage release**. If the device already has
 staged releases, click the plus **(+)** at the top of the list instead. Then select the
 release to stage.
 
@@ -40,7 +40,7 @@ The staging editor opens with the device's current configurations. Configuration
 device doesn't have yet start from the release's default values. If the release is
 already staged for the device, the editor opens with the staged configurations instead.
 
-Make any edits, then click **Stage**. Enter a description and click **Stage** again to
+Make any edits, then click **Stage**. Enter a description and click Stage again to
 confirm.
 
 <Note>
@@ -56,7 +56,7 @@ using the <PlatformApiLink endpoint="deployments/create">create deployment endpo
 <CliBadge command="deployment-clone" />
 <PlatformApiBadge endpoint="deployments/get" />
 
-In a device's **Staging** tab, select a release from the list to see:
+In a device's Staging tab, select a release from the list to see:
 
 - **Deployment:** the description, ID, author, and creation date.
 - **History:** the staged deployment and the deployment it was based on. If it has
@@ -68,11 +68,11 @@ In a device's **Staging** tab, select a release from the list to see:
 
 <PlatformApiBadge endpoint="deployments/create" />
 
-Open the device's **Staging** tab, select the release, and click **Edit**. The staging
+Open the device's Staging tab, select the release, and click **Edit**. The staging
 editor opens with the staged configurations and shows how they differ from the device's
 current deployment.
 
-Make your edits and click **Stage**. Deployments are immutable, so this archives the
+Make your edits and click Stage. Deployments are immutable, so this archives the
 existing staged deployment and creates a new one in its place.
 
 ## Deploy a deployment  <OperatorBadge />
@@ -82,10 +82,10 @@ existing staged deployment and creates a new one in its place.
 Deploying a staged deployment replaces the device's current deployment. The replaced
 deployment is archived. To restore its configurations, you must create a new deployment.
 
-Open the device's **Staging** tab, select the release, and click **Deploy**. Type the
+Open the device's Staging tab, select the release, and click **Deploy**. Type the
 device name to confirm, unless
 [**Skip deploy confirmation**](/cfg-mgmt/deploy/config-editor#editor-settings) is on, then
-click **Deploy**.
+click Deploy.
 
 Drifted deployments and deployments for devices that aren't activated can't be deployed.
 
@@ -97,8 +97,8 @@ Archiving a staged deployment removes it from the staging area. This action is
 irreversible: an archived deployment can never be deployed, but it remains available for
 historical reference.
 
-Open the device's **Staging** tab, select the release, click the ellipses (...), and hit
-**Archive**. Click **Archive** again to confirm.
+Open the device's Staging tab, select the release, click the ellipses (...), and hit
+**Archive**. Click Archive again to confirm.
 
 ## Deployment drift
 
@@ -126,7 +126,7 @@ preventing misconfigurations.
 
 <PlatformApiBadge endpoint="deployments/drifts" />
 
-Open the device's **Staging** tab and select the drifted release. **History** lists the
+Open the device's Staging tab and select the drifted release. History lists the
 deployments made since it was staged. Click one to see what it changed.
 
 Then choose one of the following:
