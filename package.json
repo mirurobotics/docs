@@ -4,7 +4,7 @@
   "packageManager": "pnpm@10.17.0",
   "scripts": {
     "dev": "cd docs && mint dev",
-    "lint": "./scripts/lint.sh",
+    "lint": "./scripts/lint.sh && tstools lint",
     "validate": "cd docs && mint validate",
     "test:lint": "./tests/test-lint.sh"
   },
@@ -12,7 +12,9 @@
     "cspell": "10.7.0",
     "eslint": "10.17.0",
     "eslint-plugin-mdx": "3.10.2",
-    "mint": "4.3.191"
+    "mint": "4.3.191",
+    "tstools": "github:mirurobotics/tstools#3b1359dc41c0e0fa023ea3692f0e6e9e30668ea1",
+    "typescript": "^7.1.2"
   },
   "pnpm": {
     "overrides": {
