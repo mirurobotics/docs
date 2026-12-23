@@ -37,6 +37,13 @@ Below are the SDK versions released for a given API version.
 | `2025-10-21.zion`        | `v0.1.x - v0.6.x` |
 
 <Warning>
+  Some releases send the wrong API version by default:
+
+  - `v0.12.0` sends `2026-10-28.everglades`, which isn't supported, so its requests fail with a `400 Bad Request` error. Use `v0.13.0` or later.
+  - `v0.10.0` and `v0.11.0` send `2026-03-09.tetons`, so endpoints added after `tetons` fail with a `404 Not Found` error. Upgrade to `v0.13.0` or later, or set the version from the table when you create the client, such as `Miru(miru_version="2026-08-17.everglades")` for `v0.11.0`.
+</Warning>
+
+<Warning>
   The `2025-10-21.zion` API version uses the legacy [python-server-sdk](https://github.com/mirurobotics/python-server-sdk) repository and the `miru_server_sdk` import path. See <LinkNewTab href="/changelog/platform-api#2025-10-21-zion">changelog</LinkNewTab>.
 </Warning>
 
