@@ -24,7 +24,7 @@ Reprovisioning a Miru device does the following:
 
 If you reprovision a Miru device on a different physical machine, the old machine's authentication session is immediately invalidated and no longer connected to your workspace.
 
-Any [calibrations](/cfg-mgmt/concepts/calibrations) still waiting to upload from the machine you run the command on are deleted.
+Any [calibrations](/cfg-mgmt/concepts/calibrations) still waiting to upload from the machine you run the command on are deleted. Before Miru Agent [v0.12.4](/changelog/agent#v0-12-4), they can upload to the reprovisioned device instead.
 
 Reprovisioning fully maintains the device's deployment history in Miru. After reprovisioning, the device's deployment history picks up where it left off before reprovisioning occurred.
 
