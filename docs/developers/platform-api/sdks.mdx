@@ -40,7 +40,7 @@ Below are the SDK versions released for a given API version.
   Some releases send the wrong API version by default:
 
   - `v0.12.0` sends `2026-10-28.everglades`, which isn't supported, so its requests fail with a `400 Bad Request` error. Use `v0.13.0` or later.
-  - `v0.10.0` and `v0.11.0` send `2026-03-09.tetons`, so endpoints added after `tetons` fail with a `404 Not Found` error. Upgrade to `v0.13.0` or later, or set the version from the table when you create the client, such as `Miru(miru_version="2026-08-17.everglades")` for `v0.11.0`.
+  - `v0.10.0` and `v0.11.0` send `2026-03-09.tetons`, so requests and responses use the older `tetons` format, and endpoints added after `tetons` fail with a `404 Not Found` error. Upgrade to `v0.13.0` or later, or set the version from the table when you create the client, such as `Miru(miru_version="2026-08-17.everglades")` for `v0.11.0`.
 </Warning>
 
 <Warning>
