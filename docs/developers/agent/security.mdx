@@ -176,7 +176,7 @@ Applications on the same device reach the agent through its [Device API](/develo
 
 <Tabs>
   <Tab title="Linux">
-    The agent creates no listening network sockets. The Device API is a Unix domain socket at `/run/miru/miru.sock`.
+    By default, the agent creates no listening network sockets. The Device API is a Unix domain socket at `/run/miru/miru.sock`.
   </Tab>
   <Tab title="Windows">
     The Device API is a TCP listener bound to the loopback address `127.0.0.1` (port `6478` by default). The agent never listens on any other address.
