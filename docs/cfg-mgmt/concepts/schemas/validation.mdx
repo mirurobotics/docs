@@ -2,6 +2,8 @@
 title: "Validation"
 ---
 
+import EmptySchemas from '/snippets/schemas/empty-schemas.mdx';
+
 The primary purpose of schemas is to validate config instances.
 
 ## Example
@@ -85,19 +87,6 @@ While schemas provide significant value in production deployments, defining one 
 
 Many teams find it best to begin with an empty schema—one that accepts any configuration—and gradually add constraints. This approach allows you to define the most highly valued constraints first and progressively transition to stricter and stricter schemas as needed.
 
-Below are the empty schemas for JSON Schema and CUE, respectively. Replace `{config-type-slug}` with your [config type's slug](/cfg-mgmt/concepts/config-types#param-slug).
+Below are the empty schemas for JSON Schema and CUE, respectively. Replace `{your-config-type-slug}` with your [config type's slug](/cfg-mgmt/concepts/config-types#param-slug).
 
-<CodeGroup>
-
-```yaml JSON Schema
-$schema: "https://json-schema.org/draft/2020-12/schema"
-x-miru-config-type: "{config-type-slug}"
-```
-
-
-```cue CUE
-@miru(config_type="{config-type-slug}")
-{}
-```
-
-</CodeGroup>
+<EmptySchemas />

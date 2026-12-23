@@ -9,6 +9,7 @@ import CLIFlags from '/snippets/references/cli/releases/create/flags.mdx';
 import CreateNewSchemas from '/snippets/references/cli/releases/create/new-schemas.mdx';
 import Annotations from '/snippets/references/cli/releases/create/schema-annotations.mdx';
 import CLIUsage from '/snippets/references/cli/releases/create/usage.mdx';
+import EmptySchemas from '/snippets/schemas/empty-schemas.mdx';
 
 <Framed 
 background="https://assets.mirurobotics.com/docs/images/releases/background.jpeg" 
@@ -39,7 +40,7 @@ To create a release with the CLI, the following prerequisites must be met:
 
 [Config schemas](/cfg-mgmt/concepts/schemas/overview) don't need to be created separately from releases. The CLI creates the schemas in the same command as the release itself. Releases may contain any number of schemas, but they must contain at least one.
 
-Schemas may belong to multiple releases and are identified by hashing their content. Schemas with equivalent content are considered identical (even if comments, spacing, or other formatting is different).
+Schemas may belong to multiple releases and are identified by their [digest](/cfg-mgmt/concepts/schemas/overview#param-digest). Schemas with the same digest are considered identical (even if comments, spacing, or other formatting is different).
 
 ### Define the schemas
 
@@ -49,18 +50,7 @@ If you're not sure which language to use, we recommend starting with JSON Schema
 
 If you don't currently use a schema, we recommend starting with an empty schema, one that regards all config instances as valid. Over time, you can gradually add constraints to make it more strict.
 
-<CodeGroup>
-
-```yaml JSON Schema
-$schema: "https://json-schema.org/draft/2020-12/schema"
-x-miru-config-type: "{your-config-type-slug}"
-```
-
-```cue CUE
-@miru(config_type="{your-config-type-slug}")
-```
-
-</CodeGroup>
+<EmptySchemas />
 
 <Tip>
   Miru supports CUE packages as a way to split a schema's definition into multiple files. Read more in the [CUE documentation](/cfg-mgmt/concepts/schemas/languages/cue#cue-packages).

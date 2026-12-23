@@ -110,13 +110,12 @@ For the full list of annotations and their syntax in each schema language, visit
 
 ## Immutability
 
-Config schemas are **immutable**. A schema is created once as part of a
-release and never edited in place. To change what a config type accepts, you must create a new schema, release it, and deploy it to your devices.
+Config schemas are **immutable**. A schema is created once and never edited in place. To change what a config type accepts, you must create a new schema, release it, and deploy it to your devices.
 
 ## Git provenance
 
-Schemas are defined as files in your Git repository and created by
-[releasing them via the CLI](/cfg-mgmt/create-a-release). Each schema records the
+When you define schemas as files in your Git repository and
+[release them via the CLI](/cfg-mgmt/create-a-release), each schema records the
 Git commits it was released from — the commit itself and the schema file's paths
-relative to the repository root — so any schema in Miru can be traced back to the exact
+relative to the repository root — so the schema can be traced back to the exact
 lines that defined it.
