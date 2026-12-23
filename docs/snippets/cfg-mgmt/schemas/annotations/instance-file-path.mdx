@@ -1,7 +1,7 @@
 <ParamField path="instance file path">
   The instance file path is the absolute file system path where config instances for this schema are written on the device.
 
-  This annotation is optional and defaults to `/srv/miru/configs/{config-type-slug}.{instance-format}`. The default is a Linux path, so schemas for Windows devices must set an explicit path such as `C:\ProgramData\Miru\configs\mobility.json`.
+  This annotation is optional and defaults to `/srv/miru/configs/{config-type-slug}.yaml` for schemas written in YAML, and `/srv/miru/configs/{config-type-slug}.json` for schemas written in JSON or CUE. The default is a Linux path, so schemas for Windows devices must set an explicit path such as `C:\ProgramData\Miru\configs\mobility.json`.
 
   To share the same schema amongst multiple config instances, declare [instance slots](/cfg-mgmt/concepts/schemas/annotations#param-instance-slots) instead.
 

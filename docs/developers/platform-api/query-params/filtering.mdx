@@ -12,7 +12,7 @@ For example, when <PlatformApiLink endpoint="devices/list">listing devices</Plat
 
 Each list endpoint supports its own set of filter names. To see the filters supported by a specific endpoint, look for query parameters in the **Query Parameters** section containing _filter by_ in their description.
 
-`id` is a common filter amongst all list endpoints. It allows you to filter by a resource's unique identifier. For example, when listing devices, you can filter by the <PlatformApiLink endpoint="devices/list#parameter-id"><strong>device id</strong></PlatformApiLink> using **`id=<device-id>`** in the request URL.
+Every list endpoint except <PlatformApiLink endpoint="calibrations/list">listing calibrations</PlatformApiLink> supports the `id` filter, which lets you filter by a resource's unique identifier. For example, when listing devices, you can filter by the <PlatformApiLink endpoint="devices/list#parameter-id"><strong>device id</strong></PlatformApiLink> using **`id=<device-id>`** in the request URL.
 
 The following uses the `id=dvc_123` filter to include only the device with the `dvc_123` `id`:
 

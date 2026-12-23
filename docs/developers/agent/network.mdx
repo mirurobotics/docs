@@ -13,6 +13,17 @@ Allow outbound traffic from the device to the following hosts:
 | `api.mirurobotics.com` | TCP `443` | HTTPS | 
 | `mqtt.mirurobotics.com` | TCP `443` | MQTT over TLS |
 
+### Data uploads
+
+To [upload data](/data-uploads/overview), the agent connects directly to your bucket. If you use data uploads, also allow outbound HTTPS traffic on TCP port `443` to your bucket's host:
+
+| Bucket | Host |
+|--------|------|
+| Amazon S3 | `<bucket>.s3.<region>.amazonaws.com` |
+| Google Cloud Storage | `storage.googleapis.com` |
+
+Replace `<bucket>` and `<region>` with your bucket's name and AWS region, such as `my-bucket.s3.us-west-2.amazonaws.com`.
+
 ## MQTT connection
 
 The connection to `mqtt.mirurobotics.com` is raw MQTT over TLS on port `443`, not HTTPS or WebSocket traffic. The agent does not support HTTP proxies for this connection; it needs a direct connection to the broker.

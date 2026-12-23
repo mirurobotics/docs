@@ -411,7 +411,7 @@ The SSE events endpoint supports cursor-based replay via the `?after=<id>` query
 curl --no-buffer \
   --unix-socket /run/miru/miru.sock \
   --request GET \
-  --url http://localhost/v0.2/events?after=42
+  --url "http://localhost/v0.2/events?after=42"
 
 # Or using the standard SSE reconnection header
 curl --no-buffer \
@@ -430,7 +430,7 @@ SSE events can be filtered by type using the `?types=` query parameter.
 curl --no-buffer \
   --unix-socket /run/miru/miru.sock \
   --request GET \
-  --url http://localhost/v0.2/events?types=deployment.deployed
+  --url "http://localhost/v0.2/events?types=deployment.deployed"
 ```
 </Dropdown>
 

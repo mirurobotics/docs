@@ -3,7 +3,7 @@ title: "Read a backup"
 ---
 
 Backups are plain zip archives, so you can read them with standard tools and without
-Miru. This guide downloads the latest archive, checks it, and queries it.
+Miru. This guide downloads the latest archive, unzips it, and queries it.
 
 ## Download the latest archive
 
@@ -13,17 +13,17 @@ name.
 <CodeGroup>
 ```bash Linux
 BUCKET_NAME="<bucket-name>"
-PREFIX="miru-backups" # or your custom prefix
+PREFIX="miru-backups" # or your custom folder
 ```
 
 ```bash macOS
 BUCKET_NAME="<bucket-name>"
-PREFIX="miru-backups" # or your custom prefix
+PREFIX="miru-backups" # or your custom folder
 ```
 
 ```powershell Windows
 $BucketName = "<bucket-name>"
-$Prefix = "miru-backups" # or your custom prefix
+$Prefix = "miru-backups" # or your custom folder
 ```
 </CodeGroup>
 
