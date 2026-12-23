@@ -11,6 +11,12 @@ permissions in the two cases where it touches files on your devices:
 
 This page covers the agent's default permissions and how to grant file system access.
 
+<Warning>
+  Don't use `/tmp` or `/var/tmp` for configs or data uploads. The agent's systemd service
+  has its own private `/tmp` and `/var/tmp`, so it can't see files other applications put
+  there, and other applications can't see configs the agent writes there.
+</Warning>
+
 ## Configs
 
 **Default config path**
