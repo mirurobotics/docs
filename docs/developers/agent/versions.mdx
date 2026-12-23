@@ -72,9 +72,18 @@ To find the devices to [upgrade](/developers/agent/install#upgrade), click the f
 
 To check the agent version from the command line, run the following command on the device the agent is running on:
 
-```bash
-miru-agent --version
-```
+<Tabs>
+  <Tab title="Linux">
+    ```bash
+    miru-agent --version
+    ```
+  </Tab>
+  <Tab title="Windows">
+    ```powershell PowerShell
+    & "$env:ProgramW6432\Miru\Agent\miru-agent.exe" --version
+    ```
+  </Tab>
+</Tabs>
 
 **Platform API**
 
