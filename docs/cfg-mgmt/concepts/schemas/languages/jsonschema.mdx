@@ -161,6 +161,13 @@ $schema: "https://json-schema.org/draft/2020-12/schema"
   If the `$schema` keyword is omitted from a schema, the schema is automatically interpreted as Draft 2020-12.
 </Note>
 
+## Schema checks
+
+Beyond the draft's own rules, Miru rejects a schema when:
+
+- A `required` property isn't defined in `properties`
+- A `default`, `enum`, or `const` value doesn't satisfy the schema it belongs to
+
 ## Custom vocabulary
 
 Miru extends JSON Schema's vocabulary with the following keywords.

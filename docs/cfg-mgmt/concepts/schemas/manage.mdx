@@ -6,7 +6,7 @@ import { Framed } from '/snippets/components/framed.jsx';
 import { PlatformApiBadge } from '/snippets/components/platform-api-link.jsx';
 import { PublisherBadge } from '/snippets/components/role-badges.jsx';
 
-<Framed background="https://assets.mirurobotics.com/docs/images/config-schemas/background.png" image="https://assets.mirurobotics.com/docs/images/config-schemas/header:metadata.png" borderWidth={"24px 48px 0 0"} innerRadius={"0 8px 0 0"} />
+<Framed background="https://assets.mirurobotics.com/docs/images/config-schemas/background.png" image="https://assets.mirurobotics.com/docs/images/config-schemas/header:release.png" borderWidth="24px" />
 
 ## Create a schema  <PublisherBadge />
 
@@ -20,30 +20,32 @@ Schemas must be created as part of a release. Visit the [define releases](/cfg-m
 
 To view a schema in Miru, navigate to the [Releases page](https://app.mirurobotics.com/releases), and click into the release that contains the schema you want to view.
 
-<Frame>
-  ![Releases Page](https://assets.mirurobotics.com/docs/images/releases/page.png)
-</Frame>
-
-At the bottom of the page under the **Overview** tab, you will find a list of the release's schemas.
+The release's schemas are listed under **Schemas** in the **Overview** tab.
 
 <Frame>
-  ![Release Config Schemas List](https://assets.mirurobotics.com/docs/images/releases/schema-list.png)
+  ![A release's schemas in the Overview tab](https://assets.mirurobotics.com/docs/images/config-schemas/release-list.png)
 </Frame>
 
-Click into a schema to open its details, which contains the following tabs:
+Click into a schema to open its details, which contain the following tabs:
 
-- **Content**: the schema's uploaded file contents
+- **Schema**: the schema's uploaded file contents
+- **Slots**: the schema's [instance slots](/cfg-mgmt/concepts/schemas/annotations#instance-slots), shown when it has more than one
 - **Metadata**: the schema's metadata and commit history
 
 <Tabs>
-  <Tab title="Content">
+  <Tab title="Schema">
     <Frame>
-      ![Config Schema Content Panel](https://assets.mirurobotics.com/docs/images/config-schemas/panel-content.png)
+      ![Schema tab of a config schema](https://assets.mirurobotics.com/docs/images/config-schemas/panel-schema.png)
+    </Frame>
+  </Tab>
+  <Tab title="Slots">
+    <Frame>
+      ![Slots tab of a config schema](https://assets.mirurobotics.com/docs/images/config-schemas/panel-slots.png)
     </Frame>
   </Tab>
   <Tab title="Metadata">
     <Frame>
-      ![Config Schema Metadata Panel](https://assets.mirurobotics.com/docs/images/config-schemas/panel-metadata.png)
+      ![Metadata tab of a config schema](https://assets.mirurobotics.com/docs/images/config-schemas/panel-metadata.v2.png)
     </Frame>
   </Tab>
 </Tabs>

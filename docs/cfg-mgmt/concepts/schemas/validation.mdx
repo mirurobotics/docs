@@ -70,7 +70,7 @@ Say we set `max_angular_speed_radps` to `5.6` in the
 [config editor](/cfg-mgmt/deploy/config-editor#validation).
 
 <Frame>
-  ![Invalid Mobility Edit](https://assets.mirurobotics.com/docs/images/editor/validation/invalid-edit.png)
+  ![Validation error in the config editor](https://assets.mirurobotics.com/docs/images/editor/validation/invalid-edit.v2.png)
 </Frame>
 
 The value exceeds the schema's maximum of 3.0, so the editor underlines it and lists it
@@ -85,16 +85,18 @@ While schemas provide significant value in production deployments, defining one 
 
 Many teams find it best to begin with an empty schema—one that accepts any configuration—and gradually add constraints. This approach allows you to define the most highly valued constraints first and progressively transition to stricter and stricter schemas as needed.
 
-Below are the empty schemas for JSON Schema and CUE, respectively.
+Below are the empty schemas for JSON Schema and CUE, respectively. Replace `{config-type-slug}` with your [config type's slug](/cfg-mgmt/concepts/config-types#param-slug).
 
 <CodeGroup>
 
 ```yaml JSON Schema
 $schema: "https://json-schema.org/draft/2020-12/schema"
+x-miru-config-type: "{config-type-slug}"
 ```
 
 
 ```cue CUE
+@miru(config_type="{config-type-slug}")
 {}
 ```
 
