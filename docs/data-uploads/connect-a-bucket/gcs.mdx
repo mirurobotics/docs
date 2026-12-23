@@ -4,7 +4,7 @@ title: "Google Cloud Storage"
 
 import ConnectGcs from '/snippets/buckets/connect-gcs.mdx';
 import { ImmutableBadge } from '/snippets/components/field-badges.jsx';
-import { PublisherBadge } from '/snippets/components/role-badges.jsx';
+import { AdminBadge } from '/snippets/components/role-badges.jsx';
 
 A Google Cloud Storage (GCS) bucket is connected by granting a **Miru-managed service
 account** write access — there are no service-account keys. Miru provisions a
@@ -52,7 +52,7 @@ change hands in either direction.
 
 ## Connect a bucket
 
-Follow the steps below to connect a bucket to Miru using the Google Cloud CLI. To
-connect a bucket to Miru, you must hold the <PublisherBadge size="sm"/> role.
+Follow the steps below to connect a bucket to Miru using the Google Cloud CLI. You
+must be an <AdminBadge size="sm"/> to connect a bucket.
 
 <ConnectGcs />
