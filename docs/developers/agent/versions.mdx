@@ -2,6 +2,7 @@
 title: "Versions"
 ---
 
+import VersionCommand from '/snippets/agent/version-command.mdx';
 import { CardNewTab } from '/snippets/components/card.jsx';
 import { LinkNewTab } from '/snippets/components/link.jsx';
 import { PlatformApiLink } from '/snippets/components/platform-api-link.jsx';
@@ -72,9 +73,7 @@ To find the devices to [upgrade](/developers/agent/install#upgrade), click the f
 
 To check the agent version from the command line, run the following command on the device the agent is running on:
 
-```bash
-miru-agent --version
-```
+<VersionCommand />
 
 **Platform API**
 
