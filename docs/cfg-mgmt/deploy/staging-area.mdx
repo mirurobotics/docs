@@ -7,101 +7,54 @@ import { Framed } from '/snippets/components/framed.jsx';
 import { PlatformApiBadge, PlatformApiLink } from '/snippets/components/platform-api-link.jsx';
 import { OperatorBadge } from '/snippets/components/role-badges.jsx';
 
-<Framed background="https://assets.mirurobotics.com/docs/images/releases/background.jpeg" image="https://assets.mirurobotics.com/docs/images/releases/stage/header:page.png" borderWidth="30px 0 0 48px" innerRadius="8px 0 0 0" />
+<Framed background="https://assets.mirurobotics.com/docs/images/releases/background.jpeg" image="https://assets.mirurobotics.com/docs/images/devices/staging/header:page.png" borderWidth="24px" innerRadius="8px" />
 
 ## Overview
 
-The staging area for a release is where deployments are created in preparation for a
-future rollout. The staging area only contains staged deployments. Currently deployed
-and previously deployed deployments are not accessible in the staging area.
+Staging a deployment prepares configurations for a device without deploying them, so you
+can review them before rolling them out.
 
-Deployments in the staging area can be created freely _before_ being deployed to
-devices, making it an ideal place to prepare and review them before rolling them out.
+A device can have one deployment staged per release. This allows you to prepare a device
+for several releases at once.
 
-Each release has its own staging area, entirely separate from other releases' staging
-areas. This separation allows deployments to be staged for multiple releases
-simultaneously.
-
-The staging area is also handy for batch operations. Deployments can be created,
-deployed, and archived in bulk, which helps manage large numbers of deployments at once.
+A device's **Staging** tab lists the releases staged for it. Once a staged deployment is
+deployed or archived, it leaves the tab. Find it in the device's
+[history](/cfg-mgmt/audit/device-history) instead.
 
 ## View the staging area
 
-To view a release's staging area, navigate to the
-[Releases page](https://app.mirurobotics.com/releases)
-and click into a release.
-
-<Frame>
-  ![Releases Page](https://assets.mirurobotics.com/docs/images/releases/page.png)
-</Frame>
-
-Then select the **Stage** tab at the top of the page.
-
-<Frame>
-  ![Staging Area Page](https://assets.mirurobotics.com/docs/images/releases/stage/page.png)
-</Frame>
+To view the releases staged for a device, navigate to the
+[Devices page](https://app.mirurobotics.com/devices), click into a device, and select the
+Staging tab in the left navigation.
 
 ## Stage a deployment  <OperatorBadge />
 
 <CliBadge command="device-stage" />
 <PlatformApiBadge endpoint="deployments/create" />
 
-Staging a deployment creates a new deployment in the staging area but does not deploy it
-to any devices.
-
-Only one deployment can be staged per device at a time. If a release already has a
-deployment staged for a device, staging a new deployment will replace the existing
-deployment.
-
-To stage a deployment from the dashboard, click the **Stage** button in the top right. If there are no
-staged deployments yet, click **Stage Deployment** in the empty state instead.
+Open the device's Staging tab and click **Stage release**. If the device already has
+staged releases, click the plus **(+)** at the top of the list instead. Then select the
+release to stage.
 
 <Frame>
-  ![](https://assets.mirurobotics.com/docs/images/releases/stage/empty-staging.png)
+  ![Stage Release](https://assets.mirurobotics.com/docs/images/devices/staging/stage-release.png)
 </Frame>
 
-A dialog will appear listing the devices that can be staged for this release. Select the
-device you want to create a staged deployment for.
+The staging editor opens with the device's current configurations. Configurations the
+device doesn't have yet start from the release's default values. If the release is
+already staged for the device, the editor opens with the staged configurations instead.
 
 <Frame>
-  ![](https://assets.mirurobotics.com/docs/images/releases/stage/select-device.png)
+  ![Staging Editor](https://assets.mirurobotics.com/docs/images/devices/staging/editor.png)
 </Frame>
+
+Make any edits, then click **Stage**. Enter a description and click Stage again to
+confirm.
 
 <Note>
-  Devices that are already running this release can be staged too, for example to
-  prepare changes to their current configuration. Devices you don't have permission
-  to stage deployments for are unavailable for selection.
+  Staging a release that is already staged for the device replaces the existing staged
+  deployment, which is archived.
 </Note>
-
-After selecting a device, the release editor opens. The editor is pre-filled with the
-device's current configurations when available. If the device does not have a current
-deployment, the editor uses the release schema default values instead.
-
-<Frame>
-  ![](https://assets.mirurobotics.com/docs/images/releases/stage/release-editor-tooltip.png)
-</Frame>
-
-Review the configuration tabs and make any edits you want. When you are ready, click
-**Stage** in the editor panel.
-
-<Frame>
-  ![](https://assets.mirurobotics.com/docs/images/releases/stage/stage-button.png)
-</Frame>
-
-A dialog will appear summarizing the files you changed (for example, `1 file modified`)
-and asking for a description. Enter a description for the staged deployment, then click
-**Stage**.
-
-<Frame>
-  ![](https://assets.mirurobotics.com/docs/images/releases/stage/dialog-stage.png)
-</Frame>
-
-Miru will return you to the staging area, where the new staged deployment appears in the
-list for the selected device.
-
-<Frame>
-  ![](https://assets.mirurobotics.com/docs/images/releases/stage/staged-deployment.png)
-</Frame>
 
 To stage a deployment programmatically, set the `target_status` field to `staged` when
 using the <PlatformApiLink endpoint="deployments/create">create deployment endpoint »</PlatformApiLink>
@@ -111,151 +64,67 @@ using the <PlatformApiLink endpoint="deployments/create">create deployment endpo
 <CliBadge command="deployment-clone" />
 <PlatformApiBadge endpoint="deployments/get" />
 
-To view a deployment in the staging area, select it from the list.
+In a device's Staging tab, select a release from the list to see:
 
-A panel will open on the right of the page displaying the deployment's details.
-
-<Frame>
-  ![Staged Deployment Panel](https://assets.mirurobotics.com/docs/images/deployments/staged-panel.png)
-</Frame>
-
-To view the details of any config instances in the deployment, click into the config
-instance in the **Configurations** section of the panel.
+- **Deployment:** the description, ID, author, and creation date.
+- **History:** the staged deployment and the deployment it was based on. If it has
+  [drifted](#deployment-drift), the deployments made since are listed too.
+- **Changes:** the differences from the deployment it was based on.
+- **Configurations:** the full contents of each config instance.
 
 <Frame>
-  ![Staged Deployment Configurations](https://assets.mirurobotics.com/docs/images/deployments/staged-panel:configurations.png)
+  ![Staged Changes](https://assets.mirurobotics.com/docs/images/devices/staging/changes.png)
 </Frame>
 
-The content tab contains the config instance's parameters, while the metadata tab
-contains audit information—the author, creation date, description, etc.
-
-<Tabs>
-  <Tab title="Content">
-    <Frame>
-      ![Staged Deployment Content](https://assets.mirurobotics.com/docs/images/config-instances/panel-content:staged.png)
-    </Frame>
-  </Tab>
-  <Tab title="Metadata">
-    <Frame>
-      ![Staged Deployment Metadata](https://assets.mirurobotics.com/docs/images/config-instances/panel-metadata:staged.png)
-    </Frame>
-  </Tab>
-</Tabs>
-
-## Patch a deployment  <OperatorBadge />
+## Edit a deployment  <OperatorBadge />
 
 <PlatformApiBadge endpoint="deployments/create" />
 
-Patching a deployment opens the release editor with the configuration content from an
-existing staged deployment, allowing you to create a replacement staged deployment for
-that device.
+Open the device's Staging tab, select the release, and click **Edit**. The staging
+editor opens with the staged configurations and shows how they differ from the device's
+current deployment.
 
-You can patch staged and [drifted](#deployment-drift) deployments. To apply a drift's
-patches, patch the drifted deployment and make the same changes in the release editor.
-
-To patch a deployment, click the ellipses (...) on the deployment to patch and select
-**Patch** from the dropdown.
-
-<Frame>
-    ![Patch Deployment Dropdown](https://assets.mirurobotics.com/docs/images/releases/stage/patch-dropdown.png)
-</Frame>
-
-The release editor will open with the selected deployment's configurations populated in
-each tab.
-
-<Frame>
-  ![Patch Deployment Editor](https://assets.mirurobotics.com/docs/images/releases/stage/release-editor-patch.png)
-</Frame>
-
-Review the configurations and make any desired edits. When you are ready, click
-**Stage** in the editor panel.
-A dialog will appear summarizing the files you changed and asking for a description.
-Enter a description, then click **Stage**.
-
-After staging, Miru returns you to the staging area, where the updated staged deployment
-appears in the list.
-
-To patch a deployment programmatically, set the `parent_id` field to the deployment
-being replaced when using the <PlatformApiLink endpoint="deployments/create">create deployment endpoint »</PlatformApiLink>
-
-## Archive a deployment  <OperatorBadge />
-
-<PlatformApiBadge endpoint="deployments/archive" />
-
-Archiving a deployment removes it from the staging area and marks it as `archived`.
-
-This action is irreversible. Once archived, a deployment can never be deployed to a
-device. However, the deployment will remain available for historical reference.
-
-**Single Deployment**
-
-To archive a single deployment, click the ellipsis (...) on the deployment and select
-**Archive** from the dropdown.
-
-<Frame>
-  ![Staged Deployment Ellipses Dropdown](https://assets.mirurobotics.com/docs/images/releases/stage/ellipses-dropdown:staged.png)
-</Frame>
-
-A confirmation dialog will appear. Hit **Archive** to confirm.
-
-<Frame>
-  ![Archive Staged Deployment Dialog](https://assets.mirurobotics.com/docs/images/releases/stage/archive-dialog:single.png)
-</Frame>
-
-**Multiple Deployments**
-
-To archive multiple deployments, hover over the deployments you want to archive and
-select the checkbox in the far-left column.
-
-<Frame>
-  ![Select Deployments](https://assets.mirurobotics.com/docs/images/releases/stage/select-devices.png)
-</Frame>
-
-At the bottom of the page, click **Archive** from the available bulk actions.
-
-<Frame>
-  ![Bulk Actions](https://assets.mirurobotics.com/docs/images/releases/stage/bulk-actions.png)
-</Frame>
-
-A confirmation dialog will appear. Hit **Archive** to confirm.
-
-<Frame>
-  ![Archive Bulk Deployments Dialog](https://assets.mirurobotics.com/docs/images/releases/stage/archive-dialog:bulk.png)
-</Frame>
+Make your edits and click Stage. Deployments are immutable, so this archives the
+existing staged deployment and creates a new one in its place.
 
 ## Deploy a deployment  <OperatorBadge />
 
 <PlatformApiBadge endpoint="deployments/deploy" />
 
-Deploying a deployment removes the existing deployment from the device and replaces it
-with the new deployment.
+Deploying a staged deployment replaces the device's current deployment. The replaced
+deployment is archived. To restore its configurations, you must create a new deployment.
 
-This action is irreversible. Once deployed, the only way to restore configurations is to
-create a new deployment with the old configurations.
-
-To deploy one or more deployments, hover over the deployments you want to deploy and
-select their checkboxes in the far-left column.
+Open the device's Staging tab, select the release, and click **Deploy**. Type the
+device name to confirm, unless
+[**Skip deploy confirmation**](/cfg-mgmt/deploy/config-editor#editor-settings) is on, then
+click Deploy.
 
 <Frame>
-  ![Select Deployments](https://assets.mirurobotics.com/docs/images/releases/stage/select-devices.png)
+  ![Deploy Staged Deployment](https://assets.mirurobotics.com/docs/images/devices/staging/deploy.png)
 </Frame>
 
-At the bottom of the page, click **Deploy** from the available bulk actions.
+Drifted deployments and deployments for devices that aren't activated can't be deployed.
+
+## Archive a deployment  <OperatorBadge />
+
+<PlatformApiBadge endpoint="deployments/archive" />
+
+Archiving a staged deployment removes it from the staging area. This action is
+irreversible: an archived deployment can never be deployed, but it remains available for
+historical reference.
+
+Open the device's Staging tab, select the release, click the ellipses (...), and hit
+**Archive**. Click Archive again to confirm.
 
 <Frame>
-  ![Bulk Actions](https://assets.mirurobotics.com/docs/images/releases/stage/bulk-actions.png)
-</Frame>
-
-A confirmation dialog will appear. Hit **Deploy** to confirm.
-
-<Frame>
-  ![Deploy Bulk Deployments Dialog](https://assets.mirurobotics.com/docs/images/releases/stage/deploy-dialog:bulk.png)
+  ![Archive Staged Deployment](https://assets.mirurobotics.com/docs/images/devices/staging/archive.png)
 </Frame>
 
 ## Deployment drift
 
-When a device receives configuration updates for its current release while having
-deployments staged for another release, we say the staged deployment has _drifted_.
+A staged deployment is based on the deployment its device was running when it was staged.
+If a new deployment is then made to the device, the staged deployment has _drifted_: it
+may be missing the changes in the new deployment.
 
 Consider the following example:
 
@@ -269,76 +138,30 @@ release `v1.5`—`DPL-Npfzv` is patched with `DPL-BFwc3`. Since it's often the c
 this patch also needs to be applied to the staged deployment `DPL-Q4CeX`, we say
 `DPL-Q4CeX` has _drifted_.
 
-When a deployment drifts, it is marked as `drifted` and cannot be deployed until an
-explicit review is performed. You must either ignore the patch by
-[restaging](#review-a-deployment) the deployment, or apply it yourself by
-[patching](#patch-a-deployment) the staged deployment and making the same changes.
+A drifted deployment can't be deployed until you [resolve the drift](#resolve-drift).
+This ensures that configuration changes aren't lost during migrations between releases,
+preventing misconfigurations.
 
-The concept of deployment drift ensures that configuration changes aren't lost during
-migrations between releases, preventing misconfigurations.
-
-## Review a deployment  <OperatorBadge />
+## Resolve drift  <OperatorBadge />
 
 <PlatformApiBadge endpoint="deployments/drifts" />
 
-Reviewing a deployment is only possible when a deployment has
-[drifted](#deployment-drift) and is in the `drifted` state. Otherwise, the review button
-is disabled.
+Open the device's Staging tab and select the drifted release. History lists the
+deployments made since it was staged. Click one to see what it changed.
 
-Reviewing a deployment displays the patches applied to a device since the last time the
-deployment was reviewed (or since it was initially staged).
-
-To review a deployment, click the ellipsis (...) on the deployment and select **Review**
-from the dropdown.
+Then choose one of the following:
 
 <Frame>
-  ![Drifted Deployment Ellipses Dropdown](https://assets.mirurobotics.com/docs/images/releases/stage/ellipses-dropdown:drifted.png)
+  ![Drifted Deployment](https://assets.mirurobotics.com/docs/images/devices/staging/drifted.png)
 </Frame>
 
-A dialog will appear with a list of deployments that have been patched to the device
-since the last time the deployment was reviewed (or when it was initially staged).
-
-<Frame>
-  ![Review Deployments Dialog](https://assets.mirurobotics.com/docs/images/releases/stage/review-dialog:deployments.png)
-</Frame>
-
-Clicking a deployment opens the deployment details panel on the right side of the page.
-
-<Frame>
-  ![Review Deployment Panel](https://assets.mirurobotics.com/docs/images/releases/stage/deployment-panel:deployed.png)
-</Frame>
-
-Clicking a deployment's listed configuration opens that config instance's details panel,
-with the differences highlighted.
-
-<Frame>
-  ![Review Deployment Config Panel](https://assets.mirurobotics.com/docs/images/releases/stage/config-panel.png)
-</Frame>
-
-With the deployment's patches available for review, the dialog offers two options:
-**Restage** and **Archive**. To apply the patches instead, close the dialog and
-[patch](#patch-a-deployment) the deployment.
-
-**Restage**
-
-The first option is to restage the deployment as-is, effectively ignoring the patches
-that have occurred. This will move the deployment to the `staged` state and allow it to
-be deployed.
-
-<Frame>
-  ![Review Restage Dialog](https://assets.mirurobotics.com/docs/images/releases/stage/review-dialog:restage.png)
-</Frame>
-
-**Archive**
-
-The second option, in the dropdown next to **Restage**, is to
-[archive](#archive-a-deployment) the deployment. This removes
-the deployment from the staging area and moves it to the `archived` state. Archived
-deployments are available for historical reference but cannot be deployed.
-
-<Frame>
-  ![Review Archive Dialog](https://assets.mirurobotics.com/docs/images/releases/stage/review-dialog:archive.png)
-</Frame>
+- **Restage** keeps the staged configurations as they are, ignoring the newer changes. The
+  deployment returns to `staged` and can be deployed. To take it back, click **Undo** in
+  the message that appears.
+- **Edit** opens the staging editor so you can apply the newer changes yourself. See
+  [Edit a deployment](#edit-a-deployment).
+- **Archive**, under the ellipses (...), discards the staged deployment. See
+  [Archive a deployment](#archive-a-deployment).
 
 To list the deployments that have been deployed to a device since a deployment was
 staged, use the <PlatformApiLink endpoint="deployments/drifts">deployment drifts endpoint »</PlatformApiLink>

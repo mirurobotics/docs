@@ -4,26 +4,22 @@ title: "Deploy configs"
 
 We're ready to deploy config instances to a device.
 
-Navigate back to the [Devices page](https://app.mirurobotics.com/devices) and click into the device we provisioned in the previous step.
+Navigate back to the [Devices page](https://app.mirurobotics.com/devices) and click the device we provisioned in the previous step. Open its **Editor** tab if it isn't already open.
+
+In the empty editor, click **Select a release**, then click the release we just created.
 
 <Frame>
-  ![Provisioned Device](https://assets.mirurobotics.com/docs/images/devices/provisioned-device.png)
+  ![Select a release](https://assets.mirurobotics.com/docs/images/editor/init/select-release.png)
 </Frame>
-
-The **Set Release** dialog opens. Select the release we just created and click **Select**.
 
 <Note>
   A release can only be deployed to devices running the operating system its file paths target. Make sure the release was created from the getting-started folder (`linux/` or `windows/`) that matches the device's operating system.
 </Note>
 
-<Frame>
-  ![Set Release Dialog](https://assets.mirurobotics.com/docs/images/devices/editor/set-release-dialog.png)
-</Frame>
-
 Input the desired parameters for the `Mobility`, `Planning`, and `Communication` config instances respectively.
 
 <Frame>
-  ![Initial Deployment Editor Draft Page](https://assets.mirurobotics.com/docs/images/devices/editor/init-deployment-draft.png)
+  ![Editor with the default configs](https://assets.mirurobotics.com/docs/images/getting-started/deploy-configs/initial-draft.png)
 </Frame>
 
 <Note>
@@ -31,10 +27,6 @@ Input the desired parameters for the `Mobility`, `Planning`, and `Communication`
 </Note>
 
 Finally, click **Deploy** in the top right, provide a description, and confirm the device name to deploy.
-
-<Frame>
-  ![Initial Deployment Deploy Dialog](https://assets.mirurobotics.com/docs/images/devices/editor/init-deploy-dialog.png)
-</Frame>
 
 ## Verify the deployment
 
@@ -61,19 +53,13 @@ You should find that the editor's content is identical to the config instance on
 
 ## Update the configs
 
-To edit a config instance, make some changes in the editor. The **Draft** panel on the
+To edit a config instance, make some changes in the editor. The **Changes** panel on the
 right lists each change as added, modified, or deleted.
 
 <Frame>
-  ![Deployment Editor Modifications](https://assets.mirurobotics.com/docs/images/devices/editor/modifications.png)
+  ![Changes to the deployed configs](https://assets.mirurobotics.com/docs/images/getting-started/deploy-configs/changes.png)
 </Frame>
 
-Once you are satisfied with the edits, click **Deploy** in the top right.
-
-As before, fill out the deployment dialog and click **Deploy**.
-
-<Frame>
-  ![Deployment Editor Deploy Dialog](https://assets.mirurobotics.com/docs/images/devices/editor/deploy-dialog.png)
-</Frame>
+Once you are satisfied with the edits, click Deploy again and fill out the dialog as before.
 
 Congratulations! You've successfully deployed configurations to a device with Miru!
