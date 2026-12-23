@@ -28,7 +28,15 @@ For example, a <PlatformApiLink endpoint="deployments/get">deployment</PlatformA
   "device_id": "dvc_123",
   "release_id": "rls_123",
   "created_at": "2024-01-01T00:00:00Z",
-  "updated_at": "2024-01-01T00:00:00Z"
+  "updated_at": "2024-01-01T00:00:00Z",
+  "parent_id": null,
+  "staged_at": "2024-01-01T00:00:00Z",
+  "queued_at": null,
+  "deployed_at": null,
+  "archived_at": null,
+  "created_by_id": "usr_123",
+  "staged_by_id": "usr_123",
+  "queued_by_id": null
 }
 ```
 
@@ -47,35 +55,27 @@ The following request expands the **`device`** field using **`expand=device`**
 
 ```bash Request highlight={2} wrap
 curl --request GET \
-  --url https://api.mirurobotics.com/beta/deployments/dpl_123?expand=device \
+  --url 'https://api.mirurobotics.com/beta/deployments/dpl_123?expand=device' \
   --header 'X-API-Key: <api-key>' \
   --header 'Miru-Version: 2026-11-16.lassen'
 ```
 
 
-```json Response highlight={13-23} wrap nocopy
+```json Response highlight={8-15} wrap nocopy
 {
   "object": "deployment",
   "id": "dpl_123",
-  "description": "Deployment for the motion control config instance",
-  "status": "staged",
-  "activity_status": "staged",
-  "error_status": "none",
-  "target_status": "staged",
+  ...
   "device_id": "dvc_123",
   "release_id": "rls_123",
-  "created_at": "2024-01-01T00:00:00Z",
-  "updated_at": "2024-01-01T00:00:00Z",
+  ...
   "device": {
     "object": "device",
     "id": "dvc_123",
     "name": "My Device",
     "status": "online",
     "agent_version": "v1.0.0",
-    "last_connected_at": "2021-01-01T00:00:00Z",
-    "last_disconnected_at": null,
-    "created_at": "2021-01-01T00:00:00Z",
-    "updated_at": "2021-01-01T00:00:00Z"
+    ...
   }
 }
 ```
@@ -96,43 +96,34 @@ The following request expands both the **`device`** and **`release`** fields of 
 
 ```bash Request highlight={2} wrap
 curl --request GET \
-  --url https://api.mirurobotics.com/beta/deployments/dpl_123?expand=device&expand=release \
+  --url 'https://api.mirurobotics.com/beta/deployments/dpl_123?expand=device&expand=release' \
   --header 'X-API-Key: <api-key>' \
   --header 'Miru-Version: 2026-11-16.lassen'
 ```
 
 
-```json Response highlight={13-31} wrap nocopy
+```json Response highlight={8-22} wrap nocopy
 {
   "object": "deployment",
   "id": "dpl_123",
-  "description": "Deployment for the motion control config instance",
-  "status": "staged",
-  "activity_status": "staged",
-  "error_status": "none",
-  "target_status": "staged",
+  ...
   "device_id": "dvc_123",
   "release_id": "rls_123",
-  "created_at": "2024-01-01T00:00:00Z",
-  "updated_at": "2024-01-01T00:00:00Z",
+  ...
   "device": {
     "object": "device",
     "id": "dvc_123",
     "name": "My Device",
     "status": "online",
     "agent_version": "v1.0.0",
-    "last_connected_at": "2021-01-01T00:00:00Z",
-    "last_disconnected_at": null,
-    "created_at": "2021-01-01T00:00:00Z",
-    "updated_at": "2021-01-01T00:00:00Z"
+    ...
   },
   "release": {
     "object": "release",
     "id": "rls_123",
     "version": "v1.0.0",
     "git_commit_id": "git_commit_123",
-    "created_at": "2024-01-01T00:00:00Z",
-    "updated_at": "2024-01-01T00:00:00Z"
+    ...
   }
 }
 ```
@@ -151,44 +142,40 @@ The following request expands the **`config_schemas`** inside the **`release`** 
 
 ```bash Request highlight={2} wrap
 curl --request GET \
-  --url https://api.mirurobotics.com/beta/deployments/dpl_123?expand=release.config_schemas \
+  --url 'https://api.mirurobotics.com/beta/deployments/dpl_123?expand=release.config_schemas' \
   --header 'X-API-Key: <api-key>' \
   --header 'Miru-Version: 2026-11-16.lassen'
 ```
 
 
-```json Response highlight={20-33} wrap nocopy
+```json Response highlight={13-29} wrap nocopy
 {
   "object": "deployment",
   "id": "dpl_123",
-  "description": "Deployment for the motion control config instance",
-  "status": "staged",
-  "activity_status": "staged",
-  "error_status": "none",
-  "target_status": "staged",
+  ...
   "device_id": "dvc_123",
   "release_id": "rls_123",
-  "created_at": "2024-01-01T00:00:00Z",
-  "updated_at": "2024-01-01T00:00:00Z",
+  ...
   "release": {
     "object": "release",
     "id": "rls_123",
     "version": "v1.0.0",
-    "git_commit_id": "git_commit_123",
-    "created_at": "2024-01-01T00:00:00Z",
-    "updated_at": "2024-01-01T00:00:00Z",
+    ...
     "config_schemas": [
       {
         "object": "config_schema",
         "id": "cfg_sch_123",
-        "digest": "sha256:1234567890",
         "config_type_name": "Motion Control",
-        "instance_filepath": "/srv/miru/configs/v1/motion-control.json",
-        "created_at": "2021-01-01T00:00:00Z",
-        "updated_at": "2021-01-01T00:00:00Z",
-        "config_type_id": "cfg_typ_123",
-        "language": "jsonschema",
-        "format": "json"
+        "instance_slots": [
+          {
+            "key": "default",
+            "name": "Default",
+            "filepath": "/srv/miru/configs/v1/motion-control.json",
+            "required": true
+          }
+        ],
+        "instance_format": "json",
+        ...
       }
     ]
   }
