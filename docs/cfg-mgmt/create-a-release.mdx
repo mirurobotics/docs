@@ -3,7 +3,7 @@ title: "Create a release"
 ---
 
 import { Framed } from '/snippets/components/framed.jsx';
-import { PlatformApiBadge } from '/snippets/components/platform-api-link.jsx';
+import { PlatformApiBadge, PlatformApiLink } from '/snippets/components/platform-api-link.jsx';
 import CreateExistingSchemas from '/snippets/references/cli/releases/create/existing-schemas.mdx';
 import CLIFlags from '/snippets/references/cli/releases/create/flags.mdx';
 import CreateNewSchemas from '/snippets/references/cli/releases/create/new-schemas.mdx';
@@ -18,7 +18,7 @@ innerRadius="10px"
 outerRadius="12px"
 />
 
-The only way to create releases is via the command line. The dashboard only supports [duplicating releases](/concepts/releases#duplicate-a-release).
+Releases are created via the command line or the <PlatformApiLink endpoint="releases/create">Platform API</PlatformApiLink>. The dashboard only supports [duplicating releases](/concepts/releases#duplicate-a-release).
 
 Creating releases from the CLI is a deliberate design choice—we believe a release's
 definition should be versioned in a Git repository. The CLI promotes this practice,
@@ -30,7 +30,7 @@ The CLI can be used to programmatically create releases in a [CI pipeline](/deve
 
 ## Prerequisites
 
-To create a release, the following prerequisites must be met:
+To create a release with the CLI, the following prerequisites must be met:
 
 1. CLI installed - [install](/developers/cli/install) the Miru CLI on your development machine and [authenticate](/developers/cli/authentication) the CLI
 1. Local Git repository - the release's definitions must be committed to a local Git repository
@@ -83,10 +83,15 @@ When creating a release, the CLI captures the following Git metadata from the *l
 | Metadata | Description |
 |----------|-------------|
 | **Commit SHA** | The SHA of the current commit |
+| **Commit message** | The message of the current commit |
 | **Origin URL** | The remote URL of the Git repository |
 | **File paths** | The file paths of the schemas relative to the repository root |
 
-This metadata is then made available in the dashboard for the release, allowing you to easily trace the release's origin.
+The commit is then shown on the release's [**Overview** tab](/concepts/releases#view-a-release), allowing you to easily trace the release's origin. Click it to open the commit in your Git provider.
+
+<Frame>
+  ![Release Git Commit](https://assets.mirurobotics.com/docs/images/releases/git-commit.png)
+</Frame>
 
 ### Supported Git providers
 
