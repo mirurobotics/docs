@@ -3,11 +3,16 @@ title: "Hardware manifests"
 ---
 
 import { EditableBadge } from '/snippets/components/field-badges.jsx';
+import { Framed } from '/snippets/components/framed.jsx';
 import { PlatformUnsupportedBadge } from '/snippets/components/platform-api-link.jsx';
-import { PublisherBadge } from '/snippets/components/role-badges.jsx';
+import { ProvisionerBadge, PublisherBadge } from '/snippets/components/role-badges.jsx';
 import HardwareManifestDef from '/snippets/definitions/hardware-manifest.mdx';
 
+<Framed background="https://assets.mirurobotics.com/docs/images/config-types/background.jpeg" image="https://assets.mirurobotics.com/docs/images/hardware-manifests/header:page.png" borderWidth="28px 28px 0 28px" innerRadius="8px 8px 0 0" />
+
 <HardwareManifestDef />
+
+[Choose a manifest for a device](#choose-a-devices-manifest) to see which of its components are calibrated and which still need to be.
 
 ## Properties
 
@@ -32,13 +37,39 @@ import HardwareManifestDef from '/snippets/definitions/hardware-manifest.mdx';
 
 <PlatformUnsupportedBadge />
 
-Navigate to the [Hardware Manifests page](https://app.mirurobotics.com/settings/manifests) and click **New Hardware Manifest** in the top right corner. Enter a name and choose its components.
+Navigate to the [Manifests page](https://app.mirurobotics.com/settings/manifests) and click **+ Manifest** in the top right corner of the list. Enter a name, select the manifest's components, and click **Create**.
+
+<Frame>
+  ![New Manifest](https://assets.mirurobotics.com/docs/images/hardware-manifests/create.png)
+</Frame>
+
+If a component isn't listed, [create it](/cfg-mgmt/concepts/components#create-a-component) first.
+
+## Choose a device's manifest  <ProvisionerBadge />
+
+<PlatformUnsupportedBadge />
+
+Open a device from the [Devices page](https://app.mirurobotics.com/devices) and select the **Calibrations** tab. Click **No manifest** at the top of the component list, then select a manifest.
+
+<Frame>
+  ![Choose a Device's Manifest](https://assets.mirurobotics.com/docs/images/hardware-manifests/choose-manifest.png)
+</Frame>
+
+The tab then lists exactly the manifest's components. Components the device hasn't reported a calibration for show as not calibrated, and components outside the manifest are hidden. Their calibrations are kept.
+
+To switch to another manifest, click the current manifest's name and select a different one. To clear it, select **Remove manifest**. The tab goes back to listing every component the device has reported.
 
 ## Edit a hardware manifest  <PublisherBadge />
 
 <PlatformUnsupportedBadge />
 
-Navigate to the [Hardware Manifests page](https://app.mirurobotics.com/settings/manifests), click the ellipses (...) on the manifest you want to edit, and hit **Edit**. Changes apply to every device that uses the manifest.
+Navigate to the [Manifests page](https://app.mirurobotics.com/settings/manifests), click the ellipses (...) on the manifest you want to edit, and hit **Edit**.
+
+<Frame>
+  ![Edit Manifest](https://assets.mirurobotics.com/docs/images/hardware-manifests/edit-menu.png)
+</Frame>
+
+Update the name or components, then click **Save**. Changes apply to every device that uses the manifest.
 
 ## Delete a hardware manifest  <PublisherBadge />
 
@@ -46,4 +77,4 @@ Navigate to the [Hardware Manifests page](https://app.mirurobotics.com/settings/
 
 Deleting a hardware manifest is only possible if no device uses it.
 
-To delete a hardware manifest, navigate to the [Hardware Manifests page](https://app.mirurobotics.com/settings/manifests), click the ellipses (...) on the manifest you want to delete, and select **Delete**.
+To delete a hardware manifest, navigate to the [Manifests page](https://app.mirurobotics.com/settings/manifests), click the ellipses (...) on the manifest you want to delete, and select **Delete**.

@@ -68,16 +68,16 @@ To check the version of the agent, run the following command on the device:
     journalctl -u miru --since "2024-01-15 09:00:00" --until "2024-01-15 12:00:00" --no-pager
     ```
 
-    **Filter by priority**
+    **Filter by level**
 
-    View only logs of a specific priority level (e.g., errors).
+    View only logs of a specific level (e.g., errors). The agent writes the level in the text of each line, so search for it with `grep`. The `-p` flag of `journalctl` does not find the agent's errors.
 
     ```bash
-    # Show only errors and above
-    journalctl -u miru -p err --no-pager
+    # Show only errors
+    journalctl -u miru --no-pager | grep ERROR
 
-    # Show warnings and above
-    journalctl -u miru -p warning --no-pager
+    # Show warnings and errors
+    journalctl -u miru --no-pager | grep -E "WARN|ERROR"
     ```
 
     <Tip>
@@ -125,7 +125,7 @@ To check the version of the agent, run the following command on the device:
     systemctl status miru
     ```
 
-    The service is `active (running)` when the agent is running as expected and `inactive (dead)` when it is not running.
+    The service is `active (running)` when the agent is running as expected, `inactive (dead)` when it is stopped, and `failed` when it exited with an error, such as when it could not start. Agent versions prior to [v0.11.0](/changelog/agent#v0-11-0) show `inactive (dead)` when they cannot start.
   </Tab>
   <Tab title="Windows">
     To check the status of the agent, use `Get-Service`.
@@ -168,8 +168,10 @@ Note that stopping the agent will prevent any new deployments from reaching the 
 <Tabs>
   <Tab title="Linux">
     ```bash
-    systemctl stop miru
+    systemctl stop miru.socket miru.service
     ```
+
+    Stop both units. If only `miru.service` is stopped, the next [Device API](/developers/device-api/overview) request starts the agent again.
   </Tab>
   <Tab title="Windows">
     ```powershell PowerShell
@@ -213,8 +215,10 @@ This does not immediately [stop](/developers/agent/commands#stop) the agent—it
 <Tabs>
   <Tab title="Linux">
     ```bash
-    systemctl disable miru
+    systemctl disable miru.socket miru.service
     ```
+
+    Disable both units. If only `miru.service` is disabled, the first [Device API](/developers/device-api/overview) request after boot starts the agent.
   </Tab>
   <Tab title="Windows">
     ```powershell PowerShell
@@ -232,7 +236,7 @@ Enabling the agent will not immediately start it—it will still need to be [sta
 <Tabs>
   <Tab title="Linux">
     ```bash
-    systemctl enable miru
+    systemctl enable miru.socket miru.service
     ```
   </Tab>
   <Tab title="Windows">
