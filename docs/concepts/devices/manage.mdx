@@ -13,21 +13,32 @@ import MoveDevice from '/snippets/devices/move.mdx';
 
 To view a device in Miru, navigate to the
 [Devices page](https://app.mirurobotics.com/devices), click the device, and open its
-**Overview** tab. The Overview shows the device's details and its deployment activity.
+**Overview** tab.
 
 <Frame>
-  ![Device Overview](https://assets.mirurobotics.com/docs/images/devices/manage/overview.png)
+  ![Device Overview](https://assets.mirurobotics.com/docs/images/devices/manage/overview.v2.png)
 </Frame>
 
 **Details**
 
-The **Status** and **Properties** cards show the device's
-[status](/concepts/devices/overview#status), group, current release, and agent version.
+- **Properties**: the device's [status](/concepts/devices/overview#status), group, current
+  release, and agent version, along with when it connected or was last seen and who created
+  it
+- **System**: the operating system, kernel, architecture, and hostname, reported by Miru
+  Agent `v0.11.0` or later
+- **Access**: the [members](/concepts/groups/members) of the device's group and their roles
 
-**Activity**
+**Staged and Activity**
 
-The deployments for this device are listed with the most recent at the top. Click a
-deployment to expand the list of changes it made, and click a change to view its diff.
+<Frame>
+  ![Staged Deployments and Activity](https://assets.mirurobotics.com/docs/images/devices/manage/activity.png)
+</Frame>
+
+**Staged** lists the device's [staged deployments](/cfg-mgmt/deploy/staging-area). If there
+are several, click the stack to expand it. Click a deployment to open it in the staging area.
+
+**Activity** lists the device's deployments by month, with the most recent at the top. Click
+a deployment to see its details, changes, and files.
 
 ## Provision a device  <ProvisionerBadge />
 
@@ -40,31 +51,36 @@ To provision a device, visit the [device provisioning](/provision-devices/overvi
 You can change a device's name and description. To change its group,
 [move the device](#move-a-device) instead.
 
-To edit a device, click the ellipses (...) on the device you want to edit and hit
-**Edit**.
+To edit a device, navigate to the [Devices page](https://app.mirurobotics.com/devices),
+click the ellipses (...) of the device, and hit **Edit**.
 
 <Frame>
-  ![Device Ellipses Dropdown](https://assets.mirurobotics.com/docs/images/devices/manage/edit-menu.png)
+  ![Device Ellipses Dropdown](https://assets.mirurobotics.com/docs/images/devices/manage/edit-menu.v2.png)
 </Frame>
 
 A dialog will appear. Update the name or description, then click **Save**.
+
+You can also click the name or description on the device's Overview tab and edit it there.
+Press **Enter** to save, or **Esc** to cancel.
 
 ## Ping a device  <ViewerBadge />
 
 <PlatformApiBadge endpoint="devices/ping" />
 
-Pinging a device sends a real-time request to verify whether it is online. Ping requests wait up to 5 seconds for a response from the device before timing out.
+Pinging a device sends a real-time request to verify whether it is online. Ping requests from the dashboard wait up to 5 seconds for a response from the device before timing out.
+
+To ping a device, click the ellipses (...) of the device and hit **Ping**. Devices without the Miru Agent installed can't be pinged.
 
 <Tooltip tip={ONLINE_TOOLTIP.tip} cta={ONLINE_TOOLTIP.cta} href={ONLINE_TOOLTIP.href}>Online</Tooltip> devices should return a success message similar to the one below.
 
 <Frame>
-  ![Ping Success](https://assets.mirurobotics.com/docs/images/devices/ping-success.png)
+  ![Ping Success](https://assets.mirurobotics.com/docs/images/devices/manage/ping-success.v2.png)
 </Frame>
 
 On the other hand, <Tooltip tip={OFFLINE_TOOLTIP.tip} cta={OFFLINE_TOOLTIP.cta} href={OFFLINE_TOOLTIP.href}>offline</Tooltip> devices should return a timeout message similar to the one below.
 
 <Frame>
-  ![Ping Timeout](https://assets.mirurobotics.com/docs/images/devices/ping-timeout.png)
+  ![Ping Timeout](https://assets.mirurobotics.com/docs/images/devices/manage/ping-timeout.v2.png)
 </Frame>
 
 ## Move a device  <AdminBadge />  <GroupManagerBadge />
@@ -79,18 +95,18 @@ On the other hand, <Tooltip tip={OFFLINE_TOOLTIP.tip} cta={OFFLINE_TOOLTIP.cta} 
 
 Archiving a device:
 
-- Sets its [status](/concepts/devices/overview#status) to `archived` and hides it from the devices list
+- Sets its [status](/concepts/devices/overview#status) to `archived` and moves it from the **Active** tab of the Devices page to the **Archived** tab
 - Immediately invalidates the device's authentication session, so the Miru Agent can no
   longer connect to Miru or receive config updates
 - Prevents new deployments to the device
 - Frees up a device slot in your plan's device limit (archived devices do not count toward billing)
 
-Archiving keeps the device's full deployment and configuration history. No data is lost when archiving a device and it can be restored at any time.
+Archiving keeps the device's full deployment and configuration history. No data is lost when archiving a device, and it can be [restored](#restore-an-archived-device) later.
 
-To archive a device, click the ellipses (...) on the device and select **Archive**.
+To archive a device, click the ellipses (...) of the device and hit **Archive**.
 
 <Frame>
-  ![Archive Device Ellipses Dropdown](https://assets.mirurobotics.com/docs/images/devices/manage/archive-menu.png)
+  ![Archive Device Ellipses Dropdown](https://assets.mirurobotics.com/docs/images/devices/manage/archive-menu.v2.png)
 </Frame>
 
 A confirmation dialog will appear. Click **Archive** to confirm.
@@ -98,8 +114,14 @@ A confirmation dialog will appear. Click **Archive** to confirm.
 ## Restore an archived device
 
 Archived devices can't be unarchived directly. To bring an archived device back, you
-must [reprovision](/provision-devices/reprovision) it. The device returns to
-`activating` and then `online`, and keeps its deployment history.
+must [reprovision](/provision-devices/reprovision) it: open the Archived tab, click the
+ellipses (...) of the device, hit **Reprovision**, and run the command from the dialog on
+the device. The device returns to `activating` and then `online`, and keeps its deployment
+history.
+
+Reprovisioning requires Miru Agent `v0.9.0` or later, so
+[upgrade the agent](/developers/agent/install#upgrade) on older devices before archiving
+them. A device that was never provisioned can't be restored.
 
 Restoring a device counts toward your plan's device limit and will be billed accordingly.
 
@@ -114,10 +136,10 @@ A device can only be deleted if it has never had a deployment or reported a
 [calibration](/cfg-mgmt/concepts/calibrations). Devices with deployment or calibration
 history must be [archived](#archive-a-device) instead.
 
-To delete a device, click the ellipses (...) on the device you want to delete and hit **Delete**.
+To delete a device, click the ellipses (...) of the device and hit **Delete**.
 
 <Frame>
-  ![Device Ellipses Dropdown](https://assets.mirurobotics.com/docs/images/devices/manage/delete-menu.png)
+  ![Device Ellipses Dropdown](https://assets.mirurobotics.com/docs/images/devices/manage/delete-menu.v2.png)
 </Frame>
 
 A confirmation dialog will appear. Click **Delete** to confirm.
@@ -130,6 +152,10 @@ To act on several devices at once, turn on **Multi-select** in the
 [display options](/concepts/devices/views#display-options) and check the devices you
 want. A bar at the bottom of the page shows how many devices are selected and what you
 can do with them:
+
+<Frame>
+  ![Bulk Actions Bar](https://assets.mirurobotics.com/docs/images/devices/manage/bulk-actions.png)
+</Frame>
 
 - **Move** <AdminBadge /> <GroupManagerBadge />: move the devices to a group, up to
   1,000 at a time. See [Move a device](#move-a-device).
