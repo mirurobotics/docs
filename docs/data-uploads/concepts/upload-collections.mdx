@@ -100,9 +100,12 @@ the collection keep working.
 
 <PlatformUnsupportedBadge />
 
-Archiving an upload collection removes it from the active list. Its existing uploads aren't
-affected, and file rules already deployed to your devices keep uploading to it. You can
+Archiving an upload collection removes it from the active list, and new file rules can't
+use it. Creating a release with a file rule that references its slug fails. You can
 [unarchive](#unarchive-an-upload-collection) it at any time.
+
+Existing uploads aren't affected, and file rules already deployed to your devices keep
+uploading to the collection.
 
 On the [Collections page](https://app.mirurobotics.com/settings/collections), click the
 ellipses (...) on the collection and select **Archive**.
@@ -116,6 +119,8 @@ A confirmation dialog will appear. Click Archive to confirm.
 ## Unarchive an upload collection  <PublisherBadge />
 
 <PlatformUnsupportedBadge />
+
+Unarchiving an upload collection lets new file rules use it again.
 
 Archived collections are hidden at the bottom of the
 [Collections page](https://app.mirurobotics.com/settings/collections). Click
@@ -132,7 +137,7 @@ A confirmation dialog will appear. Click Unarchive to confirm.
 
 <PlatformUnsupportedBadge />
 
-An upload collection can only be deleted if it has no file rules. Otherwise,
+Deleting an upload collection is irreversible. It can only be deleted if it has no file rules. Otherwise,
 [archive it](#archive-an-upload-collection) instead.
 
 On the [Collections page](https://app.mirurobotics.com/settings/collections), click the

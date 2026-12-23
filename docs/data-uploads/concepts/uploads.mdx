@@ -173,10 +173,12 @@ transitions to `uploaded`, which is its terminal state.
 There is no failed status, so an upload the device gives up on stays `pending`. The Miru
 Agent stops retrying a failing upload when any of these is true:
 
-- Miru rejects the request
+- Miru rejects the upload, for example because its bucket is archived
 - 30 attempts have failed, not counting network errors or attempts that ran for 30 minutes
   or longer
 - 7 days have passed since the agent first observed the file
+
+If Miru never accepted the upload, no upload is recorded.
 
 The agent doesn't try the file again unless its contents change. If the file rule sets
 [`require_upload: true`](/data-uploads/concepts/file-rules/rule-definition#param-require-upload),
