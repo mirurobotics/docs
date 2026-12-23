@@ -9,7 +9,7 @@ import { PlatformApiBadge, PlatformApiLink } from '/snippets/components/platform
 import ConfigInstanceDef from '/snippets/definitions/config-instance.mdx';
 import SchemaFormats from '/snippets/schemas/formats.mdx';
 
-<Framed background="https://assets.mirurobotics.com/docs/images/config-instances/background.jpeg" image="https://assets.mirurobotics.com/docs/images/config-instances/header:panel.png" borderWidth="28px 56px 0 0" innerRadius="0 8px 0 0" />
+<Framed background="https://assets.mirurobotics.com/docs/images/config-instances/background.jpeg" image="https://assets.mirurobotics.com/docs/images/config-instances/header:files.png" borderWidth="24px" />
 
 <ConfigInstanceDef />
 
@@ -67,6 +67,12 @@ The formats a config instance may use are determined by the schema language of i
 <PlatformApiBadge endpoint="config-instances/get" />
 
 Config instances are viewed from the places they appear—a device's [config editor](/cfg-mgmt/deploy/config-editor), its [staging area](/cfg-mgmt/deploy/staging-area#view-a-deployment), or its [deployment history](/cfg-mgmt/audit/device-history#view-a-deployment).
+
+For example, to view a config instance from a past deployment, open the device's **History** tab, select the deployment, and pick the config instance in the **Files** tab.
+
+<Frame>
+  ![A deployment's config instances in the Files tab](https://assets.mirurobotics.com/docs/images/config-instances/history-files.png)
+</Frame>
 
 To download a config instance's content as a file, use the <PlatformApiLink endpoint="config-instances/download-content">download config instance content endpoint »</PlatformApiLink>
 

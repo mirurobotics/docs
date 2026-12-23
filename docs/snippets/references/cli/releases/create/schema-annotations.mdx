@@ -84,7 +84,7 @@ import InstanceFilePath from '/snippets/cfg-mgmt/schemas/annotations/instance-fi
   
   Visit the [File formats](/cfg-mgmt/concepts/schemas/overview#file-formats) section of the schemas documentation to learn which formats are supported for each schema language.
 
-  This annotation is optional and is inferred from the instance file path's extension. Under the default instance file path of `/srv/miru/configs/{config-type-slug}.json`, the instance format therefore defaults to `json`.
+  This annotation is optional and is inferred from the instance file path's extension. It is required when the extension isn't a recognized format, such as `.conf`, or when a schema's instance slots use different file types.
 
   <CodeGroup>
 
