@@ -90,7 +90,7 @@ If needed, clients can deduplicate by the event `id` field—it is a monotonical
 
 ### Heartbeats
 
-The agent sends SSE comment lines approximately every 30 seconds to keep the connection alive and prevent idle connections from being closed. 
+The agent sends an SSE comment line as soon as the connection opens, then every 30 seconds while the stream is idle, to keep the connection from being closed.
 
 ```text nocopy
 : heartbeat
@@ -159,7 +159,7 @@ Pass the cursor in one of two ways:
         curl --no-buffer \
           --unix-socket /run/miru/miru.sock \
           --request GET \
-          --url http://localhost/v0.2/events?after=42
+          --url "http://localhost/v0.2/events?after=42"
         ```
       </Tab>
       <Tab title="Windows">
@@ -209,7 +209,7 @@ To subscribe to specific event types, pass a comma-separated list via the `types
     curl --no-buffer \
       --unix-socket /run/miru/miru.sock \
       --request GET \
-      --url http://localhost/v0.2/events?types=deployment.deployed,deployment.removed
+      --url "http://localhost/v0.2/events?types=deployment.deployed,deployment.removed"
     ```
   </Tab>
   <Tab title="Windows">
@@ -235,4 +235,5 @@ If the cursor provided via `after` or `Last-Event-ID` is older than the earliest
 
 | Status | Condition | Description |
 |--------|-----------|-------------|
+| `400 Bad Request` | Malformed cursor | The `after` or `Last-Event-ID` value is not an integer. |
 | `410 Gone` | Expired cursor | The cursor points to an event that has been compacted. |
