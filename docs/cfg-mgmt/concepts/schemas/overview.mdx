@@ -6,6 +6,7 @@ import { ImmutableBadge } from '/snippets/components/field-badges.jsx';
 import { Framed } from '/snippets/components/framed.jsx';
 import ConfigSchemaDef from '/snippets/definitions/config-schema.mdx';
 import SchemaFormats from '/snippets/schemas/formats.mdx';
+import SchemaLanguages from '/snippets/schemas/languages.mdx';
 
 <Framed background="https://assets.mirurobotics.com/docs/images/config-schemas/background.png" image="https://assets.mirurobotics.com/docs/images/config-schemas/header:schema.png" borderWidth="24px" />
 
@@ -93,9 +94,7 @@ Config schemas are defined using a schema language—a formal language for descr
 
 Miru supports:
 
-- [JSON Schema](https://json-schema.org/draft/2020-12) (draft 2020-12)
-- [CUE](https://cuelang.org/)
-- [Opaque](/cfg-mgmt/concepts/schemas/languages/opaque) (metadata-only schemas that don't constrain config values)
+<SchemaLanguages />
 
 For more information on schema languages, visit the [languages](/cfg-mgmt/concepts/schemas/languages/overview) section of this guide.
 

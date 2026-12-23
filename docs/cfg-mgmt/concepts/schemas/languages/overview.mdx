@@ -2,13 +2,13 @@
 title: "Overview"
 ---
 
+import SchemaLanguages from '/snippets/schemas/languages.mdx';
+
 A schema language is a formal language for describing the structure, constraints, and data types of a configuration. Config schemas are defined in a supported schema language to validate config instances before deployment.
 
 Currently, the following languages are supported:
 
-- [JSON Schema](/cfg-mgmt/concepts/schemas/languages/jsonschema) (draft 2020-12)
-- [CUE](/cfg-mgmt/concepts/schemas/languages/cue)
-- [Opaque](/cfg-mgmt/concepts/schemas/languages/opaque) (metadata-only schemas that don't constrain config values)
+<SchemaLanguages />
 
 The following sections cover key integration points for each language.
 
