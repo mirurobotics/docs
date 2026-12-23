@@ -2,6 +2,8 @@
 title: "Version"
 ---
 
+import Examples from "/snippets/references/cli/version/examples.mdx";
+
 Print the version information of the installed CLI.
 
 `version` works offline and requires no authentication.
@@ -12,15 +14,7 @@ Print the version information of the installed CLI.
 miru version
 ```
 
-```bash nocopy
-$ miru version
-Miru CLI
-Version: 0.12.5
-Commit: 34294dbc6e24489a1fa233baa69adcc45cf5a1a9
-Built: 2026-11-13T02:26:17Z
-Go: go1.26.10
-OS/Arch: linux/amd64
-```
+<Examples />
 
 `Version`, `Commit`, and `Built` are stamped at release time. `Go` and `OS/Arch` report the Go toolchain and the platform the binary was built for.
 
