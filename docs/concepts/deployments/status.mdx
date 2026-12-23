@@ -11,6 +11,12 @@ A deployment tracks its state with three independent statuses: a [target status]
 
 <DeploymentStatus />
 
+In the dashboard, the colored circle next to a deployment's ID shows its status. In a device's [history](/cfg-mgmt/audit/device-history), hover over a deployment's ID to see the name of its status and when it was queued, deployed, and archived.
+
+<Frame>
+  ![Deployment Status Timeline](https://assets.mirurobotics.com/docs/images/deployments/status/timeline.png)
+</Frame>
+
 ## Target status
 
 The target status is the desired state of a deployment. There are three possible target statuses.
@@ -41,7 +47,7 @@ As you can see, the target status can only move _forward_, never backwards.
 
 Once a deployment's target status has been set to `deployed`, it can never be set to `staged` again.  Similarly, once a deployment's target status has been set to `archived`, it can never be set to `deployed` again.
 
-This is intentional—deployments are one-time use. Once a deployment has been deployed, it cannot be redeployed. You must create a new deployment with identical content to roll back.
+This is intentional—deployments are one-time use. To roll back, [redeploy an archived deployment](/cfg-mgmt/audit/device-history#redeploy-a-deployment) from the device's history. This creates a new deployment with the same content.
 
 ## Activity status
 
@@ -54,7 +60,7 @@ There are six possible activity states for a deployment.
 | Activity Status | Description                                                                                                                     |
 | --------------- | ------------------------------------------------------------------------------------------------------------------------------- |
 | `staged`        | Deployment has been created and is ready to be deployed                                                                         |
-| `drifted`       | Deployment has [drifted](/cfg-mgmt/deploy/staging-area#deployment-drift) and needs to be reviewed                           |
+| `drifted`       | Deployment has [drifted](/cfg-mgmt/deploy/staging-area#deployment-drift) and can't be deployed until the drift is resolved |
 | `queued`        | Deployment is waiting for the device to be <Tooltip tip={ONLINE_TOOLTIP.tip} cta={ONLINE_TOOLTIP.cta} href={ONLINE_TOOLTIP.href}>online</Tooltip> so it can be delivered to the device |
 | `deployed`      | Deployment has been delivered to the device, and its configurations are available for consumption                               |
 | `removing`      | Deployment's configurations are being removed from the device                                                                   |
@@ -64,12 +70,12 @@ There are six possible activity states for a deployment.
 
 When a deployment is [staged](/cfg-mgmt/deploy/staging-area) before being deployed, its lifecycle has two phases: a **review phase** and a **deployment phase**.
 
-During the review phase, a staged deployment may [drift](/cfg-mgmt/deploy/staging-area#deployment-drift) if the underlying release changes. A drifted deployment transitions to `drifted` and must either be restaged or archived.
+During the review phase, a staged deployment may [drift](/cfg-mgmt/deploy/staging-area#deployment-drift) if a new deployment is made to its device, on any release. The deployment's activity status becomes `drifted`, and it can't be deployed until you [resolve the drift](/cfg-mgmt/deploy/staging-area#resolve-drift). Restaging returns it to `staged`. Editing archives it and stages a new deployment in its place. You can also archive it.
 
 <img src="https://assets.mirurobotics.com/docs/images/deployments/activity-status-review.light.svg" alt="Deployment activity status during review phase" className="block dark:hidden" />
 <img src="https://assets.mirurobotics.com/docs/images/deployments/activity-status-review.dark.svg" alt="Deployment activity status during review phase" className="hidden dark:block" />
 
-Once the deployment is approved, it enters the deployment phase. The deployment is queued for delivery to the device, delivered, and eventually removed and archived.
+Once you deploy the staged deployment, it enters the deployment phase. It is queued for delivery to the device, delivered, and eventually removed and archived.
 
 <img src="https://assets.mirurobotics.com/docs/images/deployments/activity-status-staging.light.svg" alt="Deployment activity status during deployment phase" className="block dark:hidden" />
 <img src="https://assets.mirurobotics.com/docs/images/deployments/activity-status-staging.dark.svg" alt="Deployment activity status during deployment phase" className="hidden dark:block" />
@@ -83,7 +89,9 @@ Deployments which are immediately deployed and skip the `staged` state have a si
 
 **One-Time Use**
 
-As with the target status, activity states can only progress forward since deployments are one-time.
+As with the target status, activity states can only progress forward since deployments are one-time. The one exception is restaging, which moves a deployment from `drifted` back to `staged`.
+
+A deployment can skip states. If a queued deployment is replaced before it reaches the device, it goes straight from `queued` to `archived`.
 
 ## Error status
 
@@ -114,7 +122,13 @@ If the agent recovers the deployment from the error, the deployment transitions 
 
 On the other hand, as long as the agent is unable to recover the deployment, the deployment remains in the `retrying` error state. The agent continually attempts to reach the deployment's target status, using exponential backoff to prevent resource throttling.
 
-If the deployment is stuck in the `retrying` error state, try replacing or archiving the deployment to allow the agent to start fresh.
+Hover over the deployment's ID in the device's history to see when the device last reported its status.
+
+<Frame>
+  ![Retrying Deployment](https://assets.mirurobotics.com/docs/images/deployments/status/retrying.png)
+</Frame>
+
+If the deployment is stuck in the `retrying` error state, deploy a new deployment to the device to replace it. You can't archive it yourself, since only staged and drifted deployments can be archived.
 
 **Fatal Errors**
 
