@@ -1,10 +1,30 @@
-The Device API SDKs do NOT support Server-Sent Events natively. 
+The Python Device SDK supports Server-Sent Events in `v0.7.0` and later. Call `client.events.stream()` to open the stream and iterate over its events:
 
-While the SDKs do generate the event types from the OpenAPI specification, a dedicated SDK method for streaming events is not yet available.
+```python
+import json
 
-To consume the SSE stream, use a standard SSE client library for your language. Then, parse the `data` field of the event data object by discriminating on the `type` field in the event envelope (see [Event Data](/developers/device-api/events#event-data)).
+from miru_device_sdk import Miru, omit
 
+client = Miru()
+cursor = omit
 
-<Info>
-  Support for SSE will be added to the Device API SDKs in a future release.
-</Info>
+while True:
+    try:
+        with client.events.stream(
+            after=cursor,
+            types=["deployment.deployed"],
+        ) as stream:
+            for event in stream:
+                print(event.type, event.data)
+                cursor = event.id
+    except json.JSONDecodeError:
+        continue
+```
+
+`event.data` is a dictionary whose fields depend on `event.type` (see [Event data](/developers/device-api/events#event-data)). The `after` and `types` arguments are optional (see [Subscription options](/developers/device-api/events#subscription-options)). To also receive events sent while your application isn't running, save the last event's `id` and pass it as `after` when you start again. If that event has been [compacted](/developers/device-api/events#retention-and-compaction), the agent returns `410 Gone`, so reconnect without `after`.
+
+<Warning>
+In SDK versions up to `v0.11.0`, the stream raises `json.JSONDecodeError` on the first [heartbeat](/developers/device-api/events#heartbeats) after an event. The example above catches the error and resumes after the last event it received.
+</Warning>
+
+For other languages, use a standard SSE client library and parse the `data` field of each event frame as JSON.

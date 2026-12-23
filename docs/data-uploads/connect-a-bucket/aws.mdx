@@ -4,7 +4,7 @@ title: "AWS S3"
 
 import ConnectAws from '/snippets/buckets/connect-aws.mdx';
 import { ImmutableBadge, MutableBadge } from '/snippets/components/field-badges.jsx';
-import { PublisherBadge } from '/snippets/components/role-badges.jsx';
+import { AdminBadge } from '/snippets/components/role-badges.jsx';
 
 An S3 bucket is connected by **assuming a cross-account IAM role** —
 there are **no access keys**. You create a role in your own AWS account that grants
@@ -19,7 +19,7 @@ You create a role in your AWS account that grants write access to the bucket and
   alt="AWS STS assume-role exchange"
 />
 
-When a device needs to upload data to you bucket:
+When a device needs to upload data to your bucket:
 
 1. Miru assumes the role in your AWS account
 1. Miru creates a short-lived token scoped to the exact object key the device is uploading to
@@ -76,7 +76,7 @@ either direction.
 
 ## Connect a bucket
 
-Follow the steps below to connect a bucket to Miru using the AWS CLI. To connect a
-bucket to Miru, you must hold the <PublisherBadge size="sm"/> role.
+Follow the steps below to connect a bucket to Miru using the AWS CLI. You
+must be an <AdminBadge size="sm"/> to connect a bucket.
 
 <ConnectAws />
