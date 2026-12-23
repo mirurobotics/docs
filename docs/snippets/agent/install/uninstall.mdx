@@ -4,9 +4,15 @@ import RemoveApt from '/snippets/apt/remove.mdx';
   <Tab title="Linux">
     Remove the Debian package.
 
+    <Warning>
+      Purging the package also deletes `/srv/miru`, the default location of deployed configs, `/var/lib/miru`, which holds the device's identity and keys, and `/var/log/miru`. Back up any configs your applications still read first.
+    </Warning>
+
     ```bash
     sudo apt-get purge miru-agent
     ```
+
+    To keep these folders, run `sudo apt-get remove miru-agent` instead.
 
     If installed via `apt`, you can also remove the apt source and keyring.
 

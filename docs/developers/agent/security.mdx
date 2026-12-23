@@ -156,6 +156,8 @@ All communication between the agent and the Miru control plane is encrypted in t
 - **HTTPS** — REST API calls use HTTPS with TLS certificate validation on port 443
 - **MQTT over TLS** — the persistent MQTT connection uses TLS on port 443
 
+[Data uploads](/data-uploads/overview) go directly from the device to your own bucket, not through Miru. They also use HTTPS on port 443.
+
 <Info>
 Agent versions prior to [v0.10.3](/changelog/agent#v0-10-3) use port 8883 for MQTT communication.
 </Info>
@@ -190,7 +192,7 @@ The agent's local API is only accessible from processes running on the same devi
     The local API is exposed through a Unix domain socket, not a TCP port. Access is controlled through file system permissions:
 
     - **Socket permissions** — the socket is created with mode `0660`, restricting access to the `miru` user and group
-    - **Socket activation** — `systemd` manages the socket lifecycle, creating it before the agent starts and removing it when the agent stops
+    - **Socket activation** — `systemd` manages the socket lifecycle, creating it before the agent starts and removing it when `miru.socket` stops
     - **Group-based access** — applications that need to query the agent are added to the `miru` group
 
     This means only processes running as the `miru` user or in the `miru` group can communicate with the agent's local API. Other users and processes on the device cannot access it.
