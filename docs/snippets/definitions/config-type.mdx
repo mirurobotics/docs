@@ -1,5 +1,5 @@
 A **config type** is a named grouping of [config schemas](/cfg-mgmt/concepts/schemas/overview) and their [config instances](/cfg-mgmt/concepts/config-instances).
 
-Every config instance and config schema belongs to exactly one config type. Config types gives the configurations in your fleet records a stable, human-readable identity (`Mobility`, `Perception`) that survives across the schemas and instances that come and go beneath it.
+Every config instance and config schema belongs to exactly one config type. Config types give the configurations in your fleet records a stable, human-readable identity (`Mobility`, `Perception`) that survives across the schemas and instances that come and go beneath it.
 
 For example, a `Mobility` config type houses configs related to the robot's motion while a `Perception` config type houses configs related to the robot's perception. Each config type has its own versioned schema, which its config instances must adhere to depending on the release they are deployed under.

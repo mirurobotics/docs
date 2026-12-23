@@ -11,7 +11,7 @@ export const SUSPENDED_TOOLTIP = {
 };
 
 export const LEFT_TOOLTIP = {
-  tip: "The member left the workspace; they cannot login to the workspace or access any resources",
+  tip: "The member left the workspace and no longer has access to its resources",
   cta: "Learn more",
   href: "/admin/users/overview#status",
 };
