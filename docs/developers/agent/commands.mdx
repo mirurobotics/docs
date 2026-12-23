@@ -2,6 +2,8 @@
 title: 'Commands'
 ---
 
+import VersionCommand from '/snippets/agent/version-command.mdx';
+
 The Miru Agent is managed with the operating system's service tools: `systemd` on Linux and the Windows service manager on Windows.
 
 The [Miru CLI](/developers/cli/overview) is only for managing Miru resources from your development machine's terminal. Please do not attempt to use the `miru` command to manage the agent.
@@ -10,18 +12,7 @@ The [Miru CLI](/developers/cli/overview) is only for managing Miru resources fro
 
 To check the version of the agent, run the following command on the device:
 
-<Tabs>
-  <Tab title="Linux">
-    ```bash
-    miru-agent --version
-    ```
-  </Tab>
-  <Tab title="Windows">
-    ```powershell PowerShell
-    & "$env:ProgramW6432\Miru\Agent\miru-agent.exe" --version
-    ```
-  </Tab>
-</Tabs>
+<VersionCommand />
 
 ## Logs
 
