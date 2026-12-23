@@ -90,7 +90,7 @@ If needed, clients can deduplicate by the event `id` field—it is a monotonical
 
 ### Heartbeats
 
-The agent sends an SSE comment line as soon as the connection opens, then every 30 seconds while the stream is idle, to keep the connection from being closed.
+The agent sends an SSE comment line every 30 seconds while the stream is idle, to keep the connection from being closed. Agent `v0.10.0` and later also send one as soon as the connection opens.
 
 ```text nocopy
 : heartbeat
