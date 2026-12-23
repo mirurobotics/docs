@@ -3,9 +3,12 @@ title: "Buckets"
 ---
 
 import { ImmutableBadge, MutableBadge } from '/snippets/components/field-badges.jsx';
+import { Framed } from '/snippets/components/framed.jsx';
 import { PlatformUnsupportedBadge } from '/snippets/components/platform-api-link.jsx';
-import { PublisherBadge } from '/snippets/components/role-badges.jsx';
+import { AdminBadge } from '/snippets/components/role-badges.jsx';
 import BucketDef from '/snippets/definitions/bucket.mdx';
+
+<Framed background="https://assets.mirurobotics.com/docs/images/deployments/background.jpeg" image="https://assets.mirurobotics.com/docs/images/buckets/header:page.png" borderWidth="28px" innerRadius="8px" />
 
 <BucketDef />
 
@@ -46,10 +49,10 @@ details show the provider, its connection details (region, Role ARN and External
 AWS; service account for GCS), and when and by whom it was created.
 
 <Frame>
-  ![Buckets Page](https://assets.mirurobotics.com/docs/images/buckets/list.png)
+  ![Bucket details](https://assets.mirurobotics.com/docs/images/buckets/details.png)
 </Frame>
 
-## Connect a bucket  <PublisherBadge />
+## Connect a bucket  <AdminBadge />
 
 <PlatformUnsupportedBadge />
 
@@ -58,15 +61,16 @@ To connect a bucket, follow the [GCS](/data-uploads/connect-a-bucket/gcs) or
 
 ## Verification
 
-When you connect a bucket or change its Role ARN, Miru checks its access before saving:
+When you connect a bucket, change its Role ARN, or unarchive it, Miru checks its access
+before saving:
 
 - It uploads an empty object under `.miru/probe/`, then tries to delete it. With the
   write-only access the connect guides grant, the object stays in the bucket.
 - For AWS buckets, it also confirms your role can't be assumed without the external ID.
 
-If a check fails, the bucket isn't saved.
+If a check fails, nothing is saved.
 
-## Edit a bucket  <PublisherBadge />
+## Edit a bucket  <AdminBadge />
 
 <PlatformUnsupportedBadge />
 
@@ -76,16 +80,20 @@ upload to a different bucket, connect a new one.
 To edit a bucket, click the ellipses **(...)** on the bucket and select **Edit**.
 
 <Frame>
-  ![Edit Bucket Menu](https://assets.mirurobotics.com/docs/images/buckets/edit-menu.png)
+  ![Edit in a bucket's menu](https://assets.mirurobotics.com/docs/images/buckets/edit-menu.v2.png)
 </Frame>
 
 A dialog will appear. Update the **Role ARN** and click **Save**.
+
+<Frame>
+  ![Edit Bucket dialog](https://assets.mirurobotics.com/docs/images/buckets/edit-dialog.png)
+</Frame>
 
 <Note>
   Miru [verifies](#verification) the bucket again before saving.
 </Note>
 
-## Delete a bucket  <PublisherBadge />
+## Delete a bucket  <AdminBadge />
 
 <PlatformUnsupportedBadge />
 
@@ -97,16 +105,16 @@ Otherwise, you must archive the bucket instead, or first change where backups go
 To delete a bucket, click the ellipses **(...)** on the bucket and select **Delete**.
 
 <Frame>
-  ![Delete Bucket Menu](https://assets.mirurobotics.com/docs/images/buckets/delete-menu.png)
+  ![Delete in a bucket's menu](https://assets.mirurobotics.com/docs/images/buckets/delete-menu.v2.png)
 </Frame>
 
-A confirmation dialog will appear. Click **Delete** to confirm.
+A confirmation dialog will appear. Click Delete to confirm.
 
-## Archive a bucket  <PublisherBadge />
+## Archive a bucket  <AdminBadge />
 
 <PlatformUnsupportedBadge />
 
-Archiving a bucket prevents any data uploads from being written to the bucket. However, it does not delete the bucket itself, and can be unarchived at any time.
+Archiving a bucket stops data uploads from being written to it, and new file rules can't use it. It does not delete the bucket itself, and you can [unarchive](#unarchive-a-bucket) it at any time.
 
 A bucket the [backup](/admin/backups/overview) settings point at can't be archived. Turn
 off backups or [change where they go](/admin/backups/set-up#change-where-backups-go) first.
@@ -114,8 +122,21 @@ off backups or [change where they go](/admin/backups/set-up#change-where-backups
 To archive a bucket, click the ellipses **(...)** on the bucket and select **Archive**.
 
 <Frame>
-  ![Archive Bucket Menu](https://assets.mirurobotics.com/docs/images/buckets/archive-menu.png)
+  ![Archive in a bucket's menu](https://assets.mirurobotics.com/docs/images/buckets/archive-menu.v2.png)
 </Frame>
 
-A confirmation dialog will appear. Click **Archive** to confirm.
+A confirmation dialog will appear. Click Archive to confirm.
 
+## Unarchive a bucket  <AdminBadge />
+
+<PlatformUnsupportedBadge />
+
+Unarchiving a bucket lets data uploads be written to it again.
+
+Archived buckets are hidden at the bottom of the list. Click **Show _N_ archived buckets**,
+then click the ellipses **(...)** on the bucket and select **Unarchive**. There is
+no confirmation dialog. Miru [verifies](#verification) the bucket first.
+
+<Frame>
+  ![Unarchive in an archived bucket's menu](https://assets.mirurobotics.com/docs/images/buckets/unarchive-menu.png)
+</Frame>
