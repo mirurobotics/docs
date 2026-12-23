@@ -3,7 +3,7 @@ title: "Manage schemas"
 ---
 
 import { Framed } from '/snippets/components/framed.jsx';
-import { PlatformApiBadge } from '/snippets/components/platform-api-link.jsx';
+import { PlatformApiBadge, PlatformApiLink } from '/snippets/components/platform-api-link.jsx';
 import { PublisherBadge } from '/snippets/components/role-badges.jsx';
 
 <Framed background="https://assets.mirurobotics.com/docs/images/config-schemas/background.png" image="https://assets.mirurobotics.com/docs/images/config-schemas/header:release.png" borderWidth="24px" />
@@ -12,7 +12,7 @@ import { PublisherBadge } from '/snippets/components/role-badges.jsx';
 
 <PlatformApiBadge endpoint="config-schemas/create" />
 
-Schemas must be created as part of a release. Visit the [define releases](/cfg-mgmt/create-a-release) page to learn how to create a release along with its schemas.
+The CLI creates schemas as part of a release. Visit the [create a release](/cfg-mgmt/create-a-release) page to learn how to create a release along with its schemas. To create a schema on its own, use the <PlatformApiLink endpoint="config-schemas/create">create config schema endpoint »</PlatformApiLink>
 
 ## View a schema
 

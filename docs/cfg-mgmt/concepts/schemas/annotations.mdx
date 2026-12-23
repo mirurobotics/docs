@@ -121,7 +121,7 @@ Each instance slot is defined by the following fields:
 
   The absolute file system path where this slot's config instance is written on the device.
 
-  Slot file paths must be unique within a schema. Two slots cannot have the same file path.
+  Slot file paths must be unique within a release. Two slots cannot have the same file path, even if they belong to different schemas.
 
   All slot file paths in a schema must target the same operating system: either all Linux paths or all Windows paths. The operating system is inferred from the file path.
 
