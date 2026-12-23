@@ -2,11 +2,11 @@
 title: "Provision a device"
 ---
 
-import Verify from '/snippets/agent/install/verify.mdx';
 import SupportedPlatforms from '/snippets/agent/supported-platforms.mdx';
 import CreateDevice from '/snippets/devices/create.mdx';
 import Install from '/snippets/devices/provision/install-dialog.mdx';
 import Provision from '/snippets/devices/provision/provision-dialog.mdx';
+import Verify from '/snippets/devices/provision/verify-online.mdx';
 
 Before deploying config instances, we must provision a device—the process of installing the Miru Agent onto a machine and registering it with your workspace.
 
@@ -25,10 +25,6 @@ The Miru Agent is a lightweight background service (a `systemd` service on Linux
 Next, we need to install the `miru-agent` package on your target machine.
 
 Click the **Provision** button on the device you just created.
-
-<Frame>
-  ![Device to Provision](https://assets.mirurobotics.com/docs/images/devices/device-to-provision.png)
-</Frame>
 
 <Install />
 
