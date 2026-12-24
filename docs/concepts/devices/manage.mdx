@@ -19,26 +19,17 @@ To view a device in Miru, navigate to the
   ![Device Overview](https://assets.mirurobotics.com/docs/images/devices/manage/overview.v2.png)
 </Frame>
 
-**Details**
+The tab shows the device's properties, such as its
+[status](/concepts/devices/overview#status), and the
+[members](/concepts/groups/members) of its group. System details, such as the operating
+system, are reported by Miru Agent `v0.11.0` or later.
 
-- **Properties**: the device's [status](/concepts/devices/overview#status), group, current
-  release, and agent version, along with when it connected or was last seen and who created
-  it
-- **System**: the operating system, kernel, architecture, and hostname, reported by Miru
-  Agent `v0.11.0` or later
-- **Access**: the [members](/concepts/groups/members) of the device's group and their roles
-
-**Staged and Activity**
+It also lists the device's [staged deployments](/cfg-mgmt/deploy/staging-area) and its
+deployment history.
 
 <Frame>
   ![Staged Deployments and Activity](https://assets.mirurobotics.com/docs/images/devices/manage/activity.png)
 </Frame>
-
-**Staged** lists the device's [staged deployments](/cfg-mgmt/deploy/staging-area). If there
-are several, click the stack to expand it. Click a deployment to open it in the staging area.
-
-**Activity** lists the device's deployments by month, with the most recent at the top. Click
-a deployment to see its details, changes, and files.
 
 ## Provision a device  <ProvisionerBadge />
 
@@ -57,11 +48,6 @@ click the ellipses (...) of the device, and hit **Edit**.
 <Frame>
   ![Device Ellipses Dropdown](https://assets.mirurobotics.com/docs/images/devices/manage/edit-menu.v2.png)
 </Frame>
-
-A dialog will appear. Update the name or description, then click **Save**.
-
-You can also click the name or description on the device's Overview tab and edit it there.
-Press **Enter** to save, or **Esc** to cancel.
 
 ## Ping a device  <ViewerBadge />
 
@@ -109,8 +95,6 @@ To archive a device, click the ellipses (...) of the device and hit **Archive**.
   ![Archive Device Ellipses Dropdown](https://assets.mirurobotics.com/docs/images/devices/manage/archive-menu.v2.png)
 </Frame>
 
-A confirmation dialog will appear. Click **Archive** to confirm.
-
 ## Restore an archived device
 
 Archived devices can't be unarchived directly. To bring an archived device back, you
@@ -142,16 +126,13 @@ To delete a device, click the ellipses (...) of the device and hit **Delete**.
   ![Device Ellipses Dropdown](https://assets.mirurobotics.com/docs/images/devices/manage/delete-menu.v2.png)
 </Frame>
 
-A confirmation dialog will appear. Click **Delete** to confirm.
-
 ## Bulk actions
 
 <PlatformUnsupportedBadge />
 
 To act on several devices at once, turn on **Multi-select** in the
-[display options](/concepts/devices/views#display-options) and check the devices you
-want. A bar at the bottom of the page shows how many devices are selected and what you
-can do with them:
+[display options](/concepts/devices/views#display-options) and select the devices you
+want to move or archive.
 
 <Frame>
   ![Bulk Actions Bar](https://assets.mirurobotics.com/docs/images/devices/manage/bulk-actions.png)
@@ -159,6 +140,5 @@ can do with them:
 
 - **Move** <AdminBadge /> <GroupManagerBadge />: move the devices to a group, up to
   1,000 at a time. See [Move a device](#move-a-device).
-- **Archive** <ProvisionerBadge />: archive the devices, up to 100 at a time. If only
-  some of them can be archived, the button shows how many, for example **Archive (3)**.
-  See [Archive a device](#archive-a-device).
+- **Archive** <ProvisionerBadge />: archive the devices, up to 100 at a time. See
+  [Archive a device](#archive-a-device).

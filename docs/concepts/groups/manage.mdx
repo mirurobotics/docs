@@ -10,13 +10,9 @@ import { AdminBadge, GroupManagerBadge, ViewerBadge } from '/snippets/components
 <PlatformApiBadge endpoint="groups/get" />
 
 To view a group, navigate to the [Groups page](https://app.mirurobotics.com/groups) and
-click the group in the tree. The page has three panes:
-
-- **Tree:** Navigate your groups like a file directory
-- **Devices:** View, filter, and organize the selected group's
-  [devices](#view-devices-in-a-group)
-- **Details:** The group's properties and [members](/concepts/groups/members). Click the
-  panel icon above the device list to show or hide this pane.
+click the group in the tree. The page shows the group's
+[devices](#view-devices-in-a-group), properties, and
+[members](/concepts/groups/members).
 
 <Frame>
   ![Group Page](https://assets.mirurobotics.com/docs/images/groups/manage/page.v2.png)
@@ -55,36 +51,30 @@ To create a subgroup, hover over the parent group and click its plus **(+)**.
   ![Create Subgroup](https://assets.mirurobotics.com/docs/images/groups/manage/create-subgroup.png)
 </Frame>
 
-A dialog will appear. Enter a name and click **Create**.
-
 ## Rename a group  <AdminBadge />  <GroupManagerBadge />
 
 <PlatformApiBadge endpoint="groups/update" />
 
-To rename a group, click the ellipses **(...)** on the group in the tree, or right-click
-it, and hit **Rename**.
+To rename a group, click the ellipses **(...)** on the group in the tree and hit
+**Rename**.
 
 <Frame>
   ![Rename Group Menu](https://assets.mirurobotics.com/docs/images/groups/manage/rename-menu.v2.png)
 </Frame>
 
-A dialog will appear. Enter the new name and click **Rename**.
-
 ## Move a group  <AdminBadge />  <GroupManagerBadge />
 
 <PlatformApiBadge endpoint="groups/move" />
 
-To move a group, click the ellipses **(...)** on the group in the tree, or right-click
-it, and hit **Move**. Its subgroups and devices move with it.
+To move a group, click the ellipses **(...)** on the group in the tree and hit
+**Move**. Its subgroups and devices move with it.
 
 <Frame>
   ![Move Group Menu](https://assets.mirurobotics.com/docs/images/groups/manage/move-menu.v2.png)
 </Frame>
 
-A dialog will appear, showing the groups next to the one you're moving. To browse
-elsewhere, click a group in the path at the top, or hover over a group and click **Open**
-to see its subgroups. Select the new parent group and click **Move**. Group managers must
-also manage the new parent group.
+Select the new parent group and click Move. Group managers must also manage the new parent
+group.
 
 <Frame>
   ![Move Group Dialog](https://assets.mirurobotics.com/docs/images/groups/manage/move-dialog.v2.png)
@@ -101,11 +91,9 @@ A group can only be deleted if it has no subgroups and no assigned devices. If y
 
 Deleting a group also removes its members' roles on it and the device views saved on it.
 
-To delete a group, click the ellipses **(...)** on the group in the tree, or right-click
-it, and hit **Delete**.
+To delete a group, click the ellipses **(...)** on the group in the tree and hit
+**Delete**.
 
 <Frame>
   ![Delete Group Menu](https://assets.mirurobotics.com/docs/images/groups/manage/delete-menu.v2.png)
 </Frame>
-
-A dialog will appear. Click **Delete** to confirm.
