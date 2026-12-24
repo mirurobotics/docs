@@ -25,17 +25,13 @@ A comparison shows what changes from the **Base** on the left to the **Head** on
 right. One side is always the device you opened, which starts as the head, and you choose
 the other.
 
-1. Click **Select device...** and choose a device. Devices without a current
-   deployment can't be selected.
+1. Click **Select device...** and choose a device.
 2. Both sides start on the device's current deployment. To compare a different one, click
-   the deployment under either device and choose another.
+   the deployment under either device.
 
 <Frame>
   ![Select Device Menu](https://assets.mirurobotics.com/docs/images/devices/compare/select-device.png)
 </Frame>
-
-To switch the base and head, click the arrows between them. To choose a different device,
-open the device menu again, or click the **Clear device** (X) button to start over.
 
 ## Compare over time
 
@@ -47,13 +43,11 @@ To see what changed between two deployments on the same device, click the
 </Frame>
 
 The other side switches to the parent of the device's selected deployment, the one it was
-based on, and a menu opens so you can choose a different deployment for that side. To compare the device's current
-deployment again, click the **Back to current deployment** (undo) button.
+based on. You can choose a different deployment for that side.
 
 ## Read the summary
 
-The summary counts the differences across all files. Click it to list every change by
-file, with its type and its path within the file.
+The summary counts the differences across all files. Click it to list every change.
 
 <Frame>
   ![Compare Summary](https://assets.mirurobotics.com/docs/images/devices/compare/summary.v2.png)
@@ -61,11 +55,7 @@ file, with its type and its path within the file.
 
 ## Read the file diffs
 
-Each configuration file has its own card under **Files**, with changed files first. The
-first changed file is already open. Click a card to open or close it, or use the button
-to the right of Files to expand or collapse them all.
-
-The label next to a file's name shows how it differs:
+Each configuration file has its own card under **Files**, with changed files first. The label next to a file's name shows how it differs:
 
 | Label | Meaning |
 |-------|---------|
@@ -79,9 +69,7 @@ Files from a config type with several
 [instance slots](/cfg-mgmt/concepts/schemas/annotations#instance-slots) show the config type
 first, then the slot name.
 
-In a diff, added lines are green, deleted lines are red, and modified lines are yellow with
-the old and new values side by side. Click a row such as "16 unchanged lines" to show the
-lines it hides. If Miru can't fully diff a file, a message above the file says why.
+In a diff, added lines are green, deleted lines are red, and modified lines are yellow.
 
 <Frame>
   ![File Diff](https://assets.mirurobotics.com/docs/images/devices/compare/file-diff.png)

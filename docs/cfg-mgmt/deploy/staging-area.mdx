@@ -32,9 +32,7 @@ Staging tab in the left navigation.
 <CliBadge command="device-stage" />
 <PlatformApiBadge endpoint="deployments/create" />
 
-Open the device's Staging tab and click **Stage release**. If the device already has
-staged releases, click the plus **(+)** at the top of the list instead. Then select the
-release to stage.
+In the device's Staging tab, click **Stage release** and select the release to stage.
 
 <Frame>
   ![Stage Release](https://assets.mirurobotics.com/docs/images/devices/staging/stage-release.png)
@@ -48,8 +46,7 @@ already staged for the device, the editor opens with the staged configurations i
   ![Staging Editor](https://assets.mirurobotics.com/docs/images/devices/staging/editor.png)
 </Frame>
 
-Make any edits, then click **Stage**. Enter a description and click Stage again to
-confirm.
+Make any edits, then click **Stage**.
 
 <Note>
   Staging a release that is already staged for the device replaces the existing staged
@@ -64,13 +61,8 @@ using the <PlatformApiLink endpoint="deployments/create">create deployment endpo
 <CliBadge command="deployment-clone" />
 <PlatformApiBadge endpoint="deployments/get" />
 
-In a device's Staging tab, select a release from the list to see:
-
-- **Deployment:** the description, ID, author, and creation date.
-- **History:** the staged deployment and the deployment it was based on. If it has
-  [drifted](#deployment-drift), the deployments made since are listed too.
-- **Changes:** the differences from the deployment it was based on.
-- **Configurations:** the full contents of each config instance.
+In a device's Staging tab, select a release to review its staged configurations and how
+they differ from the deployment they were based on.
 
 <Frame>
   ![Staged Changes](https://assets.mirurobotics.com/docs/images/devices/staging/changes.png)
@@ -80,14 +72,11 @@ In a device's Staging tab, select a release from the list to see:
 
 <PlatformApiBadge endpoint="deployments/create" />
 
-Open the device's Staging tab, select the release, and click **Edit**.
+In the device's Staging tab, select the release and click **Edit**.
 
 <Frame>
   ![Edit Staged Deployment](https://assets.mirurobotics.com/docs/images/devices/staging/edit.png)
 </Frame>
-
-The staging editor opens with the staged configurations and shows how they differ from the
-device's current deployment.
 
 Make your edits and click Stage. Deployments are immutable, so this archives the
 existing staged deployment and creates a new one in its place.
@@ -99,10 +88,7 @@ existing staged deployment and creates a new one in its place.
 Deploying a staged deployment replaces the device's current deployment. The replaced
 deployment is archived. To restore its configurations, you must create a new deployment.
 
-Open the device's Staging tab, select the release, and click **Deploy**. Type the
-device name to confirm, unless
-[**Skip deploy confirmation**](/cfg-mgmt/deploy/config-editor#editor-settings) is on, then
-click Deploy.
+In the device's Staging tab, select the release and click **Deploy**.
 
 <Frame>
   ![Deploy Staged Deployment](https://assets.mirurobotics.com/docs/images/devices/staging/deploy.png)
@@ -118,8 +104,8 @@ Archiving a staged deployment removes it from the staging area. This action is
 irreversible: an archived deployment can never be deployed, but it remains available for
 historical reference.
 
-Open the device's Staging tab, select the release, click the ellipses (...), and hit
-**Archive**. Click Archive again to confirm.
+In the device's Staging tab, select the release, click the ellipses (...), and hit
+**Archive**.
 
 <Frame>
   ![Archive Staged Deployment](https://assets.mirurobotics.com/docs/images/devices/staging/archive.png)
@@ -151,8 +137,8 @@ preventing misconfigurations.
 
 <PlatformApiBadge endpoint="deployments/drifts" />
 
-Open the device's Staging tab and select the drifted release. History lists the
-deployments made since it was staged. Click one to see what it changed.
+In the device's Staging tab, select the drifted release. History lists the deployments
+made since it was staged, so you can review what they changed.
 
 Then choose one of the following:
 
@@ -161,11 +147,10 @@ Then choose one of the following:
 </Frame>
 
 - **Restage** keeps the staged configurations as they are, ignoring the newer changes. The
-  deployment returns to `staged` and can be deployed. To take it back, click **Undo** in
-  the message that appears.
+  deployment returns to `staged` and can be deployed.
 - **Edit** opens the staging editor so you can apply the newer changes yourself. See
   [Edit a deployment](#edit-a-deployment).
-- **Archive**, under the ellipses (...), discards the staged deployment. See
+- **Archive** discards the staged deployment. See
   [Archive a deployment](#archive-a-deployment).
 
 To list the deployments that have been deployed to a device since a deployment was
