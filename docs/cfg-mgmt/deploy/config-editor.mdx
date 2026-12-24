@@ -18,15 +18,6 @@ The config editor is the primary way to view and edit a device's configuration f
 Open the editor by clicking into a device from the
 [Devices page](https://app.mirurobotics.com/devices) and selecting the **Editor** tab.
 
-## Layout
-
-The editor has three resizable panels:
-
-- **Config panel:** the device's config files. Each file shows how many changes it has,
-  or its number of errors in red.
-- **Code editor:** the open files, as tabs, with the [schema panel](#schema-panel) below.
-- **Changes panel:** your pending changes and the **Deploy** button.
-
 ## Edit configs
 
 The editor opens with the configurations from the device's current deployment. For a
@@ -35,54 +26,35 @@ device that has never been deployed to, you
 editor fills with its default values.
 
 Your edits aren't sent to the device until you deploy them. They're kept while you move
-around the dashboard, but lost if you close or reload the page.
-
-### Review changes
-
-The Changes panel lists the values you added (**A**), modified (**M**), or deleted
-(**D**), grouped by file. Syntax and schema errors are listed at the top.
-
-- Click a change or an error to jump to it.
-- Hover over a change and click the arrow on its left to see the old and new values.
-- Hover over a change or a file and click the undo icon to discard it.
-
-<Frame>
-  ![Changes Panel](https://assets.mirurobotics.com/docs/images/editor/changes-panel.png)
-</Frame>
+around the dashboard, but lost if you close or reload the page, or if someone else
+deploys to the device before you do.
 
 ### Instance slots
 
 A config type with several
 [instance slots](/cfg-mgmt/concepts/schemas/annotations#instance-slots) shows as a
-folder in the config panel, with one file per slot. A device's first deployment starts
-with only the required slots.
+folder, with one file per slot. A device's first deployment starts with only the
+required slots.
 
-To add an optional slot, hover over the folder, click the plus **(+)**, and pick the
-slot.
+To add an optional slot, hover over the folder and click the plus **(+)**.
 
 <Frame>
   ![Add a Slot](https://assets.mirurobotics.com/docs/images/editor/add-slot-button.png)
 </Frame>
 
-To remove one, right-click its file and select **Remove file**. To bring it back,
-right-click it again and select **Restore file**. Removed files aren't deployed.
+To remove one, right-click its file and select **Remove file**.
 
 ### Validation
 
 As you type, Miru checks each file's syntax and validates JSON and YAML files against
-their [schema](/cfg-mgmt/concepts/schemas/validation). Errors are underlined in the file
-and listed in the Changes panel. You can't deploy until they're fixed.
+their [schema](/cfg-mgmt/concepts/schemas/validation). You can't deploy until all errors
+are fixed.
 
 ### Schema panel
 
-For JSON and YAML files with a JSON Schema, a panel below the code shows what the schema
-allows. Click **Schema** at the bottom of the editor to open or close it. It has three
-tabs:
-
-- **Schema:** the description, type, default and limits of the field at your cursor.
-- **Browse:** the fields that aren't in the file yet. Click one to preview it in the
-  file, then click **Add** to insert it.
-- **Problems:** the errors and warnings in the open file.
+For JSON and YAML files with a JSON Schema, the schema panel shows what the schema
+allows, including fields that aren't in the file yet. Click **Schema** at the bottom of
+the editor to open it.
 
 <Frame>
   ![Browse a Schema](https://assets.mirurobotics.com/docs/images/editor/browse-schema.png)
@@ -90,34 +62,10 @@ tabs:
 
 ## Deploy changes
 
-Click Deploy in the Changes panel to open the deploy dialog.
-
-<Steps>
-  <Step title="Review the summary">
-    See the summary of changes for each file.
-  </Step>
-  <Step title="Add a description">
-    Describe the purpose of the deployment.
-  </Step>
-  <Step title="Confirm the device name">
-    Skipped when [Skip deploy confirmation](#editor-settings) is on.
-  </Step>
-  <Step title="Deploy">
-    A message appears with a **View changes** button, which opens the deployment in the
-    device's **History** tab.
-  </Step>
-</Steps>
-
-If the Deploy button is disabled, hover over it to see why.
+Review your edits in the **Changes** panel, then click **Deploy**.
 
 To see past deployments or restore one, use the device's
 [deployment history](/cfg-mgmt/audit/device-history#redeploy-a-deployment).
-
-## Deployment alert
-
-If someone else deploys to the device while you have the editor open, a **New deployment
-detected** alert appears. Click **Acknowledge** to load the new deployment into the
-editor. This discards any edits you haven't deployed.
 
 ## Editor settings
 
@@ -129,6 +77,3 @@ Workspace admins control how the editor behaves in
 - **Skip deploy confirmation** (off by default): deploy without typing the device's name.
 - **Format JSON files on deploy** (on by default): format the JSON files you edited
   before deploying or staging. YAML files are never reformatted.
-
-To format an open JSON file yourself, click the ellipses **(⋯)** above the code and
-select **Format file**, or press **⌘⇧F** (Mac) or **Ctrl+Shift+F** (Windows/Linux).
