@@ -18,6 +18,16 @@
 - "latest" API component
 - Changelog
 
+## Writing
+
+### How much detail to include
+
+Be exact about what developers write code against: CLI commands, API fields, SDKs, file formats, limits and errors.
+
+For the dashboard, say what the feature is for, where to start, and what the reader can't see on screen: prerequisites, limits, consequences, permissions and anything irreversible. Leave out what the dashboard shows, asks for or prevents by itself.
+
+Test: if the reader would find out just by clicking, cut it. For example, write "click **Deploy**" and stop there. The dashboard asks for the device name when it's needed, so don't explain that, or that **Skip deploy confirmation** turns it off.
+
 ## Images
 
 Pages show images from `https://assets.mirurobotics.com`, and images are never committed to `main`. To add one to a PR on branch `<branch>`, reference its final URL in the page, such as `https://assets.mirurobotics.com/docs/images/sso/setup.png`, and push the image at its path under that URL (`docs/images/sso/setup.png`) to a branch named `images/<branch>` that holds only images (`git add --force`, since `images/` folders are ignored). Push it before the PR branch: the preview and the CI check read it on each PR push. Images are PNG, JPEG, GIF, WebP, SVG or MP4 files.
