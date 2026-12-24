@@ -99,11 +99,11 @@ This action supports the following runner environments:
 
 ### Create a release
 
-The following GitHub Actions workflow creates a release when a tag is pushed to the repository. 
+The following GitHub Actions workflow creates a release when a tag is pushed to the repository. If the release already exists, the workflow succeeds without creating it, so you can safely run it again.
 
 To use the workflow, place it in the `.github/workflows` directory of your repository (e.g., `.github/workflows/create-miru-release.yml`).
 
-```yaml .github/workflows/create-miru-release.yml highlight={23-25}
+```yaml .github/workflows/create-miru-release.yml highlight={24-31}
 name: Create Miru Release
 
 on:
@@ -117,41 +117,6 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
-      - name: Setup Miru CLI
-        uses: mirurobotics/setup-cli@v0.3.0
-        with:
-          version: 'v0.12.5'
-
-      - name: Create the release
-        env:
-          MIRU_API_KEY: ${{ secrets.MIRU_API_KEY }}
-        run: |
-          miru release create \
-            --version "${{ github.ref_name }}" \
-            --schemas ./schemas
-```
-
-Once the workflow finishes, open the release from the dashboard's **Releases** page to see the API key that created it, its commit, and its schemas.
-
-<Frame>
-  ![Release created by a GitHub Actions workflow](https://assets.mirurobotics.com/docs/images/developers/ci/gh-actions-release.png)
-</Frame>
-
-**CLI command**
-
-The `--version` flag is used to specify the release's `version`, which is the tag pushed to the repository in this example. The `--schemas` flag is used to specify the directory containing the schemas to include in the release. To include [file rules](/data-uploads/define-file-rules), add the `--file-rules` flag with the directory that contains them.
-
-For a comprehensive guide on creating releases, visit the [define releases](/cfg-mgmt/create-a-release) documentation. For a concise reference of the CLI command, visit the [CLI Reference](/references/cli/release-create).
-
-**API key scopes**
-
-The API key scopes required to create a release are listed in the create release command's [API key scopes](/references/cli/release-create#api-key-scopes) section.
-
-### Create a missing release
-
-To run a workflow again without failing on a version that already exists, look the release up first with [`miru release get`](/references/cli/release-get). Replace the workflow's last two steps with the following:
-
-```yaml
       - name: Setup Miru CLI
         uses: mirurobotics/setup-cli@v0.3.0
         with:
@@ -172,6 +137,20 @@ To run a workflow again without failing on a version that already exists, look t
           esac
 ```
 
-The command exits with `3` only when no release has the version. Any other failure, such as an invalid API key, exits with `1` and fails the step instead of creating a release.
+Once the workflow finishes, open the release from the dashboard's **Releases** page to see the API key that created it, its commit, and its schemas.
 
-The API key scopes required to look up a release are listed in the get release command's [API key scopes](/references/cli/release-get#api-key-scopes) section.
+<Frame>
+  ![Release created by a GitHub Actions workflow](https://assets.mirurobotics.com/docs/images/developers/ci/gh-actions-release.png)
+</Frame>
+
+**CLI commands**
+
+The [`miru release get`](/references/cli/release-get) command looks the release up first. It exits with `3` only when no release has the version. Any other failure, such as an invalid API key, exits with `1` and fails the step instead of creating a release.
+
+The [`miru release create`](/references/cli/release-create) command then creates the missing release. The `--version` flag is used to specify the release's `version`, which is the tag pushed to the repository in this example. The `--schemas` flag is used to specify the directory containing the schemas to include in the release. To include [file rules](/data-uploads/define-file-rules), add the `--file-rules` flag with the directory that contains them.
+
+For a comprehensive guide on creating releases, visit the [define releases](/cfg-mgmt/create-a-release) documentation.
+
+**API key scopes**
+
+The API key needs the scopes of both commands, listed in the API key scopes sections for [get release](/references/cli/release-get#api-key-scopes) and [create release](/references/cli/release-create#api-key-scopes).
