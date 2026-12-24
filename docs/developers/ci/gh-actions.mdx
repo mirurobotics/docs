@@ -149,7 +149,7 @@ The API key scopes required to create a release are listed in the create release
 
 ### Create a missing release
 
-To run a workflow again without failing on a version that already exists, look the release up first with [`miru release get`](/references/cli/release-get), which requires CLI `v0.12.6` or later. Replace the workflow's last two steps with the following:
+To run a workflow again without failing on a version that already exists, look the release up first with [`miru release get`](/references/cli/release-get). Replace the workflow's last two steps with the following:
 
 ```yaml
       - name: Setup Miru CLI
@@ -174,4 +174,4 @@ To run a workflow again without failing on a version that already exists, look t
 
 The command exits with `3` only when no release has the version. Any other failure, such as an invalid API key, exits with `1` and fails the step instead of creating a release.
 
-The lookup needs the `releases:read` scope, which `releases:manage` already includes.
+The API key scopes required to look up a release are listed in the get release command's [API key scopes](/references/cli/release-get#api-key-scopes) section.
