@@ -24,7 +24,7 @@
 
 Be exact about what developers write code against: CLI commands, API fields, SDKs, file formats, limits and errors.
 
-For the dashboard, say what the feature is for, where to start, and what the reader can't see on screen: consequences, permissions and anything irreversible. Leave out what the dashboard shows, asks for or prevents by itself.
+For the dashboard, say what the feature is for, where to start, and what the reader can't see on screen: prerequisites, limits, consequences, permissions and anything irreversible. Leave out what the dashboard shows, asks for or prevents by itself.
 
 Test: if the reader would find out just by clicking, cut it. For example, write "click **Deploy**" and stop there. The dashboard asks for the device name when it's needed, so don't explain that, or that **Skip deploy confirmation** turns it off.
 
