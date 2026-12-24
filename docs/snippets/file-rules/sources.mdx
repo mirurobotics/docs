@@ -17,6 +17,11 @@ and when a matching file is considered finished.
     <Tab title="Linux">
       - `/var/log/robot/*.log`
       - `/home/myapp/configs/*.yaml`
+
+      <Info>
+        Files in `/tmp` and `/var/tmp` are never matched, because the agent has its own
+        [private versions](/developers/agent/filesys-access/linux) of both directories.
+      </Info>
     </Tab>
     <Tab title="Windows">
       - `C:\ProgramData\Robot\logs\*.log`

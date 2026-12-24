@@ -63,12 +63,28 @@ The metadata is a generic map of string keys to string values. The keys currentl
 stamped are listed below, but the set may evolve. The map stays within the cloud
 provider's object-metadata size limits (roughly 2 KB on S3, 8 KB on GCS). 
 
+<ParamField path="upload_id" type="string">
+  <ImmutableBadge />
+
+  The ID of the [upload](/data-uploads/concepts/uploads).
+
+  Example: `upl_123`
+</ParamField>
+
 <ParamField path="device_id" type="string">
   <ImmutableBadge />
 
   The ID of the device that uploaded the file.
 
   Example: `dvc_123`
+</ParamField>
+
+<ParamField path="device_name" type="string">
+  <ImmutableBadge />
+
+  The name of the device when the upload was created.
+
+  Example: `my-robot`
 </ParamField>
 
 <ParamField path="deployment_id" type="string">
@@ -95,10 +111,43 @@ provider's object-metadata size limits (roughly 2 KB on S3, 8 KB on GCS).
   Example: `v1.0.0`
 </ParamField>
 
+<ParamField path="file_rule_id" type="string">
+  <ImmutableBadge />
+
+  The ID of the [file rule](/data-uploads/concepts/file-rules/overview) that produced the upload.
+
+  Example: `file_rule_123`
+</ParamField>
+
+<ParamField path="bundle_id" type="string">
+  <ImmutableBadge />
+
+  The ID of the upload's [bundle](/data-uploads/concepts/upload-bundles). Only present when the file rule sets
+  [`upload.bundle`](/data-uploads/concepts/file-rules/rule-definition#param-bundle).
+
+  Example: `upl_bdl_123`
+</ParamField>
+
+<ParamField path="workspace_id" type="string">
+  <ImmutableBadge />
+
+  The ID of the workspace the device belongs to.
+
+  Example: `wsp_123`
+</ParamField>
+
+<ParamField path="digest" type="string">
+  <ImmutableBadge />
+
+  The SHA-256 digest of the file.
+
+  Example: `sha256:1234567890`
+</ParamField>
+
 <ParamField path="mtime" type="string">
   <ImmutableBadge />
 
-  The file's `mtime` timestamp as reported by the operating system.
+  The file's modification time, in UTC.
 
   Example: `2021-01-01T00:00:00Z`
 </ParamField>

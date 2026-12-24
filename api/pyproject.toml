@@ -13,7 +13,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = [
-    "pytools @ git+https://github.com/mirurobotics/pytools@0bfd644a12ea544315657181472ba974a07c59f3",
+    "pytools @ git+https://github.com/mirurobotics/pytools@34c6fd391ca61d9d72d1502b5d01d0052eac0207",
     "types-PyYAML==6.0.12.20261216",
 ]
 

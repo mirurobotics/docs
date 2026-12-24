@@ -8,7 +8,7 @@ import DeploymentConstraints from '/snippets/definitions/deployment-constraints.
 import DeploymentDef from '/snippets/definitions/deployment.mdx';
 import DeploymentStatus from '/snippets/deployments/status.mdx';
 
-<Framed background="https://assets.mirurobotics.com/docs/images/deployments/background.jpeg" image="https://assets.mirurobotics.com/docs/images/deployments/header:panel.png" borderWidth="28px 56px 0 0" innerRadius="0 8px 0 0" />
+<Framed background="https://assets.mirurobotics.com/docs/images/deployments/background.jpeg" image="https://assets.mirurobotics.com/docs/images/deployments/header:panel.v2.png" borderWidth="28px 56px 0 0" innerRadius="0 8px 0 0" />
 
 <DeploymentDef />
 
@@ -111,21 +111,19 @@ import DeploymentStatus from '/snippets/deployments/status.mdx';
 
 Broadly speaking, there are two methods for creating and deploying configurations. Configurations can be:
 
-1. Edited per device via the [config editor](/cfg-mgmt/deploy/config-editor)
-2. Staged in a release's [staging area](/cfg-mgmt/deploy/staging-area) to be deployed at a later time
+1. Edited and deployed immediately via a device's [config editor](/cfg-mgmt/deploy/config-editor)
+2. Staged in the [staging area](/cfg-mgmt/deploy/staging-area) to be deployed at a later time
 
-**Per-Device Editing**
+**Config Editor**
 
-Each device has a dedicated config editor for viewing and editing its configurations. Changes made in the config editor are immediately deployed to the device.
-
-The config editor deals only with a single device's configurations. It does not support multiple devices at once nor does it support staging new deployments.
+Each device has a dedicated config editor for viewing and editing its configurations. Changes deployed from a device's **Editor** tab are sent to the device immediately.
 
 For more information, check out the [config editor](/cfg-mgmt/deploy/config-editor) documentation.
 
-**Release Staging**
+**Staging**
 
-Staging a deployment is the process of creating a new deployment in a release's [staging area](/cfg-mgmt/deploy/staging-area) to be deployed in the future. Staging is primarily used to rollout a new release, providing an unobtrusive place to create and review deployments before being deployed to devices.
+Staging a deployment is the process of creating a new deployment to be deployed in the future. Staging is primarily used to roll out a new release, providing an unobtrusive place to create and review deployments before being deployed to devices.
 
-A release's staging area is also useful for batch operations. Deployments can be created, deployed, and archived in bulk, which helps manage large numbers of deployments at once.
+Deployments are staged from a device's **Staging** tab, which opens the config editor with a Stage button in place of Deploy. A release's [Staging tab](/concepts/releases#view-staged-devices) lists every device staged on that release, where deployments can be deployed and archived in bulk.
 
 For more information, check out the [staging area](/cfg-mgmt/deploy/staging-area) documentation.

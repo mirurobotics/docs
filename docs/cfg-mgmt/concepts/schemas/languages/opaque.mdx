@@ -4,7 +4,7 @@ title: "Opaque"
 
 import AgentYamlSupport from '/snippets/agent/yaml-support.mdx';
 
-An opaque schema is a metadata-only schema that regards all config instances as valid.
+An opaque schema is a metadata-only schema that doesn't constrain config values. Miru only checks that JSON, YAML, XML, and CSV config instances are well-formed. Text config instances aren't checked.
 
 Opaque schemas are useful for config formats which do not have a supported schema language. At the time of writing, this includes:
 

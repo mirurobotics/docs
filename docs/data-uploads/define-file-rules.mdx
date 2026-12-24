@@ -50,7 +50,7 @@ Both `upload` and `retention` are optional and independent. A rule with only `re
 name: Scratch Cleanup
 
 source:
-  glob: /var/tmp/robot/*.bin
+  glob: /var/lib/robot/scratch/*.bin
 
 retention:
   ttl_secs: 3600
@@ -96,3 +96,13 @@ miru release create `
 </CodeGroup>
 
 See the [CLI reference](/references/cli/release-create) for the full flag list.
+
+If a rule's `collection_slug` doesn't match an existing
+[upload collection](/data-uploads/concepts/upload-collections), the CLI creates one.
+
+To check the result, [view the release's file rules](/data-uploads/concepts/file-rules/overview#view-a-file-rule)
+in the dashboard.
+
+<Frame>
+  ![File Rules on a release's Overview tab](https://assets.mirurobotics.com/docs/images/file-rules/release-file-rules.png)
+</Frame>

@@ -7,8 +7,8 @@ import { AdminBadge, GroupManagerBadge } from '/snippets/components/role-badges.
 
 A group's members are the people who can work on its devices. That includes owners,
 admins, workspace operators and provisioners, and anyone with a role on the group or a
-group above it. They're listed in the **Members** card of the group's details pane on
-the [Groups page](https://app.mirurobotics.com/groups).
+group above it. To see them, open the group on the
+[Groups page](https://app.mirurobotics.com/groups) and find the **Members** card.
 
 ## Add members  <AdminBadge />  <GroupManagerBadge />
 
@@ -17,32 +17,34 @@ the [Groups page](https://app.mirurobotics.com/groups).
 To add members, click the add members icon on the **Members** card.
 
 <Frame>
-  ![Group Members Card](https://assets.mirurobotics.com/docs/images/groups/members/members-card.png)
+  ![Group Members Card](https://assets.mirurobotics.com/docs/images/groups/members/members-card.v2.png)
 </Frame>
 
-A dialog will appear. Search by name, select the people you want to add, and click
-**Add**. New members join with the [operator](/admin/users/access-control#operator) role.
+Select the people you want to add and click **Add**. New members join with the
+[operator](/admin/users/access-control#operator) role.
+
+<Frame>
+  ![Add Members Dialog](https://assets.mirurobotics.com/docs/images/groups/members/add-members.png)
+</Frame>
 
 ## Edit a member's access  <AdminBadge />  <GroupManagerBadge />
 
 <PlatformUnsupportedBadge />
 
-To edit a member's access, click the role button next to them and check the roles you
-want: **Manager**, **Operator**, or **Provisioner**.
+To edit a member's access, click the role button next to them and select their roles.
+Changes save when you close the menu. Managers can do everything operators and
+provisioners can. You can't change your own roles.
 
 <Frame>
-  ![Edit Member Menu](https://assets.mirurobotics.com/docs/images/groups/members/edit-menu.png)
+  <img src="https://assets.mirurobotics.com/docs/images/groups/members/roles-menu.png" alt="Edit Member Menu" width="320" />
 </Frame>
 
-Roles from the member's workspace role or a parent group are locked. Hover over one to
-see where it comes from. Owners and admins show their user type instead of roles.
-
-To see all of a member's access, click their name or select **Manage access**. A panel
-will appear with their workspace roles and every group they have a role on. To change a
-role they inherit from a parent group, change it on that group in the panel.
+Roles from the member's workspace role or a parent group are locked. To see all of a
+member's access, click their name to open their access panel. To change a role they inherit
+from a parent group, change it on that group in the panel.
 
 <Frame>
-  ![Member Access Panel](https://assets.mirurobotics.com/docs/images/groups/members/access-panel.png)
+  ![Member Access Panel](https://assets.mirurobotics.com/docs/images/groups/members/access-panel.v2.png)
 </Frame>
 
 ## Remove a member  <AdminBadge />  <GroupManagerBadge />
@@ -50,8 +52,9 @@ role they inherit from a parent group, change it on that group in the panel.
 <PlatformUnsupportedBadge />
 
 To remove a member, click the role button next to them and select **Remove access**.
-This removes only the roles given on this group.
+This removes only the roles given on this group. A member who also has a role on a parent
+group, or is a workspace operator or provisioner, stays on the list.
 
 <Frame>
-  ![Remove Member Menu](https://assets.mirurobotics.com/docs/images/groups/members/remove-menu.png)
+  <img src="https://assets.mirurobotics.com/docs/images/groups/members/remove-menu.v2.png" alt="Remove Member Menu" width="320" />
 </Frame>

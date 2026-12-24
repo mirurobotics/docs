@@ -3,18 +3,18 @@ import { LEFT_TOOLTIP } from '/snippets/components/users/statuses.jsx';
 Leaving a workspace removes all access to your workspace and sets your status to <Tooltip tip={LEFT_TOOLTIP.tip} cta={LEFT_TOOLTIP.cta} href={LEFT_TOOLTIP.href}>left</Tooltip>:
 
 - You are immediately logged out
-- You cannot login to this workspace or access any resources (signing in with the same email address creates a new workspace with a new account)
+- Your workspace and group roles are removed
+- You cannot login to this workspace or access any resources (signing in with the same email address creates a new workspace with a new account), unless your email is on one of the workspace's [SSO](/admin/users/sso#just-in-time-provisioning) verified domains: signing in through your IdP adds you back as a member with the default roles
 
-Leaving a workspace is reversible if you are _not the only active member_. An admin can invite you back to the workspace at any time.
+Leaving a workspace is reversible if you are _not the only active member_. An admin can [invite you back](/admin/users/manage#invite-a-member-back) to the workspace at any time.
 
 However, if you are _the only_ active member of a workspace, leaving the workspace will delete the workspace and all associated resources.
 
 To leave your workspace, navigate to the [Profile page](https://app.mirurobotics.com/settings/profile) and click **Leave workspace**.
 
 <Frame>
-  ![Workspace Access](https://assets.mirurobotics.com/docs/images/users/profile/workspace-access.png)
+  ![Leave Workspace Button](https://assets.mirurobotics.com/docs/images/users/profile/leave-workspace.png)
 </Frame>
 
-If the **Leave workspace** button is disabled, you are the workspace owner and other
-members are still active. [Transfer ownership](/admin/workspace#transfer-ownership) to
-another member before leaving. Members and admins can always leave.
+An owner can't leave while other members are active.
+[Transfer ownership](/admin/workspace#transfer-ownership) to another member first.

@@ -13,6 +13,17 @@ Allow outbound traffic from the device to the following hosts:
 | `api.mirurobotics.com` | TCP `443` | HTTPS | 
 | `mqtt.mirurobotics.com` | TCP `443` | MQTT over TLS |
 
+### Data uploads
+
+To [upload data](/data-uploads/overview), the agent connects directly to your bucket. If you use data uploads, also allow outbound HTTPS traffic on TCP port `443` to your bucket's host:
+
+| Bucket | Host |
+|--------|------|
+| Amazon S3 | `<bucket>.s3.<region>.amazonaws.com` |
+| Google Cloud Storage | `storage.googleapis.com` |
+
+Replace `<bucket>` and `<region>` with your bucket's name and AWS region, such as `my-bucket.s3.us-west-2.amazonaws.com`.
+
 ## MQTT connection
 
 The connection to `mqtt.mirurobotics.com` is raw MQTT over TLS on port `443`, not HTTPS or WebSocket traffic. The agent does not support HTTP proxies for this connection; it needs a direct connection to the broker.
@@ -29,11 +40,15 @@ Agent versions prior to [v0.10.3](/changelog/agent#v0-10-3) connect to `mqtt.mir
 
 ## Installation and upgrades
 
-The following host is required when installing or upgrading the agent on the device:
+To download the agent on the device when [installing](/developers/agent/install#install) or [upgrading](/developers/agent/install#upgrade) it, also allow outbound HTTPS traffic on TCP port `443` to the hosts for your installation method:
 
-| Host | Port | 
-|------|------|
-| `packages.mirurobotics.com` | TCP `443` |
+| Installation method | Hosts |
+|---------------------|-------|
+| Linux, APT | `packages.mirurobotics.com` |
+| Linux, manual | `github.com`, `release-assets.githubusercontent.com` |
+| Windows | `github.com`, `release-assets.githubusercontent.com` |
+
+Manual Linux packages and Windows installers come from GitHub, which redirects each download to the second host. Browsing the releases page on the device can require other GitHub hosts.
 
 To avoid downloading on the device, download the package on another computer and transfer it. See [Poor connectivity](/developers/agent/install#poor-connectivity).
 

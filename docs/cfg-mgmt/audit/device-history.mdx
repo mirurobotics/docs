@@ -3,44 +3,66 @@ title: "Device history"
 ---
 
 import { Framed } from '/snippets/components/framed.jsx';
+import { OperatorBadge } from '/snippets/components/role-badges.jsx';
 
-<Framed background="https://assets.mirurobotics.com/docs/images/devices/background.jpeg" image="https://assets.mirurobotics.com/docs/images/devices/deployments/header:page.png" borderWidth={"24px 30px 0 30px"} innerRadius={"12px 12px 0 0"} outerRadius="14px" />
+<Framed background="https://assets.mirurobotics.com/docs/images/devices/background.jpeg" image="https://assets.mirurobotics.com/docs/images/devices/history/header:page.png" borderWidth={"28px 28px 0 28px"} innerRadius={"8px 8px 0 0"} outerRadius="14px" />
 
-Each device has its own deployment history, accessible by clicking the device on the [Devices page](https://app.mirurobotics.com/devices) and selecting the **Deployments** tab.
+Each device has its own deployment history, accessible by clicking the device on the [Devices page](https://app.mirurobotics.com/devices) and selecting the **History** tab.
 
-The list shows every deployment sent to the device, newest first, under a heading for
-each release. Staged deployments aren't listed.
+It shows every deployment sent to the device, newest first, under a heading for each
+release. Staged deployments aren't listed.
+
+## Switch views
+
+Use the buttons in the bottom left corner to switch between two views:
+
+- **List** (list icon): shows the deployments in a full-width table that you can filter.
+- **Diff** (columns icon, the default): shows what each deployment changed, next to the
+  list of deployments.
+
+<Frame>
+  ![View Buttons](https://assets.mirurobotics.com/docs/images/devices/history/switch-views.png)
+</Frame>
 
 ## View a deployment
 
-To view a deployment, select it from the list. A panel will open with its details,
-including its **Parent**, the deployment it was based on. Under **Configurations**, each
-config instance shows how it changed since the parent: **ADDED**, **UNCHANGED**, or a
-count of its changes.
-
-<Frame>
-  ![Deployed Panel](https://assets.mirurobotics.com/docs/images/deployments/deployed-panel.png)
-</Frame>
-
-## View a config instance
-
-To view a config instance, click it under **Configurations**. It opens in **Diff** mode,
-showing what changed since the parent deployment. Switch to **Read-only** to see the
-file on its own.
-
-<Frame>
-  ![Deployed Panel Configurations](https://assets.mirurobotics.com/docs/images/deployments/deployed-panel:configurations.png)
-</Frame>
-
 <Tabs>
-  <Tab title="Content">
+  <Tab title="Diff">
+    Select a deployment to compare it with its parent, the deployment it was based on.
+
     <Frame>
-      ![Config Instance Content](https://assets.mirurobotics.com/docs/images/config-instances/panel-content:deployed.png)
+      ![Deployment in the Diff View](https://assets.mirurobotics.com/docs/images/devices/history/diff-view.png)
     </Frame>
   </Tab>
-  <Tab title="Metadata">
+  <Tab title="List">
+    Click a deployment to open a panel. Its **Overview** tab shows the deployment's
+    properties, including its **Parent**, and a timeline of its statuses.
+
     <Frame>
-      ![Config Instance Metadata](https://assets.mirurobotics.com/docs/images/config-instances/panel-metadata:deployed.png)
+      ![Deployment Panel](https://assets.mirurobotics.com/docs/images/devices/history/deployment-panel.png)
     </Frame>
   </Tab>
 </Tabs>
+
+## Filter deployments
+
+In the List view, use the **All** and **Failed** tabs to switch between every
+deployment and only the failed ones. To narrow the list further, open the filter menu in
+the top right corner and filter by **Status**, **Release** or both.
+
+<Frame>
+  ![Filter Menu](https://assets.mirurobotics.com/docs/images/devices/history/filter-menu.png)
+</Frame>
+
+## Redeploy a deployment  <OperatorBadge />
+
+Redeploying creates a new deployment with the same release and config instances as an
+archived one.
+
+1. In either view, right-click the archived deployment and select **Redeploy**.
+2. Edit the description if needed, and type the device's name to confirm.
+3. Click Redeploy.
+
+<Frame>
+  ![Redeploy Menu Item](https://assets.mirurobotics.com/docs/images/devices/history/redeploy-menu.png)
+</Frame>

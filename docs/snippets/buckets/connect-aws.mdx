@@ -1,13 +1,17 @@
 <Steps>
   <Step title="Get your external ID from Miru">
-    In the Miru dashboard, navigate to the [Buckets page](https://app.mirurobotics.com/settings/buckets) and click the **+ Bucket** button in the top right corner.
+    On Miru's [Buckets page](https://app.mirurobotics.com/settings/buckets), click **+ Bucket**.
 
-    Switch to the **S3** tab, copy your workspace's **external ID**, and set it as a
+    <Frame>
+      ![+ Bucket button on the Buckets page](https://assets.mirurobotics.com/docs/images/buckets/add-bucket.png)
+    </Frame>
+
+    Switch to the **S3** tab, copy your workspace's **External ID**, and set it as a
     variable — the trust policy in a later step pins to this value so that only Miru,
     acting on behalf of your workspace, can assume the role.
 
     <Frame>
-      ![Add Bucket Dialog with AWS External ID](https://assets.mirurobotics.com/docs/images/buckets/add-bucket-aws-ext-id.png)
+      ![External ID on the S3 tab of the Add Bucket dialog](https://assets.mirurobotics.com/docs/images/buckets/aws-external-id.png)
     </Frame>
 
     ```bash
@@ -73,7 +77,7 @@
       --query 'Role.Arn' --output text)"
     ```
 
-    The captured `${INTERNAL_ROLE_ARN}` is your `role_arn` for registration.
+    The captured `${INTERNAL_ROLE_ARN}` is the **Role ARN** you register the bucket with.
   </Step>
 
   <Step title="Grant the role write access to the bucket">
@@ -116,19 +120,17 @@
     Print the values needed to register the bucket:
 
     ```bash
-    printf 'name: %s\nregion: %s\nrole_arn: %s\n' \
+    printf 'Name: %s\nRegion: %s\nRole ARN: %s\n' \
       "${BUCKET_NAME}" \
       "${REGION}" \
       "${INTERNAL_ROLE_ARN}"
     ```
 
-    From the **Buckets** page in the Miru dashboard, select **New bucket**, choose
-    **AWS**, and supply:
+    Go back to the S3 tab of the Add Bucket dialog, enter the printed **Name**, **Region**,
+    and Role ARN, and click **Create**.
 
-    - `name` — the name of the S3 bucket
-    - `region` — the bucket's region
-    - `role_arn` — the role's ARN
-
-    Select **Create** to register the bucket.
+    <Frame>
+      ![Add Bucket dialog filled in for an S3 bucket](https://assets.mirurobotics.com/docs/images/buckets/aws-create.png)
+    </Frame>
   </Step>
 </Steps>
