@@ -57,13 +57,13 @@ Pinging a device sends a real-time request to verify whether it is online. Ping 
 
 To ping a device, click the ellipses (...) of the device and hit **Ping**. Devices without the Miru Agent installed can't be pinged.
 
-<Tooltip tip={ONLINE_TOOLTIP.tip} cta={ONLINE_TOOLTIP.cta} href={ONLINE_TOOLTIP.href}>Online</Tooltip> devices should return a success message similar to the one below.
+<Tooltip tip={ONLINE_TOOLTIP.tip} cta={ONLINE_TOOLTIP.cta} href={ONLINE_TOOLTIP.href}>Online</Tooltip> devices respond to the ping:
 
 <Frame>
   ![Ping Success](https://assets.mirurobotics.com/docs/images/devices/manage/ping-success.v2.png)
 </Frame>
 
-On the other hand, <Tooltip tip={OFFLINE_TOOLTIP.tip} cta={OFFLINE_TOOLTIP.cta} href={OFFLINE_TOOLTIP.href}>offline</Tooltip> devices should return a timeout message similar to the one below.
+<Tooltip tip={OFFLINE_TOOLTIP.tip} cta={OFFLINE_TOOLTIP.cta} href={OFFLINE_TOOLTIP.href}>Offline</Tooltip> devices time out:
 
 <Frame>
   ![Ping Timeout](https://assets.mirurobotics.com/docs/images/devices/manage/ping-timeout.v2.png)
