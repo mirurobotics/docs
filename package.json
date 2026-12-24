@@ -15,7 +15,7 @@
     "eslint-plugin-react-hooks": "7.1.1",
     "eslint-plugin-simple-import-sort": "14.0.0",
     "mint": "4.3.191",
-    "tstools": "github:mirurobotics/tstools#119ec8c538cc62b8aaae175102adc9644f8c4750",
+    "tstools": "github:mirurobotics/tstools#51afe165e7bb75019e989f82af422e66b89ca89d",
     "typescript": "6.0.3",
     "typescript-eslint": "8.77.0"
   },
