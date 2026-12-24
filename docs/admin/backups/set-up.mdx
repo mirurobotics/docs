@@ -28,25 +28,22 @@ backups to one bucket.
 
   <Step title="Choose the bucket and folder">
     Select the bucket and, if you want, change the **Folder** from the default
-    `miru-backups`. The path below the field shows where backups are written. Then click
-    Connect.
+    `miru-backups`. Then click Connect.
 
     <Frame>
       ![Connect destination dialog](https://assets.mirurobotics.com/docs/images/backups/connect-dialog.png)
     </Frame>
 
     Before connecting, Miru checks that it can write to the bucket by uploading an empty
-    object under `<folder>/.miru/probe/`. If the check fails, the dialog shows the error and
-    nothing is saved.
+    object under `<folder>/.miru/probe/`. If the check fails, nothing is saved.
   </Step>
 </Steps>
 
 The first backup starts within about an hour. Each later backup starts about a day after
 the one before it. To start one right away, [run a backup](#run-a-backup).
 
-A folder can't start or end with `/`, or contain `*`, `?` or `$`. If more than one
-workspace backs up to the same bucket, give each its own folder, since archive names don't
-include the workspace.
+If more than one workspace backs up to the same bucket, give each its own folder, since
+archive names don't include the workspace.
 
 ### Configure retention
 
@@ -68,32 +65,21 @@ starts about a day after this one.
   ![Run backup button in the History section](https://assets.mirurobotics.com/docs/images/backups/run-backup.png)
 </Frame>
 
-You can't start a backup while another is queued or running.
-
 ## Run history  <ViewerBadge />
 
 <PlatformUnsupportedBadge />
 
 The **History** section of the [Backups page](https://app.mirurobotics.com/settings/backups)
-lists runs, newest first. Click a run to see its details, such as the size and key of its
-archive.
+lists past runs. Click a run to see its details, such as the size and key of its archive, or
+the error if it failed.
 
 <Frame>
   ![A successful backup run with its details open](https://assets.mirurobotics.com/docs/images/backups/history.png)
 </Frame>
 
-The icon beside each run shows its status.
-
-| Status | Meaning |
-| ------ | ------- |
-| Queued | The run is waiting to start. |
-| Running | The run has started and hasn't finished. |
-| Succeeded | The archive was uploaded to the bucket. |
-| Failed | The run stopped before the archive was uploaded. |
-
-When a run fails, its details show the error. The most common cause is a bucket role or service
-account that no longer grants write access. Once you've fixed the cause, click Run backup to
-try again, or wait for the next daily backup.
+The most common cause of a failed run is a bucket role or service account that no longer
+grants write access. Once you've fixed the cause, click Run backup to try again, or wait for
+the next daily backup.
 
 <Frame>
   ![A failed backup run with its error](https://assets.mirurobotics.com/docs/images/backups/failed.png)
@@ -103,10 +89,10 @@ try again, or wait for the next daily backup.
 
 <PlatformUnsupportedBadge />
 
-On the [Backups page](https://app.mirurobotics.com/settings/backups), click **Change**,
-select a different bucket or folder, and click **Save**. Miru checks the new location the
-same way before saving. Later backups go to the new location, and earlier archives stay where
-they were written.
+On the [Backups page](https://app.mirurobotics.com/settings/backups), click **Change**
+and select a different bucket or folder. Miru checks the new location the same way before
+saving. Later backups go to the new location, and earlier archives stay where they were
+written.
 
 <Frame>
   ![Change destination dialog](https://assets.mirurobotics.com/docs/images/backups/change-dialog.png)
