@@ -43,10 +43,8 @@ import BucketDef from '/snippets/definitions/bucket.mdx';
 
 <PlatformUnsupportedBadge />
 
-To view a bucket, navigate to the
-[Buckets page](https://app.mirurobotics.com/settings/buckets) and click the bucket. Its
-details show the provider, its connection details (region, Role ARN and External ID for
-AWS; service account for GCS), and when and by whom it was created.
+To view a bucket's details, click it on the
+[Buckets page](https://app.mirurobotics.com/settings/buckets).
 
 <Frame>
   ![Bucket details](https://assets.mirurobotics.com/docs/images/buckets/details.png)
@@ -77,16 +75,11 @@ If a check fails, nothing is saved.
 Only an AWS bucket's **Role ARN** can be edited; GCS buckets have nothing to edit. To
 upload to a different bucket, connect a new one.
 
-To edit a bucket, click the ellipses **(...)** on the bucket and select **Edit**.
+On the [Buckets page](https://app.mirurobotics.com/settings/buckets), open the bucket's
+**(...)** menu and select **Edit**.
 
 <Frame>
   ![Edit in a bucket's menu](https://assets.mirurobotics.com/docs/images/buckets/edit-menu.v2.png)
-</Frame>
-
-A dialog will appear. Update the **Role ARN** and click **Save**.
-
-<Frame>
-  ![Edit Bucket dialog](https://assets.mirurobotics.com/docs/images/buckets/edit-dialog.png)
 </Frame>
 
 <Note>
@@ -102,13 +95,12 @@ the [backup settings](/admin/backups/set-up#change-where-backups-go) don't point
 no backup has run to it.
 Otherwise, you must archive the bucket instead, or first change where backups go.
 
-To delete a bucket, click the ellipses **(...)** on the bucket and select **Delete**.
+On the [Buckets page](https://app.mirurobotics.com/settings/buckets), open the bucket's
+(...) menu and select **Delete**.
 
 <Frame>
   ![Delete in a bucket's menu](https://assets.mirurobotics.com/docs/images/buckets/delete-menu.v2.png)
 </Frame>
-
-A confirmation dialog will appear. Click Delete to confirm.
 
 ## Archive a bucket  <AdminBadge />
 
@@ -119,13 +111,12 @@ Archiving a bucket stops data uploads from being written to it, and new file rul
 A bucket the [backup](/admin/backups/overview) settings point at can't be archived. Turn
 off backups or [change where they go](/admin/backups/set-up#change-where-backups-go) first.
 
-To archive a bucket, click the ellipses **(...)** on the bucket and select **Archive**.
+On the [Buckets page](https://app.mirurobotics.com/settings/buckets), open the bucket's
+(...) menu and select **Archive**.
 
 <Frame>
   ![Archive in a bucket's menu](https://assets.mirurobotics.com/docs/images/buckets/archive-menu.v2.png)
 </Frame>
-
-A confirmation dialog will appear. Click Archive to confirm.
 
 ## Unarchive a bucket  <AdminBadge />
 
@@ -133,9 +124,9 @@ A confirmation dialog will appear. Click Archive to confirm.
 
 Unarchiving a bucket lets data uploads be written to it again.
 
-Archived buckets are hidden at the bottom of the list. Click **Show _N_ archived buckets**,
-then click the ellipses **(...)** on the bucket and select **Unarchive**. There is
-no confirmation dialog. Miru [verifies](#verification) the bucket first.
+Archived buckets are hidden. On the [Buckets page](https://app.mirurobotics.com/settings/buckets),
+click **Show _N_ archived buckets**, then open the bucket's (...) menu and select
+**Unarchive**. Miru [verifies](#verification) the bucket first.
 
 <Frame>
   ![Unarchive in an archived bucket's menu](https://assets.mirurobotics.com/docs/images/buckets/unarchive-menu.png)
