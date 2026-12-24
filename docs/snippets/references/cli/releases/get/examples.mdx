@@ -1,0 +1,21 @@
+<Tabs>
+  <Tab title="Release exists">
+    ```bash nocopy
+    $ miru release get --version v1.2.0
+
+    Release v1.2.0
+      ID       rls_123
+      Created  2026-12-01 14:24 UTC
+    ```
+
+    An archived release also shows an `Archived` date.
+  </Tab>
+  <Tab title="Release doesn't exist">
+    ```bash nocopy
+    $ miru release get --version v9.9.9
+
+    ✗ Release Version Not Found
+      • no release found with version 'v9.9.9'
+    ```
+  </Tab>
+</Tabs>

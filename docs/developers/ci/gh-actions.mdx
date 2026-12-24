@@ -146,3 +146,32 @@ For a comprehensive guide on creating releases, visit the [define releases](/cfg
 **API key scopes**
 
 The API key scopes required to create a release are listed in the create release command's [API key scopes](/references/cli/release-create#api-key-scopes) section.
+
+### Create a missing release
+
+To run a workflow again without failing on a version that already exists, look the release up first with [`miru release get`](/references/cli/release-get), which requires CLI `v0.12.6` or later. Replace the workflow's last two steps with the following:
+
+```yaml
+      - name: Setup Miru CLI
+        uses: mirurobotics/setup-cli@v0.3.0
+        with:
+          version: 'v0.12.6'
+
+      - name: Create the release if it doesn't exist
+        env:
+          MIRU_API_KEY: ${{ secrets.MIRU_API_KEY }}
+          VERSION: ${{ github.ref_name }}
+        run: |
+          status=0
+          miru release get --version "$VERSION" --quiet || status=$?
+
+          case "$status" in
+            0) echo "$VERSION already exists" ;;
+            3) miru release create --version "$VERSION" --schemas ./schemas ;;
+            *) exit "$status" ;;
+          esac
+```
+
+The command exits with `3` only when no release has the version. Any other failure, such as an invalid API key, exits with `1` and fails the step instead of creating a release.
+
+The lookup needs the `releases:read` scope, which `releases:manage` already includes.
