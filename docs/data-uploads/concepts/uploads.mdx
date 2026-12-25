@@ -107,7 +107,7 @@ last modified.
   <ImmutableBadge />
 
   Absolute path of the file on the device. Its basename renders the `{file_name}`
-  variable in the upload path template.
+  variable in the [upload path template](/data-uploads/concepts/file-rules/rule-definition#param-path).
 
   Example: `/var/log/robot/robot.log`
 </ParamField>
@@ -145,7 +145,7 @@ written.
   <ImmutableBadge />
 
   The object path the file was written to in the destination bucket, rendered from the
-  rule's [path template](/data-uploads/concepts/file-rules/rule-definition#param-path).
+  rule's path template.
 
   If another upload already holds the rendered path, `{upload_id}` is inserted as a
   folder before the path's last segment. For example, if `my-robot/run_42/camera.mcap`
