@@ -75,9 +75,7 @@ Every list response follows the same structure.
 
 `total_count` is the total number of items matching the query. By default, it is not computed and is omitted from the response, because counting all items can incur significant performance costs.
 
-To get the total count, request it with the `expand=total_count` parameter. It is typically not needed, so use it judiciously.
-
-See the `total_count` [expansion](/developers/platform-api/query-params/expansions#total-count) documentation for more information about retrieving the total count.
+To get the total count, request it with the `expand=total_count` parameter. The total count is typically not needed, so request it only when the cost is worth it. See the `total_count` [expansion](/developers/platform-api/query-params/expansions#total-count) documentation for more information about retrieving the total count.
 
 ### Limit
 

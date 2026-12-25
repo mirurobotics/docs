@@ -51,7 +51,7 @@ Ensure you have proper permissions to access the Device API. See [Authentication
 ## Versioning
 Server-sent events are versioned alongside the Device API. The first Device API version that supports SSE events is [v0.2.1](/changelog/device-api#v0-2-1).
 
-The event envelope and event types may differ between API versions. For example, `deployment.deployed` streamed from `/v0.2/events` in `v0.2.1` may contain different fields than `deployment.deployed` streamed from `/v0.3/events` in `v0.3.0`.
+So, the event envelope and event types may differ between endpoints such as `/v0.2/events` and `/v0.3/events`. For example, `deployment.deployed` in `v0.2.1` may contain different fields than `deployment.deployed` in `v0.3.0`.
 
 Miru does not version individual event types using `{resource}.{action}.{version}` strings (e.g. `deployment.deployed.v1`, `deployment.removed.v1`) like some other APIs do. Instead, each Device API version exposes a particular set of event types in the form `{resource}.{action}` (e.g. `deployment.deployed`, `deployment.removed`).
 
