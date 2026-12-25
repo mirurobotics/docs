@@ -61,13 +61,13 @@ def test_main_places_sample(
 
 @pytest.mark.parametrize(
     "content",
-    ["a: [", "- a\n", "info: {}\n", "paths: {}\n", "servers: [{}]\npaths: {}\n"],
+    [b"\xff", b"a: [", b"- a", b"info: {}", b"paths: {}", b"servers: [{}]\npaths: {}"],
 )
 def test_main_exits_on_unusable_spec(
-    content: str, tmp_path: Path, run_script: RunScript
+    content: bytes, tmp_path: Path, run_script: RunScript
 ) -> None:
     spec_path = tmp_path / "api.yaml"
-    spec_path.write_text(content)
+    spec_path.write_bytes(content)
     with pytest.raises(SystemExit) as exit_info:
         run_script(main, [spec_path])
     assert exit_info.value.code == 1

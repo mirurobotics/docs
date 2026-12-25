@@ -55,7 +55,7 @@ def add_powershell_examples(spec_path: Path) -> None:
 def load_spec(spec_path: Path) -> dict[str, Any]:
     try:
         spec = read_spec(spec_path)
-    except (OSError, yaml.YAMLError) as err:
+    except (OSError, ValueError, yaml.YAMLError) as err:
         write_line(f"❌ Error reading {spec_path}: {err}")
         sys.exit(1)
 

@@ -56,10 +56,7 @@ def _curl(source: str) -> dict[str, str]:
 
 @pytest.mark.parametrize(
     "spec",
-    [
-        {"info": {}},
-        {"servers": [{"url": "http://localhost"}], "paths": {}},
-    ],
+    [{"info": {}}, {"servers": [{"url": "http://localhost"}], "paths": {}}],
 )
 def test_main_leaves_spec_without_operations(
     spec: object, write_spec: WriteSpec, run_script: RunScript
