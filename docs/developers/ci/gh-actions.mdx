@@ -31,7 +31,7 @@ steps:
   - name: Setup Miru CLI
     uses: mirurobotics/setup-cli@v0.3.0
     with:
-      version: 'v0.12.5'
+      version: 'v0.12.6'
 
   - name: Run your CI task here
     env:
@@ -51,10 +51,10 @@ To pin to a specific version, use the `version` input with the exact CLI version
 steps:
   - uses: actions/checkout@v6
 
-  - name: Setup Miru CLI (v0.12.5)
+  - name: Setup Miru CLI (v0.12.6)
     uses: mirurobotics/setup-cli@v0.3.0
     with:
-      version: 'v0.12.5'
+      version: 'v0.12.6'
 ```
 
 ### Pin a minor version
@@ -74,7 +74,7 @@ steps:
 ## Inputs
 
 <ParamField path="version" type="string">
-  Miru version of the CLI to install. Supports exact (`v0.12.5`) and minor (`v0.12`) versions. We recommend pinning to an exact version for a stable, predictable environment.
+  Miru version of the CLI to install. Supports exact (`v0.12.6`) and minor (`v0.12`) versions. We recommend pinning to an exact version for a stable, predictable environment.
   
   Omit or use `latest` for the newest release that your version of the action knows about. However, this is not recommended, as updating the action may introduce breaking changes.
 </ParamField>

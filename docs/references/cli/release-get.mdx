@@ -4,12 +4,12 @@ title: "Get"
 
 import Arguments from "/snippets/references/cli/releases/get/args.mdx";
 import Examples from "/snippets/references/cli/releases/get/examples.mdx";
-import ExitStatuses from "/snippets/references/cli/releases/get/exit-statuses.mdx";
+import ExitCodes from "/snippets/references/cli/releases/get/exit-codes.mdx";
 import Flags from "/snippets/references/cli/releases/get/flags.mdx";
 import Scopes from "/snippets/references/cli/releases/get/scopes.mdx";
 import Usage from "/snippets/references/cli/releases/get/usage.mdx";
 
-Look up a release by its version. The exit status says whether the release exists, so scripts don't need to read the output.
+Look up a release by its version and show its details, such as its git commit, config schemas and file rules.
 
 This command requires CLI `v0.12.6` or later.
 
@@ -29,12 +29,12 @@ This command requires CLI `v0.12.6` or later.
 
 <Flags />
 
-### Exit statuses
-
-<ExitStatuses />
-
-To use them in a workflow, see [create a release if it doesn't exist](/developers/ci/gh-actions#create-a-release).
-
 ### Examples
 
 <Examples />
+
+### Exit codes
+
+<ExitCodes />
+
+To use them in a workflow, see [create a release if it doesn't exist](/developers/ci/gh-actions#create-a-release).
