@@ -22,7 +22,7 @@ Most resources follow a common tier pattern:
 | `write` | Create or update operations |
 
 
-The `write` scope does **not** include `read` access—if you need both, select both scopes.
+The `write` scope does not include `read` access—if you need both, select both scopes.
 
 Some resources have additional granular scopes beyond the standard tiers (e.g. `deployments:stage`). The `manage` scope always includes everything for the resource.
 
@@ -155,4 +155,4 @@ API keys, uploads and users are read-only in the Platform API, so they have a `r
 
 ## Principle of least privilege
 
-While granting an API unrestricted access to your resources is convenient, it is a security risk. We recommend using the **principle of least privilege** to grant the least amount of access possible.
+While granting an API unrestricted access to your resources is convenient, it is a security risk. We recommend using the principle of least privilege to grant the least amount of access possible.
