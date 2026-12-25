@@ -17,7 +17,7 @@ The CLI opens the **Authorize Device** page in your browser. If the code matches
 in your terminal and the device and location are yours, click **Allow**.
 
 <Frame>
-  ![Authorize Device](https://assets.mirurobotics.com/docs/images/cli/authorize-device.png)
+  ![Authorize Device](https://assets.mirurobotics.com/docs/images/cli/authorize-device.v2.png)
 </Frame>
 
 The terminal then shows who you're logged in as:
@@ -30,7 +30,7 @@ Visit https://app.mirurobotics.com/oauth/device?user_code=BDKZ-LQXS
 Confirm this code is shown in your browser: BDKZ-LQXS
 
 ◐ Waiting for authentication...
-Successfully authenticated as Armel
+Successfully authenticated as Ada
 Type         User
 User Type    Admin
 Auth Source  Token stored by miru login
@@ -56,5 +56,6 @@ $env:MIRU_API_KEY = "<your-api-key>"
 
 To create a key, see [Create an API key](/admin/apikeys#create-an-api-key). Each
 command's page in the [CLI reference](/references/cli/release-create) lists the scopes
-it needs under **API key scopes**. For CI pipelines, see the
-[CI/CD guide](/developers/ci/overview).
+it needs under **API key scopes**.
+
+For CI pipelines, see the [CI/CD guide](/developers/ci/overview).
