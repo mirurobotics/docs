@@ -70,7 +70,9 @@ There are six possible activity states for a deployment.
 
 When a deployment is staged before being deployed, its lifecycle has two phases: a **review phase** and a **deployment phase**.
 
-During the review phase, a staged deployment may drift if a new deployment is made to its device, on any release. The deployment's activity status becomes `drifted`, and it can't be deployed until you [resolve the drift](/cfg-mgmt/deploy/staging-area#resolve-drift) in one of three ways:
+During the review phase, a staged deployment may drift if a new deployment is made to its device, on any release. The deployment's activity status becomes `drifted`, and it can't be deployed until you [resolve the drift](/cfg-mgmt/deploy/staging-area#resolve-drift).
+
+To resolve the drift, do one of the following:
 
 - **Restage** it, which returns it to `staged`.
 - **Edit** it, which archives it and stages a new deployment in its place.
