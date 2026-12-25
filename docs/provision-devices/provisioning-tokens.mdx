@@ -35,7 +35,7 @@ Before provisioning a device via provisioning tokens, you must first install the
 
 ## Create a provisioning token
 
-Provisioning tokens are created via the <PlatformApiLink endpoint="provisioning-tokens/create">Platform API</PlatformApiLink> endpoint using [API keys](/admin/apikeys).
+Provisioning tokens are created via the <PlatformApiLink endpoint="provisioning-tokens/create">Platform API</PlatformApiLink> endpoint using API keys.
 
 **Create the API key**
 
@@ -120,11 +120,11 @@ Provisioning performs the following actions:
 
 If the machine you're provisioning on has already been provisioned, the provisioning command is treated as a no-op and exits successfully.
 
-To reassociate the machine with an existing Miru device, follow the reprovisioning documentation.
+To reassociate the machine with an existing Miru device, follow the [reprovisioning](/provision-devices/reprovision) documentation.
 
 To provision the machine as a brand new Miru device (never been provisioned in Miru before), first [uninstall](/developers/agent/install#uninstall) the `miru-agent` package before continuing with the provisioning process.
 
-On Windows, also delete `%ProgramData%\Miru`, which holds the device's identity and is kept when the agent is uninstalled.
+If you uninstall on Windows to provision a brand new device, also delete `%ProgramData%\Miru`, which holds the device's identity and is kept when the agent is uninstalled.
 
 ### Arguments
 
