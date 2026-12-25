@@ -46,8 +46,11 @@
 
   function runsNativeCommand(text, shell) {
     const command = text.match(COMMAND_LINE)?.groups.command;
-    if (!command) return false;
-    return !(shell.hasCmdlets && CMDLET.test(command));
+    return Boolean(command) && !isCmdlet(command, shell);
+  }
+
+  function isCmdlet(word, shell) {
+    return shell.hasCmdlets && CMDLET.test(word);
   }
 
   // The word after "=" or "|" is the next command, as in bash.
@@ -66,8 +69,7 @@
       if (cont) kind = "continuation";
       else if (option) kind = "option";
       else if (variable) kind = "variable";
-      else if (word && isFirst && shell.hasCmdlets && CMDLET.test(word))
-        kind = "cmdlet";
+      else if (word && isFirst && isCmdlet(word, shell)) kind = "cmdlet";
       else if (word) kind = isFirst ? "command" : "argument";
       if (string) tokens.push(...stringTokens(string));
       else tokens.push([tok, kind]);
@@ -117,9 +119,9 @@
     for (const line of lines) {
       const text = line.textContent;
       const isPrompt = PROMPT.test(text);
+      const canStart = !hasPrompt || isPrompt;
       const startsCommand =
-        (!hasPrompt || isPrompt) &&
-        runsNativeCommand(text.replace(PROMPT, ""), shell);
+        canStart && runsNativeCommand(text.replace(PROMPT, ""), shell);
       const isCommand = startsCommand || inCommand;
       if (isCommand && !line.dataset.highlighted) {
         line.replaceChildren(
