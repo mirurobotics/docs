@@ -25,89 +25,7 @@ git clone https://github.com/mirurobotics/getting-started.git
 
 The repository provides the same schemas in two schema languages, [JSON Schema](/cfg-mgmt/concepts/schemas/languages/jsonschema) and [CUE](/cfg-mgmt/concepts/schemas/languages/cue).
 
-Use the selector at the top of the page to follow along in either language. If you're unfamiliar with schema languages, we recommend starting with CUE.
-
-<View title="CUE">
-
-## Define the schemas
-
-<SchemasIntro />
-
-<Tabs>
-  <Tab title="Linux">
-    **Empty Schemas**
-    <EmptyCueSchemasLinux />
-
-    **Strict Schemas**
-    <StrictCueSchemasLinux />
-  </Tab>
-  <Tab title="Windows">
-    Windows file paths escape each backslash (`\\`), because CUE treats a backslash in a double-quoted string as the start of an escape sequence.
-
-    **Empty Schemas**
-    <EmptyCueSchemasWindows />
-
-    **Strict Schemas**
-    <StrictCueSchemasWindows />
-  </Tab>
-</Tabs>
-
-### Schema annotations
-
-<SchemaAnnotations />
-
-## Set up the CLI
-
-<CliSetup />
-
-## Create a release
-
-With the CLI setup, we are ready to create a release in Miru.
-
-Navigate to the root of the getting-started repository and create the release with the schema set you chose for your device's operating system.
-
-<Tabs>
-  <Tab title="Linux">
-    <CodeGroup>
-
-    ```bash Empty Schemas
-    miru release create \
-      --version "v1.0.0" \
-      --schemas ./linux/cue/empty-schemas
-    ```
-
-    ```bash Strict Schemas
-    miru release create \
-      --version "v1.0.0" \
-      --schemas ./linux/cue/strict-schemas
-    ```
-
-    </CodeGroup>
-  </Tab>
-  <Tab title="Windows">
-    <CodeGroup>
-
-    ```powershell Empty Schemas
-    miru release create `
-      --version "v1.0.0" `
-      --schemas .\windows\cue\empty-schemas
-    ```
-
-    ```powershell Strict Schemas
-    miru release create `
-      --version "v1.0.0" `
-      --schemas .\windows\cue\strict-schemas
-    ```
-
-    </CodeGroup>
-  </Tab>
-</Tabs>
-
-<ReleaseOutput />
-
-<ViewRelease />
-
-</View>
+Use the selector at the top of the page to follow along in either language. If you're unfamiliar with schema languages, we recommend starting with JSON Schema.
 
 <View title="JSON Schema">
 
@@ -179,6 +97,88 @@ Navigate to the root of the getting-started repository and create the release wi
     miru release create `
       --version "v1.0.0" `
       --schemas .\windows\jsonschema\strict-schemas
+    ```
+
+    </CodeGroup>
+  </Tab>
+</Tabs>
+
+<ReleaseOutput />
+
+<ViewRelease />
+
+</View>
+
+<View title="CUE">
+
+## Define the schemas
+
+<SchemasIntro />
+
+<Tabs>
+  <Tab title="Linux">
+    **Empty Schemas**
+    <EmptyCueSchemasLinux />
+
+    **Strict Schemas**
+    <StrictCueSchemasLinux />
+  </Tab>
+  <Tab title="Windows">
+    Windows file paths escape each backslash (`\\`), because CUE treats a backslash in a double-quoted string as the start of an escape sequence.
+
+    **Empty Schemas**
+    <EmptyCueSchemasWindows />
+
+    **Strict Schemas**
+    <StrictCueSchemasWindows />
+  </Tab>
+</Tabs>
+
+### Schema annotations
+
+<SchemaAnnotations />
+
+## Set up the CLI
+
+<CliSetup />
+
+## Create a release
+
+With the CLI setup, we are ready to create a release in Miru.
+
+Navigate to the root of the getting-started repository and create the release with the schema set you chose for your device's operating system.
+
+<Tabs>
+  <Tab title="Linux">
+    <CodeGroup>
+
+    ```bash Empty Schemas
+    miru release create \
+      --version "v1.0.0" \
+      --schemas ./linux/cue/empty-schemas
+    ```
+
+    ```bash Strict Schemas
+    miru release create \
+      --version "v1.0.0" \
+      --schemas ./linux/cue/strict-schemas
+    ```
+
+    </CodeGroup>
+  </Tab>
+  <Tab title="Windows">
+    <CodeGroup>
+
+    ```powershell Empty Schemas
+    miru release create `
+      --version "v1.0.0" `
+      --schemas .\windows\cue\empty-schemas
+    ```
+
+    ```powershell Strict Schemas
+    miru release create `
+      --version "v1.0.0" `
+      --schemas .\windows\cue\strict-schemas
     ```
 
     </CodeGroup>
