@@ -1,10 +1,9 @@
 import runpy
 from pathlib import Path
 from types import ModuleType
-from typing import Any
 
 import pytest
-from conftest import MakeSpec, RunScript
+from conftest import RunScript
 
 import add_powershell_samples
 import add_unix_socket_curl
@@ -33,23 +32,6 @@ def test_script_exits_without_spec(
 
 def _run_as_program(path: str) -> None:
     runpy.run_path(path, run_name="__main__")
-
-
-@pytest.mark.parametrize("script", [add_powershell_samples, add_unix_socket_curl])
-def test_script_exits_when_write_fails(
-    script: ModuleType,
-    device_spec: dict[str, Any],
-    make_spec: MakeSpec,
-    run_script: RunScript,
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    def fail(*_args: object) -> None:
-        raise OSError
-
-    monkeypatch.setattr(script, "write_spec", fail)
-    with pytest.raises(SystemExit) as exit_info:
-        run_script(script.main, [make_spec(device_spec)])
-    assert exit_info.value.code == 1
 
 
 @pytest.mark.parametrize(

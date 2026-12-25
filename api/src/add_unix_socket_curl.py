@@ -7,17 +7,15 @@ import sys
 from pathlib import Path
 from typing import Any
 
-import yaml
-
 from output import write_line
 from spec import (
     Operation,
-    code_presenter,
     is_streaming,
+    load_spec,
     operation_label,
     operations,
-    read_spec,
-    write_spec,
+    save_spec,
+    server_url,
 )
 
 
@@ -58,38 +56,6 @@ def add_curl_examples_to_spec(spec_path: Path) -> None:
         save_spec(spec_path, spec)
     else:
         write_line(f"ℹ️  No changes needed for {spec_path}")  # noqa: RUF001
-
-
-def load_spec(spec_path: Path) -> dict[str, Any]:
-    try:
-        spec = read_spec(spec_path)
-    except yaml.YAMLError as err:
-        write_line(f"❌ Error parsing YAML: {err}")
-        sys.exit(1)
-    except (OSError, ValueError) as err:
-        write_line(f"❌ Error reading file: {err}")
-        sys.exit(1)
-
-    if spec is None:
-        write_line(f"❌ YAML file is empty or invalid: {spec_path}")
-        sys.exit(1)
-
-    if not isinstance(spec, dict):
-        write_line(f"❌ YAML file does not contain a valid OpenAPI spec: {spec_path}")
-        sys.exit(1)
-    return spec
-
-
-def server_url(spec: dict[str, Any], spec_path: Path) -> str:
-    servers = spec.get("servers", [])
-    if not servers or not isinstance(servers, list) or "url" not in servers[0]:
-        write_line(f"❌ No 'servers' section with a 'url' found in {spec_path}")
-        write_line(
-            "   The spec must define servers[0].url (e.g. http://localhost/v0.2)"
-        )
-        sys.exit(1)
-    url: str = servers[0]["url"]
-    return url
 
 
 def add_curl_example(operation: Operation, base_url: str) -> None:
@@ -135,15 +101,6 @@ def find_curl_index(code_samples: list[Any]) -> int | None:
         if isinstance(sample, dict) and sample.get("lang", "").lower() == "curl":
             return index
     return None
-
-
-def save_spec(spec_path: Path, spec: dict[str, Any]) -> None:
-    try:
-        write_spec(spec_path, spec, code_presenter)
-        write_line(f"\n✅ Updated file: {spec_path}")
-    except (OSError, yaml.YAMLError) as err:
-        write_line(f"❌ Error writing file: {err}")
-        sys.exit(1)
 
 
 if __name__ == "__main__":
