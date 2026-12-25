@@ -19,7 +19,7 @@ import Verify from '/snippets/devices/provision/verify-online.mdx';
 
 To programmatically provision devices, Miru offers provisioning tokens. If you already manage hosts with Ansible, use the official [Ansible collection](/provision-devices/ansible) instead of minting tokens yourself.
 
-Provisioning tokens are only supported when installing `miru-agent` version `v0.9.0` or later. If installing a version that precedes `v0.9.0`, continue to use the [provisioning script](/provision-devices/provisioning-script).
+Provisioning tokens are only supported when installing `miru-agent` version `v0.9.0` or later. If installing `v0.7.0` to `v0.8.1`, continue to use the [provisioning script](/provision-devices/provisioning-script).
 
 Unlike the dashboard, which requires manual interaction with the web interface for each device, provisioning tokens allow you to:
 
@@ -118,7 +118,9 @@ Provisioning performs the following actions:
 
 ### Troubleshooting
 
-If the machine you're provisioning on has already been provisioned, the provisioning command is treated as a no-op and exits successfully.
+If the machine is already provisioned, the provisioning command fails and exits with status `1`. Before Miru Agent v0.12.2, it exits with `0` without contacting Miru.
+
+To check first in a script, run [`provision --check`](/developers/agent/commands#provisioning-status) (Miru Agent v0.10.2 or later).
 
 To reassociate the machine with an existing Miru device, follow the [reprovisioning](/provision-devices/reprovision) documentation.
 
