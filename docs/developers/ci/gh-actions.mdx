@@ -99,7 +99,7 @@ This action supports the following runner environments:
 
 ### Create a release
 
-The following GitHub Actions workflow creates a release when a tag is pushed to the repository. If the release already exists, the workflow succeeds without creating it, so you can safely run it again.
+The following GitHub Actions workflow creates a release when a tag is pushed to the repository. If the release already exists, the workflow succeeds without creating it, so you can safely run it again. An existing release isn't updated, so push a new version tag to release changed schemas.
 
 To use the workflow, place it in the `.github/workflows` directory of your repository (e.g., `.github/workflows/create-miru-release.yml`).
 
@@ -153,4 +153,4 @@ For a comprehensive guide on creating releases, visit the [define releases](/cfg
 
 **API key scopes**
 
-The API key needs the scopes of both commands, listed in the API key scopes sections for [get release](/references/cli/release-get#api-key-scopes) and [create release](/references/cli/release-create#api-key-scopes).
+The API key scopes required to create a release are listed in the create release command's [API key scopes](/references/cli/release-create#api-key-scopes) section. They also cover the lookup.
