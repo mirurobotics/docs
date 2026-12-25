@@ -22,7 +22,7 @@
   // output. Lines that start with a cmdlet (Verb-Noun) or keyword are left to
   // Mintlify's grammar, which colors them.
   const COMMAND_LINE =
-    /^\s*(\$[\w:]+\s+=\s+)?(?!(if|elif|elseif|else|then|fi|foreach|for|in|while|do|done|until|case|esac|switch|function|filter|param|begin|process|end|return|exit|break|continue|try|catch|finally|throw|trap|using)\b)[A-Za-z][\w.]*(\s|$)/i;
+    /^\s*(\$[\w:]+\s+=\s+)?(?!(if|elif|elseif|else|then|fi|foreach|for|in|while|do|done|until|case|esac|switch|function|filter|param|begin|process|end|return|exit|break|continue|try|catch|finally|throw|trap|using)\b)(?<command>[A-Za-z][\w.-]*)(\s|$)/i;
 
   // A "$ " prompt. Shiki's bash grammar colors it as the command, and the word
   // after it as an argument.
@@ -42,6 +42,12 @@
         `|("[^"]*"|'[^']*')|${VARIABLE.source}|([^\\s${cont}"'$|]+)|(.)`,
       "g",
     );
+  }
+
+  function runsNativeCommand(text, shell) {
+    const command = text.match(COMMAND_LINE)?.groups.command;
+    if (!command) return false;
+    return !(shell.hasCmdlets && CMDLET.test(command));
   }
 
   // The word after "=" or "|" is the next command, as in bash.
@@ -112,7 +118,8 @@
       const text = line.textContent;
       const isPrompt = PROMPT.test(text);
       const startsCommand =
-        (!hasPrompt || isPrompt) && COMMAND_LINE.test(text.replace(PROMPT, ""));
+        (!hasPrompt || isPrompt) &&
+        runsNativeCommand(text.replace(PROMPT, ""), shell);
       const isCommand = startsCommand || inCommand;
       if (isCommand && !line.dataset.highlighted) {
         line.replaceChildren(
