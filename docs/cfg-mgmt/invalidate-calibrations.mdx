@@ -10,7 +10,7 @@ This guide details how to mark [calibrations](/cfg-mgmt/concepts/calibrations) i
 
 By default, all calibrations are valid when they're reported.
 
-However, calibrations can stop being valid, for example when a power cycle moves a component out of calibration. On-device applications can mark a component's latest calibration invalid using the <DeviceApiLink endpoint="calibrations/invalidate-latest">invalidate latest calibration</DeviceApiLink> endpoint in the Device API.
+However, calibrations can stop being valid, for example when a power cycle moves a component out of calibration. On-device applications can mark a component's latest calibration invalid using the invalidate latest calibration endpoint in the Device API.
 
 Once a calibration is invalidated, it cannot be marked valid again. Instead, simply [report a new calibration](/cfg-mgmt/report-calibrations) for that component, which is valid by default, and the dashboard shows the latest calibration for that component as valid again.
 
