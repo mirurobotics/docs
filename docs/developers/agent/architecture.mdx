@@ -86,7 +86,7 @@ It is not possible for some of the new deployment's config instances to be writt
 
 If a deployment fails (for example, because a config file can't be written), the agent does not immediately retry. Instead, it enters a cooldown period that starts at 30 seconds and doubles with each consecutive failure, up to 24 hours.
 
-This prevents the agent from repeatedly attempting a broken deployment and consuming resources. Once the cooldown expires, the agent syncs again and retries the deployment.
+The cooldown prevents the agent from repeatedly attempting a broken deployment and consuming resources. Once it expires, the agent syncs again and retries the deployment.
 
 If the deployment eventually succeeds, the retry state resets and the agent resumes normal operation.
 
