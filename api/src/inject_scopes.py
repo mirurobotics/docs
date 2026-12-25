@@ -10,10 +10,10 @@ from typing import Any
 from output import write_line
 from spec import (
     Operation,
+    load_spec,
     multiline_presenter,
     operation_label,
     operations,
-    read_spec,
     save_spec,
 )
 
@@ -33,8 +33,8 @@ def main() -> None:
 
 def inject_scopes(spec_path: Path) -> None:
     """Transform x-scopes into x-mint content scope tables."""
-    spec = read_spec(spec_path)
-    if not isinstance(spec, dict) or "paths" not in spec:
+    spec = load_spec(spec_path)
+    if "paths" not in spec:
         write_line(f"No 'paths' section found in {spec_path}")
         return
 
