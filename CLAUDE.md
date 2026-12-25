@@ -16,6 +16,14 @@ Link a page once, where the reader first needs it, and use plain text after that
 
 Bold a tab, button, field or section name the reader has to find on screen, the first time it appears on the page. Also bold a term where it's defined, and the label that starts a list item. Don't bold for emphasis, and don't bold code or symbols such as `expand` or (...).
 
+## Paragraphs
+
+Give each paragraph one point. More than two or three sentences is usually too much, so split where the subject changes, such as between what a setting does and what happens when it fails.
+
+This is a guideline, not a limit, so judge by reading. Three short sentences on one point are fine, and one or two long ones can be too much. Don't chop a passage that reads well into a run of one-sentence paragraphs.
+
+Cut filler but keep the facts. Try splitting first, and use a list only for content that really is one, such as parallel cases, conditions or steps.
+
 ## Choosing screenshots
 
 Add a screenshot only when it helps the reader more than the text does, such as showing where to find a button or menu. Once the reader has opened a dialog and the remaining steps are simple, describe them in text instead.
