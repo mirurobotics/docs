@@ -4,7 +4,7 @@ title: "Pagination"
 
 import { PlatformApiLink } from '/snippets/components/platform-api-link.jsx';
 
-API resources support bulk fetching through list endpoints. For example, you can <PlatformApiLink endpoint="config-instances/list"><strong>list config instances</strong></PlatformApiLink> in a workspace. At a minimum, all list endpoints accept the **`limit`** and **`offset`** query parameters.
+API resources support bulk fetching through list endpoints. For example, you can <PlatformApiLink endpoint="config-instances/list">list config instances</PlatformApiLink> in a workspace. At a minimum, all list endpoints accept the `limit` and `offset` query parameters.
 
 The Miru API paginates results to efficiently manage large datasets, returning a subset of items along with metadata to help you retrieve additional pages.
 
@@ -12,19 +12,15 @@ Currently, the Miru API uses [offset-based pagination](https://www.merge.dev/blo
 
 ## Query parameters
 
-All list endpoints optionally accept the **`limit`** and **`offset`** query parameters.
+All list endpoints optionally accept the `limit` and `offset` query parameters.
 
 ### Limit
 
-`limit` specifies the maximum number of items that can be returned in a single request.
-
-**The default is 10 while the maximum is 100.**
+`limit` specifies the maximum number of items that can be returned in a single request. The default is 10, and the maximum is 100.
 
 ### Offset
 
-`offset` specifies the starting position of the current page.
-
-**The default is 0.**
+`offset` specifies the starting position of the current page. The default is 0.
 
 ### Example
 

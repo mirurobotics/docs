@@ -6,7 +6,9 @@ import { PlatformApiLink } from '/snippets/components/platform-api-link.jsx';
 
 The Miru API uses expansions to retrieve related objects in a single request rather than making multiple API calls. This simplifies code and minimizes the number of API calls.
 
-Response objects only include the core fields by default. Related objects (such as the device associated with a deployment) are included with their IDs, but not their complete object data. Using the `expand` query parameter, you can include related objects directly in the response.
+Response objects only include the core fields by default. Related objects (such as the device associated with a deployment) are included with their IDs, but not their complete object data.
+
+Using the `expand` query parameter, you can include related objects directly in the response.
 
 Expansions are powerful but add latency. As such, they should be used strategically to balance performance with the data needed in an individual request.
 
