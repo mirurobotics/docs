@@ -186,10 +186,6 @@ curl --request GET \
 
 </CodeGroup>
 
-<Warning>
-  Expansions cannot be nested beyond four levels deep. `expand=field1.field2.field3.field4` is the maximum depth.
-</Warning>
-
 When expanding nested fields, there's no need to expand the parent field. Since the release must be expanded to expand its config schemas in the `expand=release.config_schemas` query parameter, the `release` field is automatically expanded as well.
 
 ## List expansions
