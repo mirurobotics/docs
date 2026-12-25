@@ -20,8 +20,7 @@ By default, backups are off. To turn them on, see [set up backups](/admin/backup
 1. Once a day, Miru reads all the resources in your workspace.
 2. Miru writes each resource as it appears in the latest
    [Platform API](/references/platform-api/latest/endpoints) version into a single zip archive (see [archive format](/admin/backups/archive-format#archive-contents)).
-3. Using the credentials from your [bucket connection](/data-uploads/concepts/buckets),
-   Miru uploads the archive.
+3. Using the credentials from your bucket connection, Miru uploads the archive.
 
 A failed backup writes nothing. Miru only ever adds objects to your bucket. Deleting something in Miru never deletes
 anything in your bucket, and Miru never reads or deletes an archive once it's written.
@@ -30,7 +29,7 @@ To control how long archives are kept, add a [lifecycle rule](/admin/backups/set
 
 ## Included resources
 
-An archive contains all resources from the latest [Platform API](/references/platform-api/latest/endpoints) version. As of writing, the latest version is [2026-11-16.lassen](/references/platform-api/2026-11-16), which contains:
+An archive contains all resources from the latest Platform API version. As of writing, the latest version is [2026-11-16.lassen](/references/platform-api/2026-11-16), which contains:
 
 - [Devices](/concepts/devices/overview)
 - [Groups](/concepts/groups/overview)

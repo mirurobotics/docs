@@ -4,7 +4,9 @@ Leaving a workspace removes all access to your workspace and sets your status to
 
 - You are immediately logged out
 - Your workspace and group roles are removed
-- You cannot login to this workspace or access any resources (signing in with the same email address creates a new workspace with a new account), unless your email is on one of the workspace's [SSO](/admin/users/sso#just-in-time-provisioning) verified domains: signing in through your IdP adds you back as a member with the default roles
+- You cannot log in to this workspace or access any resources (signing in with the same email address creates a new workspace with a new account)
+
+The exception is if your email is on one of the workspace's [SSO](/admin/users/sso#just-in-time-provisioning) verified domains. Signing in through your IdP then adds you back as a member with the default roles.
 
 Leaving a workspace is reversible if you are _not the only active member_. An admin can [invite you back](/admin/users/manage#invite-a-member-back) to the workspace at any time.
 
