@@ -58,9 +58,12 @@ If you don't currently use a schema, we recommend starting with an empty schema,
 
 ### Schema annotations
 
-Schemas support annotations—Miru-specific extensions that define metadata about a schema. 
+Schemas support annotations—Miru-specific extensions that define metadata about a schema. The `config type` annotation is the only required annotation—it's how Miru knows which config type the schema belongs to.
 
-The `config type` annotation is the only required annotation—it's how Miru knows which config type the schema belongs to. However, there are other useful annotations, such as the `instance file path` annotation, which defines where config instances for this schema are written to disk on your devices, and the `instance slots` annotation, which lets one schema write several files by declaring a destination for each.
+However, there are other useful annotations, such as:
+
+- `instance file path`: defines where config instances for this schema are written to disk on your devices
+- `instance slots`: lets one schema write several files by declaring a destination for each
 
 <Annotations />
 
