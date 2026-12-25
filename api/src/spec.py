@@ -75,9 +75,13 @@ def is_streaming(operation: Operation) -> bool:
     return False
 
 
-def save_spec(spec_path: Path, spec: dict[str, Any]) -> None:
+def save_spec(
+    spec_path: Path,
+    spec: dict[str, Any],
+    presenter: Callable[[yaml.Dumper, str], yaml.ScalarNode],
+) -> None:
     try:
-        write_spec(spec_path, spec, code_presenter)
+        write_spec(spec_path, spec, presenter)
     except (OSError, yaml.YAMLError) as err:
         write_line(f"❌ Error writing {spec_path}: {err}")
         sys.exit(1)

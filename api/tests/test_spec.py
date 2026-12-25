@@ -67,7 +67,7 @@ def test_is_streaming(body: dict[str, Any], *, expected: bool) -> None:
 
 def test_save_spec_exits_when_write_fails(tmp_path: Path) -> None:
     with pytest.raises(SystemExit) as exit_info:
-        save_spec(tmp_path, {})
+        save_spec(tmp_path, {}, code_presenter)
     assert exit_info.value.code == 1
 
 

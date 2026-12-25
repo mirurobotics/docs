@@ -11,6 +11,7 @@ from urllib.parse import urlparse
 from output import write_line
 from spec import (
     Operation,
+    code_presenter,
     is_streaming,
     load_spec,
     operation_label,
@@ -51,7 +52,7 @@ def add_powershell_examples(spec_path: Path) -> None:
     version_path = urlparse(server_url(spec, spec_path)).path.rstrip("/")
     for operation in operations(spec):
         add_example(operation, version_path)
-    save_spec(spec_path, spec)
+    save_spec(spec_path, spec, code_presenter)
 
 
 def add_example(operation: Operation, version_path: str) -> None:

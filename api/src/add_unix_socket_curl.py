@@ -10,6 +10,7 @@ from typing import Any
 from output import write_line
 from spec import (
     Operation,
+    code_presenter,
     is_streaming,
     load_spec,
     operation_label,
@@ -53,7 +54,7 @@ def add_curl_examples_to_spec(spec_path: Path) -> None:
         add_curl_example(operation, base_url)
 
     if spec_operations:
-        save_spec(spec_path, spec)
+        save_spec(spec_path, spec, code_presenter)
     else:
         write_line(f"ℹ️  No changes needed for {spec_path}")  # noqa: RUF001
 

@@ -14,7 +14,7 @@ from spec import (
     operation_label,
     operations,
     read_spec,
-    write_spec,
+    save_spec,
 )
 
 
@@ -43,8 +43,7 @@ def inject_scopes(spec_path: Path) -> None:
         modified |= inject_operation_scopes(operation)
 
     if modified:
-        write_spec(spec_path, spec, multiline_presenter)
-        write_line(f"Updated file: {spec_path}")
+        save_spec(spec_path, spec, multiline_presenter)
     else:
         write_line(f"No changes needed for {spec_path}")
 
