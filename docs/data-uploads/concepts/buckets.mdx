@@ -35,8 +35,8 @@ import BucketDef from '/snippets/definitions/bucket.mdx';
 <ParamField path="config" type="Bucket Config">
   <MutableBadge />
 
-  Provider-specific configuration, discriminated by `provider`. For `gcs`, see
-  [GCS](/data-uploads/connect-a-bucket/gcs); for `aws`, see [AWS](/data-uploads/connect-a-bucket/aws).
+  Provider-specific configuration, discriminated by `provider`. The guides under
+  [Connect a bucket](#connect-a-bucket) list the fields for each provider.
 </ParamField>
 
 ## View a bucket
@@ -72,10 +72,10 @@ If a check fails, nothing is saved.
 
 <PlatformUnsupportedBadge />
 
-Only an AWS bucket's **Role ARN** can be edited; GCS buckets have nothing to edit. To
+Only an AWS bucket's Role ARN can be edited; GCS buckets have nothing to edit. To
 upload to a different bucket, connect a new one.
 
-On the [Buckets page](https://app.mirurobotics.com/settings/buckets), click the ellipses **(...)**
+On the Buckets page, click the ellipses (...)
 on the bucket and select **Edit**.
 
 <Frame>
@@ -95,7 +95,7 @@ the [backup settings](/admin/backups/set-up#change-where-backups-go) don't point
 no backup has run to it.
 Otherwise, you must archive the bucket instead, or first change where backups go.
 
-On the [Buckets page](https://app.mirurobotics.com/settings/buckets), click the ellipses (...)
+On the Buckets page, click the ellipses (...)
 on the bucket and select **Delete**.
 
 <Frame>
@@ -106,12 +106,12 @@ on the bucket and select **Delete**.
 
 <PlatformUnsupportedBadge />
 
-Archiving a bucket stops data uploads from being written to it, and new file rules can't use it. It does not delete the bucket itself, and you can [unarchive](#unarchive-a-bucket) it at any time.
+Archiving a bucket stops data uploads from being written to it, and new file rules can't use it. It does not delete the bucket itself, and you can unarchive it at any time.
 
-A bucket the [backup](/admin/backups/overview) settings point at can't be archived. Turn
-off backups or [change where they go](/admin/backups/set-up#change-where-backups-go) first.
+A bucket the backup settings point at can't be archived. Turn
+off backups or change where they go first.
 
-On the [Buckets page](https://app.mirurobotics.com/settings/buckets), click the ellipses (...)
+On the Buckets page, click the ellipses (...)
 on the bucket and select **Archive**.
 
 <Frame>
@@ -124,9 +124,9 @@ on the bucket and select **Archive**.
 
 Unarchiving a bucket lets data uploads be written to it again.
 
-Archived buckets are hidden. On the [Buckets page](https://app.mirurobotics.com/settings/buckets),
+Archived buckets are hidden. On the Buckets page,
 click **Show _N_ archived buckets**, then click the ellipses (...)
-on the bucket and select **Unarchive**. Miru [verifies](#verification) the bucket first.
+on the bucket and select **Unarchive**. Miru verifies the bucket first.
 
 <Frame>
   ![Unarchive in an archived bucket's menu](https://assets.mirurobotics.com/docs/images/buckets/unarchive-menu.png)
