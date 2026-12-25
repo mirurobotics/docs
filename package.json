@@ -21,7 +21,7 @@
     "mint": "4.3.191",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "tstools": "github:mirurobotics/tstools#fc652ebadcf41c9f93fab56f7b85dcc588aac3c5",
+    "tstools": "github:mirurobotics/tstools#54d7583e283158446c60a5b09a99f05a87789fbd",
     "typescript": "6.0.3",
     "typescript-eslint": "8.77.0",
     "vitest": "5.1.2"
