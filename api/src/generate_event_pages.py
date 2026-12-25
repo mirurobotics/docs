@@ -122,7 +122,7 @@ def build_mdx(event: EventPage, schemas: dict[str, dict[str, Any]]) -> str:
         "## Event data",
         "",
         "<ResponseExample>",
-        "```json Example",
+        "```json Example nocopy",
         json.dumps(event.example, indent=2),
         "```",
         "</ResponseExample>",
