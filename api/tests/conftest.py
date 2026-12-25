@@ -35,7 +35,7 @@ def device_spec() -> dict[str, Any]:
     return {
         "servers": [{"url": "http://localhost/v0.3"}],
         "paths": {
-            "/device": {"get": {"operationId": "getDevice"}},
+            "/device": {"post": {"operationId": "createDevice"}},
             "/events": {"get": {"responses": streaming}},
         },
     }

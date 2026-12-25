@@ -12,7 +12,7 @@ READ_API: Final = (
     " | ConvertFrom-Json; `\n"
 )
 DEVICE_SOURCE: Final = (
-    f"{READ_API}Invoke-RestMethod -Method Get `\n"
+    f"{READ_API}Invoke-RestMethod -Method Post `\n"
     '  -Uri "http://127.0.0.1:$($api.port)/v0.3/device" `\n'
     '  -Headers @{ Authorization = "Bearer $($api.token)" }'
 )
@@ -29,7 +29,7 @@ def test_main_adds_samples(
 ) -> None:
     spec_path = write_spec(device_spec)
     run_script(main, [spec_path])
-    device_spec["paths"]["/device"]["get"]["x-codeSamples"] = [_sample(DEVICE_SOURCE)]
+    device_spec["paths"]["/device"]["post"]["x-codeSamples"] = [_sample(DEVICE_SOURCE)]
     device_spec["paths"]["/events"]["get"]["x-codeSamples"] = [_sample(EVENTS_SOURCE)]
     assert read_spec(spec_path) == device_spec
 
@@ -61,7 +61,14 @@ def test_main_places_sample(
 
 @pytest.mark.parametrize(
     "content",
-    [b"\xff", b"a: [", b"- a", b"info: {}", b"paths: {}", b"servers: [{}]\npaths: {}"],
+    [
+        b"\xff",
+        b"a: [",
+        b"[]",
+        b"servers: [{url: a}]",
+        b"paths: {}",
+        b"servers: [{}]\npaths: {}",
+    ],
 )
 def test_main_exits_on_unusable_spec(
     content: bytes, tmp_path: Path, run_script: RunScript

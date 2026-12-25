@@ -8,7 +8,7 @@ from generate_event_pages import FieldType, main, mintlify_type
 
 PAGE: Final = """\
 ---
-title: "deployment.deployed"
+title: "deployment.rolled_back"
 description: "A deployment is live."
 ---
 
@@ -21,7 +21,7 @@ Sent once.
 {
   "object": "event",
   "id": 7,
-  "type": "deployment.deployed",
+  "type": "deployment.rolled_back",
   "occurred_at": "2026-01-01",
   "data": {
     "status": "deployed"
@@ -50,7 +50,7 @@ def test_main_writes_a_page_per_event(
     output_dir = tmp_path / "nested" / "events"
     run_script(main, [write_spec({"components": {"schemas": _schemas()}}), output_dir])
     pages = {page.name: page.read_text("utf-8") for page in output_dir.iterdir()}
-    assert pages == {"deployment-deployed.mdx": PAGE}
+    assert pages == {"deployment-rolled_back.mdx": PAGE}
 
 
 @pytest.mark.parametrize(
@@ -69,7 +69,7 @@ def test_mintlify_type(prop: dict[str, Any], expected: FieldType) -> None:
 def _schemas() -> dict[str, dict[str, Any]]:
     return {
         "Event": {"example": {"object": "event", "id": 7, "occurred_at": "2026-01-01"}},
-        "DeploymentDeployedEvent": {
+        "DeploymentRolledBackEvent": {
             "x-summary": "A deployment is live.",
             "description": "Sent once.",
             "example": {"status": "deployed"},

@@ -1,3 +1,4 @@
+from pathlib import Path
 from typing import Any, Final
 
 import pytest
@@ -54,12 +55,12 @@ def test_main_replaces_scopes(
 
 
 @pytest.mark.parametrize(
-    "spec", [{"info": {}}, {"paths": {"/devices": {"get": {"summary": "List"}}}}]
+    "rest", ["info: {}\n", "paths: {/devices: {get: {summary: List}}}\n"]
 )
 def test_main_leaves_spec_without_scopes(
-    spec: object, write_spec: WriteSpec, run_script: RunScript
+    rest: str, tmp_path: Path, run_script: RunScript
 ) -> None:
-    spec_path = write_spec(spec)
-    before = spec_path.read_bytes()
+    spec_path = tmp_path / "api.yaml"
+    spec_path.write_text(f"# kept\n{rest}")
     run_script(main, [spec_path])
-    assert spec_path.read_bytes() == before
+    assert spec_path.read_text() == f"# kept\n{rest}"

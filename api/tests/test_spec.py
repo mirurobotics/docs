@@ -12,7 +12,6 @@ from spec import (
     multiline_presenter,
     operation_label,
     operations,
-    read_spec,
     write_spec,
 )
 
@@ -21,7 +20,7 @@ def test_operations_lists_only_http_methods() -> None:
     get = {"operationId": "getDevice"}
     spec: dict[str, Any] = {
         "paths": {
-            "/device": {"parameters": [], "get": get, "post": None},
+            "/device": {"x-meta": {}, "get": get, "post": None},
             "/broken": None,
         }
     }
@@ -45,20 +44,16 @@ def test_is_streaming(body: dict[str, Any], *, expected: bool) -> None:
     assert is_streaming(Operation("/events", "get", body)) is expected
 
 
-def test_write_spec_round_trips(tmp_path: Path) -> None:
-    spec = {"title": "Müller", "source": "curl \\\n  --url x", "path": "a\\b"}
+def test_write_spec_keeps_key_order_and_unicode(tmp_path: Path) -> None:
+    spec = {"title": "Müller", "body": "a\nb\n"}
     for presenter in (code_presenter, multiline_presenter):
         write_spec(tmp_path / "api.yaml", spec, presenter)
-        assert read_spec(tmp_path / "api.yaml") == spec
+        written = (tmp_path / "api.yaml").read_text("utf-8")
+        assert written == "title: Müller\nbody: |\n  a\n  b\n"
 
 
-def test_code_presenter_blocks_backslashes() -> None:
+def test_presenters_pick_block_style() -> None:
     dumper = yaml.Dumper(StringIO())
-    styles = [code_presenter(dumper, text).style for text in ("a", "a\nb", "a\\b")]
-    assert styles == [None, "|", "|"]
-
-
-def test_multiline_presenter_blocks_only_newlines() -> None:
-    dumper = yaml.Dumper(StringIO())
-    styles = [multiline_presenter(dumper, text).style for text in ("a", "a\nb", "a\\b")]
-    assert styles == [None, "|", None]
+    for presenter, backslash in ((code_presenter, "|"), (multiline_presenter, None)):
+        styles = [presenter(dumper, text).style for text in ("a", "a\nb", "a\\b")]
+        assert styles == [None, "|", backslash]
