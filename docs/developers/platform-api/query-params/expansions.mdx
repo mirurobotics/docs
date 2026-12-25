@@ -44,12 +44,12 @@ The `device`, `release`, and `config_instances` objects are not included in the 
 
 To retrieve the device for a given deployment, you could make two separate requests:
 
-- First, fetch the <PlatformApiLink endpoint="deployments/get"><strong>deployment</strong></PlatformApiLink> using its ID (assuming you already know it).
-- Then, having obtained the **`device_id`** from the deployment response, fetch the <PlatformApiLink endpoint="devices/get"><strong>device</strong></PlatformApiLink> using the device ID.
+- First, fetch the deployment using its ID (assuming you already know it).
+- Then, having obtained the `device_id` from the deployment response, fetch the <PlatformApiLink endpoint="devices/get">device</PlatformApiLink> using the device ID.
 
 This is workable but adds both latency and complexity to your code. A better approach is to use the `expand` parameter to include the `device` object directly in the deployment response, avoiding a second request.
 
-The following request expands the **`device`** field using **`expand=device`**
+The following request expands the `device` field using `expand=device`
 
 <CodeGroup>
 
@@ -88,9 +88,9 @@ To see a complete list of expandable fields for an object, look for the `expand`
 
 ## Multiple expansions
 
-You can expand multiple fields by passing in multiple **`expand`** parameters separated by **`&`** .
+You can expand multiple fields by passing in multiple `expand` parameters separated by `&`.
 
-The following request expands both the **`device`** and **`release`** fields of the deployment using **`expand=device&expand=release`**.
+The following request expands both the `device` and `release` fields of the deployment using `expand=device&expand=release`.
 
 <CodeGroup>
 
@@ -134,9 +134,9 @@ curl --request GET \
 
 When expanding an object, it's often the case that the expanded object contains objects that can also be expanded. For example, deployments can expand their release, which in turn can expand its config schemas.
 
-To expand nested objects, use the dot (**`.`**) notation within the **`expand`** parameter.
+To expand nested objects, use the dot (`.`) notation within the `expand` parameter.
 
-The following request expands the **`config_schemas`** inside the **`release`** of the deployment using **`expand=release.config_schemas`**
+The following request expands the `config_schemas` inside the `release` of the deployment using `expand=release.config_schemas`
 
 <CodeGroup>
 
@@ -222,7 +222,7 @@ To expand the `device` field for every deployment in a list response, use `expan
 
 Unlike other APIs you may encounter, you don't need to prefix the field with `data.` (e.g., `expand=data.device`). Miru automatically applies the expansion to each item in the list, not the list itself.
 
-The following request expands the **`device`** field for every deployment in the list using **`expand=device`**
+The following request expands the `device` field for every deployment in the list using `expand=device`
 
 <CodeGroup>
 
@@ -274,9 +274,9 @@ curl --request GET \
 
 The `total_count` field in a list response represents the total number of items matching the query. Because Miru [paginates](/developers/platform-api/query-params/pagination) list responses, this number is often greater than the number of items returned per page.
 
-If a list query matches 100 items but the **`limit`** parameter is set to 10, the list response would contain only 10 items despite the total count being 100.
+If a list query matches 100 items but the `limit` parameter is set to 10, the list response would contain only 10 items despite the total count being 100.
 
-By default, Miru does **not** compute `total_count` to avoid performance overhead. Instead, the field is omitted from the response unless explicitly expanded.
+By default, Miru does not compute `total_count` to avoid performance overhead. Instead, the field is omitted from the response unless explicitly expanded.
 
 To include the actual total count in the response, add `expand=total_count` to the request:
 

@@ -56,14 +56,14 @@ For details on how to define file rules, see the [rule definition](/data-uploads
 
 ## Immutability
 
-File rules are **immutable**. A rule is created once, shipped to devices as part of
-a [release](/concepts/releases), and never edited in place. To change
+File rules are immutable. A rule is created once, shipped to devices as part of
+a release, and never edited in place. To change
 what is managed, you must create a new rule, release it, and deploy it to your devices.
 
 ## Git provenance
 
 Rules are defined as YAML files in your Git repository and created by
-[releasing them via the CLI](/data-uploads/define-file-rules). Each rule records the
+releasing them via the CLI. Each rule records the
 Git commits it was released from — the commit itself and the rule file's path relative
 to the repository root — so any rule in Miru can be traced back to the exact lines of
 YAML that defined it.
@@ -72,7 +72,7 @@ YAML that defined it.
 
 File rules go into effect when a
 [deployment](/concepts/deployments/overview) containing the rule reaches the `deployed`
-[activity status](/concepts/deployments/status#activity-status) on *that device*.
+[activity status](/concepts/deployments/status#activity-status) on that device.
 
 A file is processed only if it was created or modified after the rule took effect. Files that existed before the rule took effect are ignored as long as they remain unchanged.
 
@@ -80,7 +80,7 @@ A file is processed only if it was created or modified after the rule took effec
 
 <PlatformUnsupportedBadge />
 
-File rules must be created as part of a [release](/concepts/releases). Visit the
+File rules must be created as part of a release. Visit the
 [define file rules](/data-uploads/define-file-rules) page to learn how to create file
 rules and releases.
 
@@ -94,14 +94,11 @@ listed under **File Rules** at the bottom of its **Overview** tab.
 
 Click a file rule to see its details:
 
-- **Glob** and **Stability window:** the rule's
-  [source](/data-uploads/concepts/file-rules/rule-definition#sources).
-- **Collection**, **Bucket**, and **Path template:** where the files are
-  [uploaded](/data-uploads/concepts/file-rules/rule-definition#uploads), for rules that
-  upload.
-- **Requires upload** and **Delete after:** the rule's
-  [retention](/data-uploads/concepts/file-rules/rule-definition#retention), for rules
-  with retention.
+- **Glob** and **Stability window:** the rule's source.
+- **Collection**, **Bucket**, and **Path template:** where the files are uploaded, for
+  rules that upload.
+- **Requires upload** and **Delete after:** the rule's retention, for rules with
+  retention.
 - **Commit**, **Message**, **Repository**, and **Created:** the git commit the rule was
   released from.
 
