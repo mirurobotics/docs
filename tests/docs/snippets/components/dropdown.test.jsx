@@ -8,6 +8,25 @@ import {
   DropdownItem,
 } from "../../../../docs/snippets/components/dropdown.jsx";
 
+describe("DropdownGroup", () => {
+  it.each([
+    [["One"], 0],
+    [["One", "Two", "Three"], 2],
+  ])("should divide the items %j", (names, dividers) => {
+    const items = names.map((name) => (
+      <DropdownItem key={name}>{name}</DropdownItem>
+    ));
+    const { container } = render(<DropdownGroup>{items}</DropdownGroup>);
+    expect(screen.getAllByText(/One|Two|Three/)).toHaveLength(names.length);
+    expect(container.querySelectorAll(".border-t")).toHaveLength(dividers);
+  });
+
+  it("should accept a single item", () => {
+    render(<DropdownGroup>One</DropdownGroup>);
+    expect(screen.queryByText("One")).not.toBeNull();
+  });
+});
+
 describe.each([
   ["api-dropdown", api.Dropdown],
   ["dropdown", Dropdown],
@@ -30,24 +49,5 @@ describe.each([
     const props = { title: "Agent", defaultOpen: true };
     render(<Component {...props}>Details</Component>);
     expect(screen.queryByText("Details")).not.toBeNull();
-  });
-});
-
-describe("DropdownGroup", () => {
-  it.each([
-    [["One"], 0],
-    [["One", "Two", "Three"], 2],
-  ])("should divide the items %j", (names, dividers) => {
-    const items = names.map((name) => (
-      <DropdownItem key={name}>{name}</DropdownItem>
-    ));
-    const { container } = render(<DropdownGroup>{items}</DropdownGroup>);
-    expect(screen.getAllByText(/One|Two|Three/)).toHaveLength(names.length);
-    expect(container.querySelectorAll(".border-t")).toHaveLength(dividers);
-  });
-
-  it("should accept a single item", () => {
-    render(<DropdownGroup>One</DropdownGroup>);
-    expect(screen.queryByText("One")).not.toBeNull();
   });
 });
