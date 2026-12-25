@@ -45,6 +45,32 @@ jobs:
       - name: Validate documentation build
         run: pnpm run validate
 
+  ts-test:
+    runs-on: ubuntu-latest # standard GitHub-hosted runners are free in public repos
+    timeout-minutes: 5
+    permissions:
+      contents: read
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Enable corepack
+        run: corepack enable
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run tests
+        run: pnpm run test
+
   audit:
     runs-on: ubuntu-latest # standard GitHub-hosted runners are free in public repos
     steps:

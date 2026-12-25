@@ -15,6 +15,7 @@ videos/
 /changelog/
 
 node_modules/
+coverage/
 
 # lint compiled binary
 tools/lint/lint
