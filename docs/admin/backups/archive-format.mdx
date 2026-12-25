@@ -66,10 +66,9 @@ Every archive contains the workspace's [Platform API resources](/admin/backups/o
 
 - `README.md` lists the resource types in the archive, explains how to read it and links
   back to these docs.
-- `manifest.json` describes the archive. See [manifest](#manifest).
-- `resources/` holds one file per resource type. See [resources](#resources).
-- `contents/` holds the stored content of each config instance and calibration. See
-  [contents](#contents).
+- `manifest.json` describes the archive.
+- `resources/` holds one file per resource type.
+- `contents/` holds the stored content of each config instance and calibration.
 
 Every resource type is guaranteed to have a file. An empty file means the workspace had
 no resources of that type.
@@ -150,7 +149,11 @@ Each file in `resources/` is a [JSON Lines](https://jsonlines.org) file containi
 Some resources include expansion data that the Platform API does not include by default. For example, `config_schemas.jsonl` includes the schema documents, since there is no dedicated schema documents endpoint in the Platform API.
 
 `config_schema_git_commits.jsonl` links each config schema to the git commits it was
-pushed from, with the schema's file paths in each commit. While config schema git commits are not returned as their own resource in the Platform API, they are given their own file in the archive because expanding the `config_schema_git_commits` expansion on config schemas returns only a single page of results, which may lose data.
+pushed from, with the schema's file paths in each commit.
+
+The Platform API doesn't return config schema git commits as their own resource. They have
+their own file in the archive because expanding `config_schema_git_commits` on config
+schemas returns only a single page of results, which may lose data.
 
 Archived devices, releases, config types and upload collections are included in the archive. Deleted API
 keys are also included, as resources may have been created from an API key that has since been deleted.
