@@ -52,9 +52,7 @@ If a token refresh fails due to a transient network issue, the agent retries aut
     | Private key | `0600` | Owner (miru) read/write only |
     | Public key | `0640` | Owner read/write, group read-only |
 
-    All credential files are stored under `/var/lib/miru/auth/`, owned by `miru:miru`.
-
-    The private key never leaves the device—it is used locally to sign token requests but is never transmitted over the network.
+    All credential files are stored under `/var/lib/miru/auth/`, owned by `miru:miru`. The private key never leaves the device—it is used locally to sign token requests but is never transmitted over the network.
   </Tab>
   <Tab title="Windows">
     The agent's identity is bound to the RSA key pair generated on-device during [provisioning](/provision-devices/overview). Currently, these credentials are protected at rest through file system permissions.
