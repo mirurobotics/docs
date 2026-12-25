@@ -65,11 +65,11 @@ The `upload` block is optional. If omitted, the rule only manages local retentio
   - `utc`: Coordinated Universal Time.
   - `device`: the device's local time zone.
 
-  On Linux, the agent reads the time zone from the agent's own `TZ` environment
-  variable or, when `TZ` is unset, from `/etc/localtime`. On Windows, it uses
-  the system time zone setting.
+  With `device`, the agent on Linux reads the time zone from its own `TZ`
+  environment variable or, when `TZ` is unset, from `/etc/localtime`. On
+  Windows, it uses the system time zone setting.
 
-  With `device`, the offset follows daylight saving time, so `{timezone}`
+  The device's offset follows daylight saving time, so `{timezone}`
   changes from `-0500` to `-0400` when it starts.
 
   <TimezoneCliVersion />
