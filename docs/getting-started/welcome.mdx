@@ -2,6 +2,8 @@
 title: "Welcome"
 ---
 
+import { Framed } from '/snippets/components/framed.jsx';
+
 Welcome! Miru is a configuration management solution for robotics teams. We provide tools for engineers to define, deploy, and manage application configurations for their robots.
 
 Continue reading to learn more or get started using the links below.
@@ -78,6 +80,14 @@ As these exceptions accumulate, divergences across the fleet ossify, making it i
 
 Miru replaces messy config edits in the terminal with an easy-to-use interface for users of all levels of technical ability. Engineers and operators alike can safely and quickly deploy config updates in Miru’s cloud software. 
 
+<Framed
+    background="https://assets.mirurobotics.com/docs/images/devices/background.jpeg"
+    image="https://assets.mirurobotics.com/docs/images/getting-started/editor.png"
+    alt="Config Editor"
+    borderWidth="24px"
+    innerRadius="8px"
+/>
+
 ### Validation before deployment
 
 Every configuration change in Miru is validated before it can affect a robot.
@@ -89,6 +99,14 @@ Config schemas enforce structure and constraints on configurations. Invalid conf
 Miru records every configuration change automatically.
 
 Each update is attributed to an author, timestamped, diffable, and annotated with context. Teams can trace changes over time and understand how a robot arrived at its current state.
+
+<Framed
+    background="https://assets.mirurobotics.com/docs/images/deployments/background.jpeg"
+    image="https://assets.mirurobotics.com/docs/images/getting-started/audit-trail.png"
+    alt="Deployment History"
+    borderWidth="24px"
+    innerRadius="8px"
+/>
 
 ### Programmatic integration and automation
 

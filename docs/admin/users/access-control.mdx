@@ -2,7 +2,10 @@
 title: "Access control"
 ---
 
+import { Framed } from '/snippets/components/framed.jsx';
 import { OwnerBadge, AdminBadge, MemberBadge, ViewerBadge, OperatorBadge, ProvisionerBadge, PublisherBadge, GroupManagerBadge } from '/snippets/components/role-badges.jsx';
+
+<Framed background="https://assets.mirurobotics.com/docs/images/users/background.jpeg" image="https://assets.mirurobotics.com/docs/images/users/access-control/header:access-panel.png" borderWidth="32px 48px" innerRadius="10px" />
 
 There are two access control mechanisms for users in a workspace: 
 
@@ -19,7 +22,11 @@ User types determine the broad access levels of a user. Below is a summary of th
 
 <MemberBadge /> — limited application access with no administrative privileges
 
-Owners have unrestricted access to the workspace with the ability to execute any action.  Administrators hold nearly the same access as owners, but are unable to adjust the access controls of owners.
+<Frame>
+  ![User Type Menu](https://assets.mirurobotics.com/docs/images/users/access-control/user-type.png)
+</Frame>
+
+Owners have unrestricted access to the workspace with the ability to execute any action.  Administrators hold nearly the same access as owners, but only the owner can [transfer ownership](/admin/workspace#transfer-ownership) and [set up SSO](/admin/users/sso#set-up-sso), and no one can change the owner's access.
 
 Members are the only user type that can be granted fine-grained access to the workspace through [roles](#roles). Since administrators and owners already have complete access to the workspace, they cannot be given any roles.
 
@@ -32,13 +39,28 @@ There are a variety of privileges which are only available to owners and adminis
 - Edit an API key
 - Delete an API key
 
+[Backups](/admin/backups/overview)
+- Change the backup settings
+- Run a backup
+
+[Buckets](/data-uploads/concepts/buckets)
+- Connect a bucket
+- Edit a bucket
+- Delete a bucket
+- Archive a bucket
+- Unarchive a bucket
+
+[Calibrations](/cfg-mgmt/concepts/calibrations)
+- Link a calibration's reporter to a member
+
 [Config types](/cfg-mgmt/concepts/config-types)
 - Delete a config type
 
 [Groups](/concepts/groups/manage)
 - Create a group
-- Update a group
+- Rename a group
 - Delete a group
+- Move a group
 - Move a device to a different group
 
 [Invites](/admin/users/invites)
@@ -47,25 +69,34 @@ There are a variety of privileges which are only available to owners and adminis
 - Revoke an invite
 
 [Members](/admin/users/manage)
+- Manage a member's access (user type and roles)
+- Update a member's name
 - Suspend a member
-- Update another member's role
+- Invite a member back
 
 [Releases](/concepts/releases)
 - Delete a release
+
+[Upload collections](/data-uploads/concepts/upload-collections)
+- Delete an upload collection
 
 [Workspace](/admin/workspace)
 - Update the workspace
 
 ## Roles
 
-While a user's type determines broad access and administrative capabilities, **roles** grant fine-grained access to the workspace. Because owners and admins already have full access to the workspace, roles can only be granted to members.
+While a user's type determines broad access and administrative capabilities, roles grant fine-grained access to the workspace. Because owners and admins already have full access to the workspace, roles can only be granted to members.
 
 A member's roles are defined in two independent sources:
 
 - **Workspace roles** apply across the entire workspace
 - **Group roles** apply to a [group](/concepts/groups/overview) and all of its subgroups
 
-A member can hold any combination of both. Permissions are always **additive** — Miru allows an action if any of the member's roles permit it, and one role never removes access granted by another.
+A member can hold any combination of both. Permissions are always additive — Miru allows an action if any of the member's roles permit it, and one role never removes access granted by another.
+
+<Frame>
+  ![Workspace Roles Menu](https://assets.mirurobotics.com/docs/images/users/access-control/workspace-roles.png)
+</Frame>
 
 ### Workspace-only roles
 
@@ -95,7 +126,7 @@ The publisher role allows members to create and edit config types, schemas, and 
 [Components](/cfg-mgmt/concepts/components)
 
 - Create a component
-- Edit a component
+- Rename a component
 
 [Hardware manifests](/cfg-mgmt/concepts/hardware-manifests)
 
@@ -103,16 +134,12 @@ The publisher role allows members to create and edit config types, schemas, and 
 - Edit a hardware manifest
 - Delete a hardware manifest
 
-[Buckets](/data-uploads/concepts/buckets)
-
-- Connect a bucket
-- Edit a bucket
-- Delete a bucket
-- Archive a bucket
-
 [Upload collections](/data-uploads/concepts/upload-collections)
 
 - Create an upload collection
+- Rename an upload collection
+- Archive an upload collection
+- Unarchive an upload collection
 
 [File rules](/data-uploads/concepts/file-rules/overview)
 
@@ -129,6 +156,10 @@ The publisher role allows members to create and edit config types, schemas, and 
 
 Below are the roles which are available at both the workspace and group levels. These roles can be assigned to users for a particular group, as well as the entire workspace.
 
+<Frame>
+  ![Group Roles Menu](https://assets.mirurobotics.com/docs/images/users/access-control/group-roles.png)
+</Frame>
+
 #### Operator  <OperatorBadge size="sm" /> 
 
 The operator role allows members to deploy configurations to devices. The operator role grants access to the following operations:
@@ -144,8 +175,7 @@ The operator role allows members to deploy configurations to devices. The operat
 [Release staging area](/cfg-mgmt/deploy/staging-area)
 
 - Stage a deployment
-- Patch a deployment
-- Review a deployment
+- Edit a staged deployment
 - Deploy a deployment
 - Archive a deployment
 
@@ -176,8 +206,8 @@ The group manager role allows members to manage the members in a group, the memb
 [Groups](/concepts/groups/manage)
 
 - Create a subgroup
-- Edit a group
-- Move a device
+- Rename a group
+- Move a group (except to the top level)
 - Delete a subgroup
 
 [Devices](/concepts/devices/manage)

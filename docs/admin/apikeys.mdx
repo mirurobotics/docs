@@ -30,30 +30,23 @@ in the top right corner of the list.
   ![API Key Button](https://assets.mirurobotics.com/docs/images/apikeys/create-button.v3.png)
 </Frame>
 
-The **Create API Key** page will open. Enter a name and an optional description, then
-select the key's scopes: each row is a resource, and selecting `manage` covers the rest
-of its row. Click **Create**. For a full reference of available scopes, see the Platform
-API [Authorization](/developers/platform-api/authz) page.
+Enter a name and select the key's scopes, then click **Create**. For a full
+reference of available scopes, see the Platform API
+[Authorization](/developers/platform-api/authz) page.
 
 <Frame>
   ![API Key Scopes](https://assets.mirurobotics.com/docs/images/apikeys/scopes.png)
 </Frame>
 
-A dialog will appear with the new key. Copy it before clicking **Done**. It can never be
-retrieved again; if you lose it, create a new one.
+Copy the new key before you close the dialog. It can never be retrieved again; if you lose
+it, create a new one.
 
 ## View API keys
 
 <PlatformApiBadge endpoint="api-keys/list" />
 
-To view your workspace's API keys, navigate to the
-[API Keys page](https://app.mirurobotics.com/settings/secrets). Each key is listed with
-its name and when it was last used. Click a key to expand it and see its details:
-
-- **Description:** what the key is for, or None.
-- **Created:** when the key was created.
-- **Created by:** who created the key.
-- **Scopes:** what the key can access.
+To view your workspace's API keys, navigate to the API Keys page. Click a key
+to see its details, such as its scopes and who created it.
 
 <Frame>
   ![API Key Details](https://assets.mirurobotics.com/docs/images/apikeys/details.v2.png)
@@ -63,16 +56,17 @@ its name and when it was last used. Click a key to expand it and see its details
 
 <PlatformUnsupportedBadge />
 
-To edit an API key, click the ellipses **(...)** on the key, or right-click it, and
-select **Edit**.
+To edit an API key, click the ellipses (...) on the key and select **Edit**.
 
 <Frame>
   ![API Key Menu](https://assets.mirurobotics.com/docs/images/apikeys/key-menu.png)
 </Frame>
 
-The **Edit API Key** page will open. Change the key's name, description, or scopes, then
-click **Save**. The key itself doesn't change, so you don't need to replace it. Scope
-changes take effect within 30 seconds, after which requests that need a removed scope fail.
+You can change the key's name, description, or scopes. The key itself doesn't change, so
+you don't need to replace it.
+
+Scope changes take effect within 30 seconds, after which requests that need a removed
+scope fail.
 
 ## Delete an API key  <AdminBadge />
 
@@ -80,7 +74,4 @@ changes take effect within 30 seconds, after which requests that need a removed 
 
 Deleting an API key revokes it within 30 seconds, after which requests using it fail. This action is irreversible.
 
-To delete an API key, click the ellipses (...) on the key, or right-click it, and
-select **Delete**.
-
-A confirmation dialog will appear. Click Delete to confirm.
+To delete an API key, click the ellipses (...) on the key and select **Delete**.

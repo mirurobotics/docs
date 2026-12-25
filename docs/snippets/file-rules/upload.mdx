@@ -39,7 +39,7 @@ The `upload` block is optional. If omitted, the rule only manages local retentio
   | `{hour}` | `00` | The hour (24-hour), zero-padded. |
   | `{minute}` | `00` | The minute, zero-padded. |
   | `{timezone}` | `-0500` | The UTC offset of that time, in ISO 8601 basic format (`+0000` in UTC). |
-  | `{bundle_id}` | `upl_bdl_123` | The upload's [bundle](/data-uploads/concepts/upload-bundles) ID. Requires `bundle`. |
+  | `{bundle_id}` | `upl_bdl_123` | The upload's bundle ID. Requires `bundle`. |
   | Any [capture](/data-uploads/concepts/file-rules/rule-definition#glob-captures) | `run_42` | The value matched by the capture. |
 
   Time variables are rendered from the file's modification time (`mtime`). By default, the timezone is set to UTC. Set [`timezone`](#param-timezone) to
@@ -63,11 +63,14 @@ The `upload` block is optional. If omitted, the rule only manages local retentio
   The time zone the path's time variables are rendered in.
 
   - `utc`: Coordinated Universal Time.
-  - `device`: the device's local time zone. On Linux, the agent reads it from
-    its `TZ` environment variable or, when `TZ` is unset, from
-    `/etc/localtime`. On Windows, it uses the system time zone setting. The
-    offset follows daylight saving time, so `{timezone}` changes from `-0500`
-    to `-0400` when it starts.
+  - `device`: the device's local time zone.
+
+  With `device`, the agent on Linux reads the time zone from its own `TZ`
+  environment variable or, when `TZ` is unset, from `/etc/localtime`. On
+  Windows, it uses the system time zone setting.
+
+  The device's offset follows daylight saving time, so `{timezone}`
+  changes from `-0500` to `-0400` when it starts.
 
   <TimezoneCliVersion />
 
@@ -75,7 +78,7 @@ The `upload` block is optional. If omitted, the rule only manages local retentio
 </ParamField>
 
 <ParamField path="bundle" type="string[]">
-  A list of unique [captures](/data-uploads/concepts/file-rules/rule-definition#glob-captures) from `source.glob`. 
+  A list of up to 16 unique [captures](/data-uploads/concepts/file-rules/rule-definition#glob-captures) from `source.glob`. 
   
   Uploads from the same
   device and upload collection whose captured values match, *in the listed order*, are

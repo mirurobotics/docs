@@ -308,7 +308,8 @@
           {
             "group": "Releases",
             "pages": [
-              "references/cli/release-create"
+              "references/cli/release-create",
+              "references/cli/release-get"
             ]
           },
           {

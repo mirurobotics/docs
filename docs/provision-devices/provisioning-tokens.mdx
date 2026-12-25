@@ -3,11 +3,11 @@ title: "Provisioning tokens"
 ---
 
 import Install from '/snippets/agent/install/install.mdx';
-import Verify from '/snippets/agent/install/verify.mdx';
 import { Framed } from '/snippets/components/framed.jsx';
 import { PlatformApiLink } from '/snippets/components/platform-api-link.jsx';
 import CmdBreakdownLinux from '/snippets/devices/provision/provision-cmd-breakdown-linux.mdx';
 import CmdBreakdownWindows from '/snippets/devices/provision/provision-cmd-breakdown-windows.mdx';
+import Verify from '/snippets/devices/provision/verify-online.mdx';
 
 <Framed 
   background="https://assets.mirurobotics.com/docs/images/devices/background.jpeg" 
@@ -35,7 +35,7 @@ Before provisioning a device via provisioning tokens, you must first install the
 
 ## Create a provisioning token
 
-Provisioning tokens are created via the <PlatformApiLink endpoint="provisioning-tokens/create">Platform API</PlatformApiLink> endpoint using [API keys](/admin/apikeys).
+Provisioning tokens are created via the <PlatformApiLink endpoint="provisioning-tokens/create">Platform API</PlatformApiLink> endpoint using API keys.
 
 **Create the API key**
 
@@ -111,7 +111,9 @@ provisioning_token = client.provisioning_tokens.create()
 
 Provisioning performs the following actions:
 
-1. **Creates or activates the device** - creates a new device if the provided name does not exist, or activates an existing `inactive` device with that name. If the named device has already been activated (`online`, `offline`, and so on), the command fails. To attach a machine to an already-activated device, use the [reprovision](/provision-devices/reprovision) flow.
+1. **Creates or activates the device** - creates a new device if the provided name does not exist, or activates an existing `inactive` device with that name.
+
+   If the named device has already been activated (`online`, `offline`, and so on), the command fails. To attach a machine to an already-activated device, use the [reprovision](/provision-devices/reprovision) flow.
 1. **Provisions the device** - registers the agent with the Miru control plane.
 
 ### Troubleshooting
@@ -120,7 +122,9 @@ If the machine you're provisioning on has already been provisioned, the provisio
 
 To reassociate the machine with an existing Miru device, follow the [reprovisioning](/provision-devices/reprovision) documentation.
 
-To provision the machine as a brand new Miru device (never been provisioned in Miru before), first [uninstall](/developers/agent/install#uninstall) the `miru-agent` package before continuing with the provisioning process. On Windows, also delete `%ProgramData%\Miru`, which holds the device's identity and is kept when the agent is uninstalled.
+To provision the machine as a brand new Miru device (never been provisioned in Miru before), first [uninstall](/developers/agent/install#uninstall) the `miru-agent` package before continuing with the provisioning process.
+
+If you uninstall on Windows to provision a brand new device, also delete `%ProgramData%\Miru`, which holds the device's identity and is kept when the agent is uninstalled.
 
 ### Arguments
 

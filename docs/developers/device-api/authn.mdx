@@ -54,14 +54,12 @@ If you use a [Miru Device SDK](/developers/device-api/sdks), the SDK handles the
       -Headers @{ Authorization = "Bearer $($api.token)" }
     ```
 
-    Requests without a valid token are rejected with `401 Unauthorized`. Since the token changes whenever the agent restarts, clients should re-read the discovery file after receiving a `401` and retry. The discovery file only exists while the agent is serving the API, so a missing file means the agent is not running.
+    Requests without a valid token are rejected with `401 Unauthorized`. Since the token changes whenever the agent restarts, clients should re-read the discovery file after receiving a `401` and retry.
+
+    The discovery file only exists while the agent is serving the API, so a missing file means the agent is not running.
 
   </Tab>
 </Tabs>
-
-<Tip>
-  If using a [Device SDK](/developers/device-api/sdks), the authentication complexities are handled for you as long as you [grant file system access](#granting-access) to the application running the SDK.
-</Tip>
 
 ## Granting access
 

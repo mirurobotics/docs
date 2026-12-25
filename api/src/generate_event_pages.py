@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Any
 
 from output import write_line
-from spec import read_spec
+from spec import load_spec
 
 
 def main() -> None:
@@ -26,11 +26,7 @@ def main() -> None:
         write_line(f"❌ OpenAPI spec not found: {spec_path}")
         sys.exit(1)
 
-    spec = read_spec(spec_path)
-    if not isinstance(spec, dict):
-        write_line(f"❌ {spec_path} does not contain an OpenAPI spec")
-        sys.exit(1)
-
+    spec = load_spec(spec_path)
     schemas = spec.get("components", {}).get("schemas", {})
     output_dir.mkdir(parents=True, exist_ok=True)
 
@@ -122,7 +118,7 @@ def build_mdx(event: EventPage, schemas: dict[str, dict[str, Any]]) -> str:
         "## Event data",
         "",
         "<ResponseExample>",
-        "```json Example",
+        "```json Example nocopy",
         json.dumps(event.example, indent=2),
         "```",
         "</ResponseExample>",

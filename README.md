@@ -26,15 +26,9 @@ The PR's Mintlify preview is built from a generated `preview/<branch>` that serv
 
 A PR into another PR's branch works the same way. When it merges, its images branch is merged into the base PR's images branch. The base PR's checks start on that merge too, often before the images move, so re-run its `check-images` and Preview runs if they report missing images.
 
-### Choosing screenshots
-
-Add a screenshot only when it helps the reader more than the text does, such as showing where to find a button or menu. Once the reader has opened a dialog and the remaining steps are simple, describe them in text instead.
-
-Frame a screenshot tightly around what the step is about, so it takes up little vertical space on the page. An image is scaled to the page width, so a small dialog cropped to its edges looks oversized. If it can't be framed well, leave it out.
-
 ## Dependency audit
 
-CI runs `./scripts/audit.sh` (`pnpm audit`). It covers the packages in `pnpm-lock.yaml`: `cspell`, the ESLint, MDX and `tstools` lint tooling, and the `mint` CLI's install-time dependencies. Since `mint` 4.3, the CLI bundles or fetches its preview and validation tooling at runtime, so the audit and `pnpm.overrides` no longer reach it. Fix advisories with `pnpm.overrides` in `package.json`. Ignore an advisory in `pnpm.auditConfig.ignoreCves` (or `ignoreGhsas` when it has no CVE) only when no patched release exists that its dependents can use, and record it below.
+CI runs `./scripts/audit.sh` (`pnpm audit`). It covers the packages in `pnpm-lock.yaml`: `cspell`, the ESLint, MDX and `tstools` lint tooling, the Vitest test tooling, and the `mint` CLI's install-time dependencies. Since `mint` 4.3, the CLI bundles or fetches its preview and validation tooling at runtime, so the audit and `pnpm.overrides` no longer reach it. Fix advisories with `pnpm.overrides` in `package.json`. Ignore an advisory in `pnpm.auditConfig.ignoreCves` (or `ignoreGhsas` when it has no CVE) only when no patched release exists that its dependents can use, and record it below.
 
 ### Ignored advisories
 

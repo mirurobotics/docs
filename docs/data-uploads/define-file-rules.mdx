@@ -22,10 +22,11 @@ The generic prerequisites are covered in the [Create a release](/cfg-mgmt/create
 
 ## Define the file rules
 
-File rules are defined as YAML files in your Git repository. Below is an example rule
-that uploads the `.log` files directly inside the `/var/log/robot` directory (not its
-subdirectories) to the `my-uploads-bucket` bucket, and then deletes each local copy a
-week after its upload is confirmed.
+File rules are defined as YAML files in your Git repository.
+
+The example rule below uploads the `.log` files directly inside the `/var/log/robot`
+directory (not its subdirectories) to the `my-uploads-bucket` bucket. It then deletes
+each local copy a week after its upload is confirmed.
 
 ```yaml robot-logs.yaml
 name: Robot Logs
@@ -50,7 +51,7 @@ Both `upload` and `retention` are optional and independent. A rule with only `re
 name: Scratch Cleanup
 
 source:
-  glob: /var/tmp/robot/*.bin
+  glob: /var/lib/robot/scratch/*.bin
 
 retention:
   ttl_secs: 3600
@@ -61,11 +62,11 @@ For a complete specification of available fields and settings, see the [rule def
 
 ## Bundle related files
 
-For rules that upload files, you can [bundle](/data-uploads/concepts/upload-bundles) related files together under one logical unit.
+For rules that upload files, you can bundle related files together under one logical unit.
 
 Bundles are identified by a file rule's [captures](/data-uploads/concepts/file-rules/rule-definition#glob-captures) and are only shared within a given device: uploads from different devices are never bundled together.
 
-To illustrate bundling, consider the following rule which specifies the `{recording}` capture in `source.glob` and uses it in `upload.bundle` to bundle together all files from a single recording.
+To illustrate bundling, consider the following rule which specifies the `{recording}` capture in `source.glob` and uses it in [`upload.bundle`](/data-uploads/concepts/file-rules/rule-definition#param-bundle) to bundle together all files from a single recording.
 
 <RecordingsBundle />
 
@@ -96,3 +97,13 @@ miru release create `
 </CodeGroup>
 
 See the [CLI reference](/references/cli/release-create) for the full flag list.
+
+If a rule's `collection_slug` doesn't match an existing
+[upload collection](/data-uploads/concepts/upload-collections), the CLI creates one.
+
+To check the result, [view the release's file rules](/data-uploads/concepts/file-rules/overview#view-a-file-rule)
+in the dashboard.
+
+<Frame>
+  ![File Rules on a release's Overview tab](https://assets.mirurobotics.com/docs/images/file-rules/release-file-rules.png)
+</Frame>

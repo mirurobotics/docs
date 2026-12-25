@@ -1,14 +1,19 @@
 If the provided git commit and schemas do not exist in Miru, they are created and attached to the new release. This is indicated by the `(new)` suffix in the output.
 
-```bash highlight={7,11-13} nocopy
+```bash highlight={7,16-18} nocopy
 $ miru release create \
   --version v1.0.0 \
-  --schemas ./cue/strict-schemas
+  --schemas ./linux/cue/strict-schemas
 
 ◐ Creating release v1.0.0
 
   ✓ Pushed git commit (new)
     1c7f7a8 · mirurobotics/getting-started
+
+  ◐ Checking config types
+    ✓ Created config type Communication (slug: communication)
+    ✓ Created config type Mobility (slug: mobility)
+    ✓ Created config type Planning (slug: planning)
 
   ◐ Pushing schemas
     ✓ Mobility · SCH-D5nFP (new)

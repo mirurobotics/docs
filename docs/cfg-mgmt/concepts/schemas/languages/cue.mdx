@@ -53,7 +53,8 @@ error_handling: {
 Although many of CUE's capabilities are omitted in this example, you'll find some of the most commonly used features, including:
 
 - type specification - `number`, `string`, `bool`, etc.
-- numeric constraints- `>=`, `<=`, `==`, `!=`, `=~`, `!~`, etc.
+- numeric constraints - `>=`, `<=`, `>`, `<`, `!=`
+- regular expression constraints - `=~`, `!~`
 - default values - `| *value`
 - enumerations - `| "value1" | "value2" | "value3"`
 - intersection of constraints - `&`
@@ -62,18 +63,18 @@ As you can see, CUE inlines constraints directly with type definitions, making s
 
 ## CUE version
 
-Miru fully supports CUE and stays up to date with the latest CUE features and syntax. Currently, Miru uses CUE API [`v0.14.2`](https://github.com/cue-lang/cue/releases/tag/v0.14.2).
+Miru fully supports CUE and stays up to date with the latest CUE features and syntax. Currently, Miru uses CUE API [`v0.17.1`](https://github.com/cue-lang/cue/releases/tag/v0.17.1).
 
 ## File formats
 
 Unlike JSON Schema, CUE can only be written in the CUE file format and must have the `.cue` extension:
 
-- **CUE** (`.cue`)
+- CUE (`.cue`)
 
 Similar to JSON Schema, CUE schemas can validate config instances in formats other than CUE. The following formats are supported:
 
-- **JSON** (`.json`)
-- **YAML** (`.yaml`, `.yml`)
+- JSON (`.json`)
+- YAML (`.yaml`, `.yml`)
 
 <AgentYamlSupport />
 

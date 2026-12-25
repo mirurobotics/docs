@@ -4,7 +4,7 @@ title: "Pagination"
 
 import { PlatformApiLink } from '/snippets/components/platform-api-link.jsx';
 
-API resources support bulk fetching through list endpoints. For example, you can <PlatformApiLink endpoint="config-instances/list"><strong>list config instances</strong></PlatformApiLink> in a workspace. At a minimum, all list endpoints accept the **`limit`** and **`offset`** query parameters.
+API resources support bulk fetching through list endpoints. For example, you can <PlatformApiLink endpoint="config-instances/list">list config instances</PlatformApiLink> in a workspace. At a minimum, all list endpoints accept the `limit` and `offset` query parameters.
 
 The Miru API paginates results to efficiently manage large datasets, returning a subset of items along with metadata to help you retrieve additional pages.
 
@@ -12,19 +12,15 @@ Currently, the Miru API uses [offset-based pagination](https://www.merge.dev/blo
 
 ## Query parameters
 
-All list endpoints optionally accept the **`limit`** and **`offset`** query parameters.
+All list endpoints optionally accept the `limit` and `offset` query parameters.
 
 ### Limit
 
-`limit` specifies the maximum number of items that can be returned in a single request.
-
-**The default is 10 while the maximum is 100.**
+`limit` specifies the maximum number of items that can be returned in a single request. The default is 10, and the maximum is 100.
 
 ### Offset
 
-`offset` specifies the starting position of the current page.
-
-**The default is 0.**
+`offset` specifies the starting position of the current page. The default is 0.
 
 ### Example
 
@@ -73,9 +69,9 @@ Every list response follows the same structure.
 
 **Total Count**
 
-`total_count` is the total number of items matching the query. By default, the total count is not computed and is omitted from the response to avoid the performance cost of counting all items.
+`total_count` is the total number of items matching the query. By default, it is not computed and is omitted from the response, because counting all items can incur significant performance costs.
 
-To get the total count, you must explicitly request it using the `expand=total_count` parameter. While useful, the total count is typically not needed and can incur significant performance costs, so please use it judiciously. See the `total_count` [expansion](/developers/platform-api/query-params/expansions#total-count) documentation for more information about retrieving the total count.
+To get the total count, request it with the `expand=total_count` parameter. The total count is typically not needed, so request it only when the cost is worth it. See the `total_count` [expansion](/developers/platform-api/query-params/expansions#total-count) documentation for more information about retrieving the total count.
 
 ### Limit
 
@@ -142,6 +138,6 @@ The response will look similar to the following:
 }
 ```
 
-If `has_more` is `false`, there are no more items after the current page. If `has_more` is `true`, more items exist beyond the current page. The subsequent pagination request uses the same `limit` , but the `offset` is increased by the `limit`: `offset = offset + limit`.
+Here `has_more` is `true`, so more items exist beyond the current page. The next request uses the same `limit`, but the `offset` is increased by the `limit`: `offset = offset + limit`. This gives us an offset of 10 and a limit of 10.
 
-This gives us an offset of 10 and a limit of 10. Repeat this process until `has_more` is `false`. The following request would use an offset of 20 and a limit of 10, then 30 and 10, and so on.
+The following request would use an offset of 20 and a limit of 10, then 30 and 10, and so on. Repeat this process until `has_more` is `false`, which means there are no more items after the current page.

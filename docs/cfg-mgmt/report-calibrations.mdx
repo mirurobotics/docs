@@ -12,7 +12,7 @@ This guide details how to report [calibrations](/cfg-mgmt/concepts/calibrations)
 
 <CalibrationDef />
 
-Miru allows on-device applications to report calibrations using the <DeviceApiLink endpoint="calibrations/create">create calibration</DeviceApiLink> endpoint in the Device API.
+Miru allows on-device applications to report calibrations through the Device API.
 
 When a calibration is reported, the agent saves it on the device and immediately returns a `200` response, regardless of whether the device is online or offline. Once a device is online, the agent uploads the calibration to Miru.
 
@@ -20,19 +20,21 @@ When a calibration is reported, the agent saves it on the device and immediately
 
 To follow this guide, you must have a device installed with a Miru Agent [v0.12.0](/changelog/agent#v0-12-0) or later.
 
-To provision a device, see the [Provision a device](/provision-devices) guide.
+To provision a device, see the [Provision a device](/provision-devices/overview) guide.
 
 ## Components
 
 <ComponentDef />
 
-A calibration names its [component](/cfg-mgmt/concepts/components) with a [slug](/cfg-mgmt/concepts/components#param-slug), such as `kuka-arm`, `realsense-d435`, or `robotiq-2f-85`.
+A calibration names its component with a [slug](/cfg-mgmt/concepts/components#param-slug), such as `kuka-arm`, `realsense-d435`, or `robotiq-2f-85`.
 
 When a calibration is reported, Miru checks if its component exists and creates it if it doesn't.
 
 ### Multiple units and parts
 
-A device often has several units of the same hardware, such as two arms, or calibrates parts of one unit separately, such as a camera's intrinsics and extrinsics. Give each its own component slug, such as `arm-left`, `arm-right`, or `realsense-d435-intrinsics`, and Miru keeps a separate [history](/cfg-mgmt/concepts/calibrations#history) for each.
+A device often has several units of the same hardware, such as two arms, or calibrates parts of one unit separately, such as a camera's intrinsics and extrinsics.
+
+Give each unit or part its own component slug, such as `arm-left`, `arm-right`, or `realsense-d435-intrinsics`. Miru then keeps a separate [history](/cfg-mgmt/concepts/calibrations#history) for each.
 
 ## Send a calibration
 
@@ -45,7 +47,7 @@ The following parameters are required.
 ### Required parameters
 
 <ParamField body="component" type="string" required>
-  The [slug](/cfg-mgmt/concepts/components#param-slug) of the calibrated component.
+  The slug of the calibrated component.
 
   Example: `kuka-arm`
 </ParamField>
@@ -73,7 +75,7 @@ In addition to the required parameters, you can also set the following optional 
 </ParamField>
 
 <ParamField body="reported_by" type="string">
-  The person who reported the calibration. Free text, at most 255 characters. Requires Miru Agent [v0.12.3](/changelog/agent#v0-12-3) or later.
+  The person who reported the calibration. Free text, at most 255 characters. Requires Miru Agent v0.12.3 or later.
 
   Example: `Jane Doe`
 </ParamField>
@@ -89,10 +91,18 @@ The agent saves the calibration on the device, then responds with `200 OK`, a ne
 }
 ```
 
-The agent responds the same way while the device is offline, and uploads the calibration once Miru is reachable. Miru records each report ID once, so the agent's own upload retries never record a calibration twice. Each request gets a new report ID, though, so don't resend one that got a `200`.
+The agent responds the same way while the device is offline, and uploads the calibration once Miru is reachable.
 
-The agent holds up to 1,000 calibrations that haven't uploaded yet. When it's holding 1,000, it saves nothing and responds with `507 Insufficient Storage` and the error code `calibration_buffer_full`. Retry once the device is back online and the agent has uploaded some of them. A calibration that still hasn't uploaded 90 days after its `reported_at` is dropped.
+Miru records each report ID once, so the agent's own upload retries never record a calibration twice. Each request gets a new report ID, though, so don't resend one that got a `200`.
+
+The agent holds up to 1,000 calibrations that haven't uploaded yet. When it's holding 1,000, it saves nothing and responds with `507 Insufficient Storage` and the error code `calibration_buffer_full`. Retry once the device is back online and the agent has uploaded some of them.
+
+A calibration that still hasn't uploaded 90 days after its `reported_at` is dropped.
 
 ## View calibrations
 
-To view a device's calibrations, open the device and navigate to the **Calibrations** page on the left.
+To check that a calibration arrived, open the device in the dashboard and select the **Calibrations** tab. See [view calibrations](/cfg-mgmt/concepts/calibrations#view-calibrations).
+
+<Frame>
+  ![A Newly Reported Calibration](https://assets.mirurobotics.com/docs/images/calibrations/newly-reported.png)
+</Frame>

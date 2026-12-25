@@ -5,21 +5,21 @@
       $ miru whoami
 
       Authenticated as Benjamin
-        Type         User
-        User Type    Admin
-        Auth Source  Token stored by miru login
-        Workspace    Acme Robotics
+      Type         User
+      User Type    Admin
+      Auth Source  Token stored by miru login
+      Workspace    Acme Robotics
       ```
 
       ```bash Member highlight={5-6} nocopy
       $ miru whoami
 
       Authenticated as Benjamin
-        Type         User
-        User Type    Member
-        Roles        Publisher, Operator
-        Auth Source  Token stored by miru login
-        Workspace    Acme Robotics
+      Type         User
+      User Type    Member
+      Roles        Publisher, Operator
+      Auth Source  Token stored by miru login
+      Workspace    Acme Robotics
       ```
     </CodeGroup>
   </Tab>
@@ -28,11 +28,13 @@
     ```bash nocopy
     $ miru whoami
 
+    Using API key from MIRU_API_KEY environment variable
+
     Authenticated as ci-publish-key
-      Type         API Key
-      Scopes       releases:write, config_schemas:write, 
-      Auth Source  MIRU_API_KEY environment variable
-      Workspace    Acme Robotics
+    Type         API Key
+    Scopes       releases:write, config_schemas:write
+    Auth Source  MIRU_API_KEY environment variable
+    Workspace    Acme Robotics
     ```
   </Tab>
 </Tabs>

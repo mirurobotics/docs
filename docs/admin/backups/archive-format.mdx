@@ -8,28 +8,28 @@ Platform API reference to see the contents of each resource.
 
 ## Bucket location
 
-Archives are written to your bucket under the backup prefix specified during [set up](/admin/backups/set-up). The default bucket prefix is `miru-backups/`.
+Archives are written to your bucket in the folder chosen during [set up](/admin/backups/set-up). The default folder is `miru-backups`.
 
 <Tree>
   <Tree.Folder name="<your-bucket>" defaultOpen>
     <Tree.Folder name="miru-backups" defaultOpen>
-      <Tree.File name="miru-backup-20261101T030000Z.zip" />
-      <Tree.File name="miru-backup-20261102T030000Z.zip" />
+      <Tree.File name="miru-backup-20261101T030012.519Z.zip" />
+      <Tree.File name="miru-backup-20261102T030014.284Z.zip" />
       <Tree.File name="..." />
     </Tree.Folder>
     <Tree.Folder name="<sibling-folder>" />
   </Tree.Folder>
 </Tree>
 
-Each archive is named `miru-backup-<timestamp>.zip`, where the timestamp is when the backup was taken. 
+Each archive is named `miru-backup-<timestamp>.zip`, where the timestamp is when the backup was taken, in UTC with milliseconds.
 
 
 ## Archive contents
 
-Every archive contains the entire state of the workspace at the time the backup was taken. Unzipping an archive reveals a directory with the following contents:
+Every archive contains the workspace's [Platform API resources](/admin/backups/overview#included-resources) as they were when the backup was taken. Unzipping an archive reveals a directory with the following contents:
 
 <Tree>
-  <Tree.Folder name="miru-backup-20261102T030000Z.zip" defaultOpen>
+  <Tree.Folder name="miru-backup-20261102T030014.284Z.zip" defaultOpen>
     <Tree.File name="README.md" />
     <Tree.File name="manifest.json" />
     <Tree.Folder name="resources" defaultOpen>
@@ -66,10 +66,9 @@ Every archive contains the entire state of the workspace at the time the backup 
 
 - `README.md` lists the resource types in the archive, explains how to read it and links
   back to these docs.
-- `manifest.json` describes the archive. See [manifest](#manifest).
-- `resources/` holds one file per resource type. See [resources](#resources).
-- `contents/` holds the stored content of each config instance and calibration. See
-  [contents](#contents).
+- `manifest.json` describes the archive.
+- `resources/` holds one file per resource type.
+- `contents/` holds the stored content of each config instance and calibration.
 
 Every resource type is guaranteed to have a file. An empty file means the workspace had
 no resources of that type.
@@ -84,7 +83,7 @@ The manifest is a JSON file that describes the archive.
   "format_version": "0.1",
   "platform_api_version": "2026-11-16.lassen",
   "workspace_id": "wsp_123",
-  "timestamp": "2026-11-02T03:00:00Z",
+  "timestamp": "2026-11-02T03:00:14.284917Z",
   "resource_counts": {
     "api_keys": 3,
     "calibrations": 64,
@@ -97,7 +96,7 @@ The manifest is a JSON file that describes the archive.
 ```
 
 <ParamField path="format_version" type="string">
-  The version of the archive format, as `major.minor`. See [versioning](#versioning).
+  The version of the archive format, as `major.minor`. A new minor version only adds to the format.
 
   Example: `0.1`
 </ParamField>
@@ -118,7 +117,7 @@ The manifest is a JSON file that describes the archive.
 <ParamField path="timestamp" type="timestamp">
   The point in time the archive captures. Every resource is as it was at this moment.
 
-  Example: `2026-11-02T03:00:00Z`
+  Example: `2026-11-02T03:00:14.284917Z`
 </ParamField>
 
 <ParamField path="resource_counts" type="object">
@@ -150,7 +149,11 @@ Each file in `resources/` is a [JSON Lines](https://jsonlines.org) file containi
 Some resources include expansion data that the Platform API does not include by default. For example, `config_schemas.jsonl` includes the schema documents, since there is no dedicated schema documents endpoint in the Platform API.
 
 `config_schema_git_commits.jsonl` links each config schema to the git commits it was
-pushed from, with the schema's file paths in each commit. While config schema git commits are not returned as their own resource in the Platform API, they are given their own file in the archive because expanding the `config_schema_git_commits` expansion on config schemas returns only a singular page of results, which may loose data.
+pushed from, with the schema's file paths in each commit.
+
+The Platform API doesn't return config schema git commits as their own resource. They have
+their own file in the archive because expanding `config_schema_git_commits` on config
+schemas returns only a single page of results, which may lose data.
 
 Archived devices, releases, config types and upload collections are included in the archive. Deleted API
 keys are also included, as resources may have been created from an API key that has since been deleted.

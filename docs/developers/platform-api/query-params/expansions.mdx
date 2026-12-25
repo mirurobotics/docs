@@ -6,7 +6,9 @@ import { PlatformApiLink } from '/snippets/components/platform-api-link.jsx';
 
 The Miru API uses expansions to retrieve related objects in a single request rather than making multiple API calls. This simplifies code and minimizes the number of API calls.
 
-Response objects only include the core fields by default. Related objects (such as the device associated with a deployment) are included with their IDs, but not their complete object data. Using the `expand` query parameter, you can include related objects directly in the response.
+Response objects only include the core fields by default. Related objects (such as the device associated with a deployment) are included with their IDs, but not their complete object data.
+
+Using the `expand` query parameter, you can include related objects directly in the response.
 
 Expansions are powerful but add latency. As such, they should be used strategically to balance performance with the data needed in an individual request.
 
@@ -28,7 +30,15 @@ For example, a <PlatformApiLink endpoint="deployments/get">deployment</PlatformA
   "device_id": "dvc_123",
   "release_id": "rls_123",
   "created_at": "2024-01-01T00:00:00Z",
-  "updated_at": "2024-01-01T00:00:00Z"
+  "updated_at": "2024-01-01T00:00:00Z",
+  "parent_id": null,
+  "staged_at": "2024-01-01T00:00:00Z",
+  "queued_at": null,
+  "deployed_at": null,
+  "archived_at": null,
+  "created_by_id": "usr_123",
+  "staged_by_id": "usr_123",
+  "queued_by_id": null
 }
 ```
 
@@ -36,46 +46,38 @@ The `device`, `release`, and `config_instances` objects are not included in the 
 
 To retrieve the device for a given deployment, you could make two separate requests:
 
-- First, fetch the <PlatformApiLink endpoint="deployments/get"><strong>deployment</strong></PlatformApiLink> using its ID (assuming you already know it).
-- Then, having obtained the **`device_id`** from the deployment response, fetch the <PlatformApiLink endpoint="devices/get"><strong>device</strong></PlatformApiLink> using the device ID.
+- First, fetch the deployment using its ID (assuming you already know it).
+- Then, having obtained the `device_id` from the deployment response, fetch the <PlatformApiLink endpoint="devices/get">device</PlatformApiLink> using the device ID.
 
 This is workable but adds both latency and complexity to your code. A better approach is to use the `expand` parameter to include the `device` object directly in the deployment response, avoiding a second request.
 
-The following request expands the **`device`** field using **`expand=device`**
+The following request expands the `device` field using `expand=device`
 
 <CodeGroup>
 
 ```bash Request highlight={2} wrap
 curl --request GET \
-  --url https://api.mirurobotics.com/beta/deployments/dpl_123?expand=device \
+  --url 'https://api.mirurobotics.com/beta/deployments/dpl_123?expand=device' \
   --header 'X-API-Key: <api-key>' \
   --header 'Miru-Version: 2026-11-16.lassen'
 ```
 
 
-```json Response highlight={13-23} wrap nocopy
+```json Response highlight={8-15} wrap nocopy
 {
   "object": "deployment",
   "id": "dpl_123",
-  "description": "Deployment for the motion control config instance",
-  "status": "staged",
-  "activity_status": "staged",
-  "error_status": "none",
-  "target_status": "staged",
+  ...
   "device_id": "dvc_123",
   "release_id": "rls_123",
-  "created_at": "2024-01-01T00:00:00Z",
-  "updated_at": "2024-01-01T00:00:00Z",
+  ...
   "device": {
     "object": "device",
     "id": "dvc_123",
     "name": "My Device",
     "status": "online",
     "agent_version": "v1.0.0",
-    "last_connected_at": "2021-01-01T00:00:00Z",
-    "last_disconnected_at": null,
-    "created_at": "2021-01-01T00:00:00Z",
-    "updated_at": "2021-01-01T00:00:00Z"
+    ...
   }
 }
 ```
@@ -88,51 +90,42 @@ To see a complete list of expandable fields for an object, look for the `expand`
 
 ## Multiple expansions
 
-You can expand multiple fields by passing in multiple **`expand`** parameters separated by **`&`** .
+You can expand multiple fields by passing in multiple `expand` parameters separated by `&`.
 
-The following request expands both the **`device`** and **`release`** fields of the deployment using **`expand=device&expand=release`**.
+The following request expands both the `device` and `release` fields of the deployment using `expand=device&expand=release`.
 
 <CodeGroup>
 
 ```bash Request highlight={2} wrap
 curl --request GET \
-  --url https://api.mirurobotics.com/beta/deployments/dpl_123?expand=device&expand=release \
+  --url 'https://api.mirurobotics.com/beta/deployments/dpl_123?expand=device&expand=release' \
   --header 'X-API-Key: <api-key>' \
   --header 'Miru-Version: 2026-11-16.lassen'
 ```
 
 
-```json Response highlight={13-31} wrap nocopy
+```json Response highlight={8-22} wrap nocopy
 {
   "object": "deployment",
   "id": "dpl_123",
-  "description": "Deployment for the motion control config instance",
-  "status": "staged",
-  "activity_status": "staged",
-  "error_status": "none",
-  "target_status": "staged",
+  ...
   "device_id": "dvc_123",
   "release_id": "rls_123",
-  "created_at": "2024-01-01T00:00:00Z",
-  "updated_at": "2024-01-01T00:00:00Z",
+  ...
   "device": {
     "object": "device",
     "id": "dvc_123",
     "name": "My Device",
     "status": "online",
     "agent_version": "v1.0.0",
-    "last_connected_at": "2021-01-01T00:00:00Z",
-    "last_disconnected_at": null,
-    "created_at": "2021-01-01T00:00:00Z",
-    "updated_at": "2021-01-01T00:00:00Z"
+    ...
   },
   "release": {
     "object": "release",
     "id": "rls_123",
     "version": "v1.0.0",
     "git_commit_id": "git_commit_123",
-    "created_at": "2024-01-01T00:00:00Z",
-    "updated_at": "2024-01-01T00:00:00Z"
+    ...
   }
 }
 ```
@@ -143,52 +136,48 @@ curl --request GET \
 
 When expanding an object, it's often the case that the expanded object contains objects that can also be expanded. For example, deployments can expand their release, which in turn can expand its config schemas.
 
-To expand nested objects, use the dot (**`.`**) notation within the **`expand`** parameter.
+To expand nested objects, use the dot (`.`) notation within the `expand` parameter.
 
-The following request expands the **`config_schemas`** inside the **`release`** of the deployment using **`expand=release.config_schemas`**
+The following request expands the `config_schemas` inside the `release` of the deployment using `expand=release.config_schemas`
 
 <CodeGroup>
 
 ```bash Request highlight={2} wrap
 curl --request GET \
-  --url https://api.mirurobotics.com/beta/deployments/dpl_123?expand=release.config_schemas \
+  --url 'https://api.mirurobotics.com/beta/deployments/dpl_123?expand=release.config_schemas' \
   --header 'X-API-Key: <api-key>' \
   --header 'Miru-Version: 2026-11-16.lassen'
 ```
 
 
-```json Response highlight={20-33} wrap nocopy
+```json Response highlight={13-29} wrap nocopy
 {
   "object": "deployment",
   "id": "dpl_123",
-  "description": "Deployment for the motion control config instance",
-  "status": "staged",
-  "activity_status": "staged",
-  "error_status": "none",
-  "target_status": "staged",
+  ...
   "device_id": "dvc_123",
   "release_id": "rls_123",
-  "created_at": "2024-01-01T00:00:00Z",
-  "updated_at": "2024-01-01T00:00:00Z",
+  ...
   "release": {
     "object": "release",
     "id": "rls_123",
     "version": "v1.0.0",
-    "git_commit_id": "git_commit_123",
-    "created_at": "2024-01-01T00:00:00Z",
-    "updated_at": "2024-01-01T00:00:00Z",
+    ...
     "config_schemas": [
       {
         "object": "config_schema",
         "id": "cfg_sch_123",
-        "digest": "sha256:1234567890",
         "config_type_name": "Motion Control",
-        "instance_filepath": "/srv/miru/configs/v1/motion-control.json",
-        "created_at": "2021-01-01T00:00:00Z",
-        "updated_at": "2021-01-01T00:00:00Z",
-        "config_type_id": "cfg_typ_123",
-        "language": "jsonschema",
-        "format": "json"
+        "instance_slots": [
+          {
+            "key": "default",
+            "name": "Default",
+            "filepath": "/srv/miru/configs/v1/motion-control.json",
+            "required": true
+          }
+        ],
+        "instance_format": "json",
+        ...
       }
     ]
   }
@@ -235,7 +224,7 @@ To expand the `device` field for every deployment in a list response, use `expan
 
 Unlike other APIs you may encounter, you don't need to prefix the field with `data.` (e.g., `expand=data.device`). Miru automatically applies the expansion to each item in the list, not the list itself.
 
-The following request expands the **`device`** field for every deployment in the list using **`expand=device`**
+The following request expands the `device` field for every deployment in the list using `expand=device`
 
 <CodeGroup>
 
@@ -287,9 +276,9 @@ curl --request GET \
 
 The `total_count` field in a list response represents the total number of items matching the query. Because Miru [paginates](/developers/platform-api/query-params/pagination) list responses, this number is often greater than the number of items returned per page.
 
-If a list query matches 100 items but the **`limit`** parameter is set to 10, the list response would contain only 10 items despite the total count being 100.
+If a list query matches 100 items but the `limit` parameter is set to 10, the list response would contain only 10 items despite the total count being 100.
 
-By default, Miru does **not** compute `total_count` to avoid performance overhead. Instead, the field is omitted from the response unless explicitly expanded.
+By default, Miru does not compute `total_count` to avoid performance overhead. Instead, the field is omitted from the response unless explicitly expanded.
 
 To include the actual total count in the response, add `expand=total_count` to the request:
 

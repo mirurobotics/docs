@@ -3,8 +3,12 @@ title: "Calibrations"
 ---
 
 import { ImmutableBadge, MutableBadge, NullableBadge } from '/snippets/components/field-badges.jsx';
+import { Framed } from '/snippets/components/framed.jsx';
 import { PlatformApiBadge, PlatformUnsupportedBadge } from '/snippets/components/platform-api-link.jsx';
+import { AdminBadge } from '/snippets/components/role-badges.jsx';
 import CalibrationDef from '/snippets/definitions/calibration.mdx';
+
+<Framed background="https://assets.mirurobotics.com/docs/images/devices/background.jpeg" image="https://assets.mirurobotics.com/docs/images/calibrations/header:page.png" borderWidth="24px" innerRadius="8px" />
 
 <CalibrationDef />
 
@@ -21,7 +25,7 @@ Calibrations flow one way, from the device to Miru. Editing calibrations is not 
 <ParamField path="component" type="Component">
   <ImmutableBadge />
 
-  The [component](/cfg-mgmt/concepts/components) that was calibrated.
+  The component that was calibrated.
 
   Examples: `kuka-arm`, `realsense-d435`, `arm-left`
 </ParamField>
@@ -40,6 +44,12 @@ Calibrations flow one way, from the device to Miru. Editing calibrations is not 
   The person who reported the calibration, exactly as the device named them. At most 255 characters.
 
   Example: `Jane Doe`
+</ParamField>
+
+<ParamField path="deployment" type="Deployment">
+  <ImmutableBadge /> {' '} <NullableBadge />
+
+  The [deployment](/concepts/deployments/overview) the device was running when the calibration was reported, or `null` if it had none.
 </ParamField>
 
 <ParamField path="format" type="enum">
@@ -71,12 +81,20 @@ Calibrations flow one way, from the device to Miru. Editing calibrations is not 
 <ParamField path="invalidated at" type="datetime">
   <MutableBadge /> {' '} <NullableBadge />
 
-  When the device marked the calibration [invalid](/cfg-mgmt/invalidate-calibrations), or `null` if it's valid. Once set, it never changes.
+  When the device marked the calibration invalid, or `null` if it's valid. Once set, it never changes.
+</ParamField>
+
+<ParamField path="invalidation reason" type="string">
+  <MutableBadge /> {' '} <NullableBadge />
+
+  Why the device marked the calibration invalid, or `null` if it's valid. At most 512 characters.
+
+  Example: `Joint 3 encoder replaced`
 </ParamField>
 
 ## History
 
-Calibrations are append-only. Every report adds a new calibration, even if its content matches an earlier one, and calibrations are never deleted. A device can mark its current calibration [invalid](#invalidate-a-calibration), but can't otherwise change it.
+Calibrations are append-only. Every report adds a new calibration, even if its content matches an earlier one, and calibrations are never deleted. A device can mark its current calibration invalid, but can't otherwise change it.
 
 A device keeps a separate history for each component it reports. The most recently reported calibration in a history is that component's current calibration.
 
@@ -96,5 +114,32 @@ Calibrations can only be invalidated on-device using the Miru Agent. Visit the [
 
 <PlatformApiBadge endpoint="calibrations/list" />
 
-To view a device's calibrations, open the device and navigate to the **Calibrations** page on the left.
+Open a device from the [Devices page](https://app.mirurobotics.com/devices) and select the **Calibrations** tab. It lists the device's components and whether each one's current calibration is valid.
 
+By default, the tab lists only components the device has reported. To list the components it should have, [choose a hardware manifest](/cfg-mgmt/concepts/hardware-manifests#choose-a-devices-manifest).
+
+Click a component to see its current calibration. To see an earlier one, select it under **History**.
+
+If a calibration is invalid, hover over **Invalid** to see why.
+
+<Frame>
+  ![Invalid Calibration](https://assets.mirurobotics.com/docs/images/calibrations/invalid.png)
+</Frame>
+
+### Compare with the previous calibration
+
+**Show changes** highlights what changed since the component's previous calibration.
+
+<Frame>
+  ![Changes From the Previous Calibration](https://assets.mirurobotics.com/docs/images/calibrations/changes.png)
+</Frame>
+
+### Link a reporter to a member  <AdminBadge />
+
+Devices report **Reported by** as plain text. To show a workspace member instead, click the **Link to a member** button next to the name and select the member.
+
+<Frame>
+  ![Link a Reporter to a Member](https://assets.mirurobotics.com/docs/images/calibrations/link-reporter.png)
+</Frame>
+
+The link applies to every calibration reported under that name.

@@ -29,9 +29,9 @@ steps:
   - uses: actions/checkout@v6
 
   - name: Setup Miru CLI
-    uses: mirurobotics/setup-cli@v0.2
+    uses: mirurobotics/setup-cli@v0.3.0
     with:
-      version: 'v0.10.1'
+      version: 'v0.12.6'
 
   - name: Run your CI task here
     env:
@@ -51,32 +51,32 @@ To pin to a specific version, use the `version` input with the exact CLI version
 steps:
   - uses: actions/checkout@v6
 
-  - name: Setup Miru CLI (v0.10.1)
-    uses: mirurobotics/setup-cli@v0.2
+  - name: Setup Miru CLI (v0.12.6)
+    uses: mirurobotics/setup-cli@v0.3.0
     with:
-      version: 'v0.10.1'
+      version: 'v0.12.6'
 ```
 
 ### Pin a minor version
 
-Pinning to a minor version installs the latest release within that minor version range (e.g., `v0.10` installs the latest `v0.10.x`). This automatically picks up backwards-compatible bug fixes, but may introduce unexpected changes.
+Pinning to a minor version installs the newest release in that range that your version of the action knows about, which can be older than the latest CLI. To pick up newer CLI releases, update the action or pin an exact version.
 
 ```yaml highlight={7}
 steps:
   - uses: actions/checkout@v6
 
-  - name: Setup Miru CLI (latest v0.10.x)
-    uses: mirurobotics/setup-cli@v0.2
+  - name: Setup Miru CLI (v0.12.x)
+    uses: mirurobotics/setup-cli@v0.3.0
     with:
-      version: 'v0.10'
+      version: 'v0.12'
 ```
 
 ## Inputs
 
 <ParamField path="version" type="string">
-  Miru version of the CLI to install. Supports exact (`v0.10.1`) and minor (`v0.10`) versions. We recommend pinning to an exact version for a stable, predictable environment.
+  Miru version of the CLI to install. Supports exact (`v0.12.6`) and minor (`v0.12`) versions. We recommend pinning to an exact version for a stable, predictable environment.
   
-  Omit or use `latest` for the most recent release. However, this is not recommended as it may introduce breaking changes.
+  Omit or use `latest` for the newest release that your version of the action knows about. However, this is not recommended, as updating the action may introduce breaking changes.
 </ParamField>
 
 ## Outputs
@@ -99,11 +99,11 @@ This action supports the following runner environments:
 
 ### Create a release
 
-The following GitHub Actions workflow creates a release when a tag is pushed to the repository. 
+The following GitHub Actions workflow creates a release when a tag is pushed to the repository. If the release already exists, the workflow succeeds without creating it, so you can safely run it again. An existing release isn't updated, so push a new version tag to release changed schemas.
 
 To use the workflow, place it in the `.github/workflows` directory of your repository (e.g., `.github/workflows/create-miru-release.yml`).
 
-```yaml .github/workflows/create-miru-release.yml highlight={23-25}
+```yaml .github/workflows/create-miru-release.yml highlight={24-31}
 name: Create Miru Release
 
 on:
@@ -118,25 +118,39 @@ jobs:
       - uses: actions/checkout@v6
 
       - name: Setup Miru CLI
-        uses: mirurobotics/setup-cli@v0.2
+        uses: mirurobotics/setup-cli@v0.3.0
         with:
-          version: 'v0.10.1'
+          version: 'v0.12.6'
 
-      - name: Create the release
+      - name: Create the release if it doesn't exist
         env:
           MIRU_API_KEY: ${{ secrets.MIRU_API_KEY }}
+          VERSION: ${{ github.ref_name }}
         run: |
-          miru release create \
-            --version "${{ github.ref_name }}" \
-            --schemas ./schemas
+          status=0
+          miru release get "$VERSION" --quiet || status=$?
+
+          case "$status" in
+            0) echo "$VERSION already exists" ;;
+            3) miru release create --version "$VERSION" --schemas ./schemas ;;
+            *) exit "$status" ;;
+          esac
 ```
 
-**CLI command**
+Once the workflow finishes, open the release from the dashboard's **Releases** page to see the API key that created it, its commit, and its schemas.
 
-The `--version` flag is used to specify the release's `version`, which is the tag pushed to the repository in this example. The `--schemas` flag is used to specify the directory containing the schemas to include in the release. 
+<Frame>
+  ![Release created by a GitHub Actions workflow](https://assets.mirurobotics.com/docs/images/developers/ci/gh-actions-release.png)
+</Frame>
 
-For a comprehensive guide on creating releases, visit the [define releases](/cfg-mgmt/create-a-release) documentation. For a concise reference of the CLI command, visit the [CLI Reference](/references/cli/release-create).
+**CLI commands**
+
+The [`miru release get`](/references/cli/release-get) command looks the release up first. It exits with `3` only when the release does not exist. Any other failure, such as an invalid API key, exits with `1` and fails the step instead of creating a release.
+
+The [`miru release create`](/references/cli/release-create) command then creates the missing release. Its `--version` flag is used to specify the release's `version`, which is the tag pushed to the repository in this example. The `--schemas` flag is used to specify the directory containing the schemas to include in the release. To include [file rules](/data-uploads/define-file-rules), add the `--file-rules` flag with the directory that contains them.
+
+For a comprehensive guide on creating releases, visit the [define releases](/cfg-mgmt/create-a-release) documentation.
 
 **API key scopes**
 
-The API key scopes required to create a release are listed in the create release command's [API key scopes](/references/cli/release-create#api-key-scopes) section.
+The API key scopes required to create a release are listed in the create release command's [API key scopes](/references/cli/release-create#api-key-scopes) section. They also cover the lookup.

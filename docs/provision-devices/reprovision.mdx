@@ -8,9 +8,10 @@ import Reprovision from '/snippets/devices/provision/reprovision-dialog.mdx';
 
 <Framed 
   background="https://assets.mirurobotics.com/docs/images/devices/background.jpeg" 
-  image="https://assets.mirurobotics.com/docs/images/devices/provisioning/header:reprovision-dialog-v2.png" 
+  image="https://assets.mirurobotics.com/docs/images/devices/provisioning/header:reprovision-dialog.v3.png" 
   innerRadius="12px"
   outerRadius="16px"
+  borderWidth="28px"
 />
 
 Reprovisioning a device is the process of reassociating a physical machine with a Miru device. This can be the same physical machine that the Miru device was initially provisioned on, or a different physical machine.
@@ -22,6 +23,8 @@ Reprovisioning a Miru device does the following:
 3. Redeploys the device's current deployment.
 
 If you reprovision a Miru device on a different physical machine, the old machine's authentication session is immediately invalidated and no longer connected to your workspace.
+
+Any [calibrations](/cfg-mgmt/concepts/calibrations) still waiting to upload from the machine you run the command on are deleted. Before Miru Agent [v0.12.4](/changelog/agent#v0-12-4), they can upload to the reprovisioned device instead.
 
 Reprovisioning fully maintains the device's deployment history in Miru. After reprovisioning, the device's deployment history picks up where it left off before reprovisioning occurred.
 
@@ -43,10 +46,10 @@ Reprovisioning a device is only supported via the Miru dashboard. Support for pr
   is disabled; [upgrade the agent](/developers/agent/install#upgrade) first.
 </Note>
 
-To reprovision a device, click the ellipsis (...) next to the device you want to reprovision, then select **Reprovision**.
+To reprovision a device, click the ellipsis (...) next to the device you want to reprovision, then select Reprovision.
 
 <Frame>
-  ![Reprovision device dropdown](https://assets.mirurobotics.com/docs/images/devices/ellipses-dropdown.png)
+  ![Reprovision in the device menu](https://assets.mirurobotics.com/docs/images/devices/reprovision-menu.png)
 </Frame>
 
 ### Install the `miru-agent` package
@@ -55,6 +58,6 @@ If the machine doesn't have the `miru-agent` package installed (for example, a n
 
 ### Reprovision the device
 
-Once the `miru-agent` package is installed, run the reprovisioning command from the dialog. If you closed the dialog, select **Reprovision** from the device's ellipsis menu again.
+Once the `miru-agent` package is installed, run the reprovisioning command from the dialog. If you closed the dialog, select Reprovision from the device's ellipsis menu again.
 
 <Reprovision />

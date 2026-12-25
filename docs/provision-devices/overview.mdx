@@ -4,7 +4,7 @@ title: "Overview"
 
 import { Framed } from '/snippets/components/framed.jsx';
 
-<Framed background="https://assets.mirurobotics.com/docs/images/devices/background.jpeg" image="https://assets.mirurobotics.com/docs/images/devices/header:create-panel.png" borderWidth={"36px 100px 0 0"} innerRadius={"0 8px 0 0"} />
+<Framed background="https://assets.mirurobotics.com/docs/images/devices/background.jpeg" image="https://assets.mirurobotics.com/docs/images/devices/provisioning/header:overview.png" borderWidth="28px" />
 
 Provisioning a device is the process of creating a device in Miru and registering a physical machine with the Miru control plane. Once provisioned, a device is ready to receive deployments.
 
@@ -16,17 +16,19 @@ There are four methods for provisioning a device:
 
 1. [Provisioning tokens](/provision-devices/provisioning-tokens) - a programmatic method for securely provisioning devices at scale; great for automated provisioning or integrating with existing infrastructure management tools and workflows.
 
-1. [Ansible](/provision-devices/ansible) - install the agent and provision a fleet with the official [Ansible collection](/provision-devices/ansible); great for teams that already manage devices with Ansible.
+1. [Ansible](/provision-devices/ansible) - install the agent and provision a fleet with the official Ansible collection; great for teams that already manage devices with Ansible.
 
 1. [Provisioning script](/provision-devices/provisioning-script) - the legacy method for programmatically provisioning devices; unsupported with Miru Agent [v0.9.0](/changelog/agent) or later.
 
 ## Miru Agent installation
 
-No matter which method you choose, the device requires the `miru-agent` package to be installed. The official [Ansible collection](/provision-devices/ansible) installs the agent as part of the provisioning process. For more information about installing the `miru-agent` package, visit the [agent installation](/developers/agent/install) documentation.
+No matter which method you choose, the device requires the `miru-agent` package to be installed. The official Ansible collection installs the agent as part of the provisioning process.
+
+For more information about installing the `miru-agent` package, visit the [agent installation](/developers/agent/install) documentation.
 
 If you're having trouble downloading the `miru-agent` package to your device, refer to the [poor connectivity](/developers/agent/install#poor-connectivity) documentation for a workaround.
 
-Once you've installed the `miru-agent` package, proceed with the provisioning process via the [dashboard](/provision-devices/dashboard) or [provisioning tokens](/provision-devices/provisioning-tokens). 
+Once you've installed the `miru-agent` package, proceed with the provisioning process via the dashboard or provisioning tokens.
 
 ## Reprovisioning
 

@@ -8,9 +8,15 @@ import { AdminBadge, OwnerBadge } from '/snippets/components/role-badges.jsx';
 import WorkspaceDef from '/snippets/definitions/workspace.mdx';
 import LeaveWorkspace from '/snippets/workspaces/leave.mdx';
 
-<Framed background="https://assets.mirurobotics.com/docs/images/workspaces/background.jpeg" image="https://assets.mirurobotics.com/docs/images/workspaces/header:page.png" borderWidth="24px 0 0 48px" innerRadius="8px 0 0 0" />
+<Framed background="https://assets.mirurobotics.com/docs/images/workspaces/background.jpeg" image="https://assets.mirurobotics.com/docs/images/workspaces/header:page.v2.png" borderWidth="28px" innerRadius="10px" />
 
 <WorkspaceDef />
+
+To open your [workspace](https://app.mirurobotics.com/settings/workspace) page, click the workspace's name in the top left corner of the application and select **Settings**.
+
+<Frame>
+  ![Workspace Menu](https://assets.mirurobotics.com/docs/images/workspaces/workspace-menu.png)
+</Frame>
 
 ## Properties
 
@@ -31,42 +37,38 @@ import LeaveWorkspace from '/snippets/workspaces/leave.mdx';
 
 ## Name  <AdminBadge />
 
-To update your workspace's name, navigate to the [workspace](https://app.mirurobotics.com/settings/workspace) page.
+To update your workspace's name, navigate to the workspace page.
 
 Edit the **Name** field and hit **Enter** on your keyboard.
 
 <Frame>
-  ![Workspace Name Field](https://assets.mirurobotics.com/docs/images/workspaces/name-field.png)
+  ![Workspace Name Field](https://assets.mirurobotics.com/docs/images/workspaces/name-field.v2.png)
 </Frame>
 
 ## Logo  <AdminBadge />
 
-To set your workspace logo, navigate to the [workspace](https://app.mirurobotics.com/settings/workspace) page.
-
-Click the current logo and select the image you want to use from the file system.
+To set your workspace logo, navigate to the workspace page, click the current logo, and select **Change logo**.
 
 <Frame>
-  ![Workspace Logo Field](https://assets.mirurobotics.com/docs/images/workspaces/logo-field.png)
+  ![Workspace Logo Menu](https://assets.mirurobotics.com/docs/images/workspaces/logo-menu.png)
 </Frame>
 
-A dialog will appear, allowing you to crop the image.
+Select an image of up to 5 MB from your file system. The recommended size is 512x512 pixels. Position the image, then click **Save**.
 
 <Frame>
-  ![Workspace Crop Logo Dialog](https://assets.mirurobotics.com/docs/images/workspaces/crop-logo-dialog.png)
+  ![Crop Logo Dialog](https://assets.mirurobotics.com/docs/images/workspaces/crop-logo-dialog.v2.png)
 </Frame>
-
-Crop the image to your desired size, then click **Save** to set your workspace logo.
 
 ## Transfer ownership  <OwnerBadge />
 
 To transfer ownership of your workspace to another member, navigate to the [members](https://app.mirurobotics.com/settings/members) page. Click the ellipses (...) of the member you want to transfer ownership to and hit **Transfer ownership**.
 
 <Frame>
-  ![Workspace Transfer Ownership Dropdown](https://assets.mirurobotics.com/docs/images/users/members/dropdown.png)
+  ![Transfer Ownership Menu Item](https://assets.mirurobotics.com/docs/images/users/members/transfer-ownership.png)
 </Frame>
 
 <Warning>
-  Transferring workspace ownership is a sensitive operation and cannot be undone. Please proceed with caution.
+  Transferring ownership makes you an admin. You can't undo it yourself, since only the new owner can transfer ownership back to you.
 </Warning>
 
 ## Leave your workspace

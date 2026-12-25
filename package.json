@@ -6,18 +6,25 @@
     "dev": "cd docs && mint dev",
     "lint": "./scripts/lint.sh && tstools lint",
     "validate": "cd docs && mint validate",
+    "test": "vitest run --coverage && tstools covgate",
     "test:lint": "./tests/test-lint.sh"
   },
   "devDependencies": {
+    "@testing-library/react": "16.3.3",
+    "@vitest/coverage-v8": "5.1.2",
     "cspell": "10.7.0",
     "eslint": "10.17.0",
     "eslint-plugin-mdx": "3.10.2",
     "eslint-plugin-react-hooks": "7.1.1",
     "eslint-plugin-simple-import-sort": "14.0.0",
+    "happy-dom": "21.0.4",
     "mint": "4.3.191",
-    "tstools": "github:mirurobotics/tstools#119ec8c538cc62b8aaae175102adc9644f8c4750",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tstools": "github:mirurobotics/tstools#54d7583e283158446c60a5b09a99f05a87789fbd",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.77.0"
+    "typescript-eslint": "8.77.0",
+    "vitest": "5.1.2"
   },
   "pnpm": {
     "overrides": {
