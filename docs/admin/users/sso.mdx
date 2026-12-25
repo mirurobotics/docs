@@ -63,7 +63,7 @@ To verify an email domain, click **Add domain** under **Domains** on the [Authen
 
 The Admin Portal opens. Enter your domain, then add the TXT record it shows to your domain's DNS. Verification finishes once the record is visible, which can take a while depending on your DNS provider. The domain then shows as **Verified**.
 
-Repeat for each email domain your team uses.
+To add another domain, click **Manage** under Domains and repeat these steps.
 
 ## Sign in with SSO
 
@@ -72,6 +72,8 @@ Members on a verified domain sign in from the [sign-in page](https://app.mirurob
 ### Just-in-time provisioning
 
 People on a verified domain don't need an invite. The first time they sign in through your IdP, they join your workspace as members with your **Default roles** (Viewer by default).
+
+People who left your workspace and haven't joined another one rejoin the same way the next time they sign in. They get the default roles, not the roles they had before. [Suspended members](#remove-access) can't rejoin this way.
 
 To change the default roles, navigate to the [Authentication page](https://app.mirurobotics.com/settings/authentication) and pick roles under **Default roles**. Anyone who joins via just-in-time provisioning then receives these roles. Existing members keep their roles.
 
@@ -112,10 +114,14 @@ To require SSO, navigate to the [Authentication page](https://app.mirurobotics.c
 
 To change your IdP settings, navigate to the [Authentication page](https://app.mirurobotics.com/settings/authentication) and click **Manage** next to your IdP. The Admin Portal opens.
 
+<Frame>
+  ![Manage Identity Provider](https://assets.mirurobotics.com/docs/images/users/sso/manage-button.png)
+</Frame>
+
 ### Renew a SAML certificate
 
-SAML certificates expire. Before yours does, the IT contact you entered during setup will receive email notifications about the expiry, with a link to renew it. To renew it yourself, click **Manage** next to your IdP and upload a new certificate in the Admin Portal. Do this before it expires: after that, sign-in through your IdP may fail, and people on your verified domains can't sign in another way.
+SAML certificates expire. Before yours does, the IT contact you entered during setup will receive email notifications about the expiry, with a link to renew it. To renew it yourself, click Manage next to your IdP and upload a new certificate in the Admin Portal. Do this before it expires: after that, sign-in through your IdP may fail, and people on your verified domains can't sign in another way.
 
 ### Remove access
 
-Removing someone from the Miru app in your IdP stops them from signing in again. To end their access right away, also [suspend them](/admin/users/manage#suspend-a-member) in Miru. Suspended members can't rejoin by signing in through your IdP; to bring one back, [invite them](/admin/users/invites#send-an-invite).
+Removing someone from the Miru app in your IdP stops them from signing in again. To end their access right away, also [suspend them](/admin/users/manage#suspend-a-member) in Miru. Suspended members can't rejoin by signing in through your IdP; to bring one back, [invite them back](/admin/users/manage#invite-a-member-back).

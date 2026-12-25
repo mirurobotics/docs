@@ -11,7 +11,7 @@ import { AdminBadge, GroupManagerBadge, ViewerBadge } from '/snippets/components
 
 To view a group, navigate to the [Groups page](https://app.mirurobotics.com/groups) and
 click the group in the tree. The page shows the group's
-[devices](#view-devices-in-a-group), properties, and
+devices, properties, and
 [members](/concepts/groups/members).
 
 <Frame>
@@ -38,14 +38,14 @@ To create a device in the group, click **+ Device** in the top right.
 
 <PlatformApiBadge endpoint="groups/create" />
 
-To create a top-level group, click the plus **(+)** at the top of the tree. Only admins
+To create a top-level group, click the plus (+) at the top of the tree. Only admins
 can create top-level groups.
 
 <Frame>
   ![Create Group](https://assets.mirurobotics.com/docs/images/groups/manage/create-group.v2.png)
 </Frame>
 
-To create a subgroup, hover over the parent group and click its plus **(+)**.
+To create a subgroup, hover over the parent group and click its plus (+).
 
 <Frame>
   ![Create Subgroup](https://assets.mirurobotics.com/docs/images/groups/manage/create-subgroup.png)
@@ -55,7 +55,7 @@ To create a subgroup, hover over the parent group and click its plus **(+)**.
 
 <PlatformApiBadge endpoint="groups/update" />
 
-To rename a group, click the ellipses **(...)** on the group in the tree and hit
+To rename a group, click the ellipses (...) on the group in the tree and hit
 **Rename**.
 
 <Frame>
@@ -66,7 +66,7 @@ To rename a group, click the ellipses **(...)** on the group in the tree and hit
 
 <PlatformApiBadge endpoint="groups/move" />
 
-To move a group, click the ellipses **(...)** on the group in the tree and hit
+To move a group, click the ellipses (...) on the group in the tree and hit
 **Move**. Its subgroups and devices move with it.
 
 <Frame>
@@ -81,7 +81,7 @@ group.
 </Frame>
 
 To move the group to the top level, select any group, click it again to clear the
-selection, and click **Move**. Only admins can move a group to the top level.
+selection, and click Move. Only admins can move a group to the top level.
 
 ## Delete a group  <AdminBadge />  <GroupManagerBadge />
 
@@ -91,7 +91,7 @@ A group can only be deleted if it has no subgroups and no assigned devices. If y
 
 Deleting a group also removes its members' roles on it and the device views saved on it.
 
-To delete a group, click the ellipses **(...)** on the group in the tree and hit
+To delete a group, click the ellipses (...) on the group in the tree and hit
 **Delete**.
 
 <Frame>

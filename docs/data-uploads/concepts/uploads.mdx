@@ -67,7 +67,7 @@ properties below.
 <ParamField path="file rule" type="File Rule">
   <ImmutableBadge />
 
-  The [file rule](/data-uploads/concepts/file-rules/overview) that produced the upload.
+  The file rule that produced the upload.
 </ParamField>
 
 <ParamField path="upload collection" type="Upload Collection">
@@ -107,7 +107,7 @@ last modified.
   <ImmutableBadge />
 
   Absolute path of the file on the device. Its basename renders the `{file_name}`
-  variable in the [upload path template](/data-uploads/concepts/file-rules/rule-definition#uploads).
+  variable in the [upload path template](/data-uploads/concepts/file-rules/rule-definition#param-path).
 
   Example: `/var/log/robot/robot.log`
 </ParamField>
@@ -138,14 +138,14 @@ written.
 <ParamField path="bucket" type="Bucket">
   <ImmutableBadge />
 
-  The registered [bucket](/data-uploads/concepts/buckets) the file was uploaded to.
+  The registered bucket the file was uploaded to.
 </ParamField>
 
 <ParamField path="object_key" type="string">
   <ImmutableBadge />
 
   The object path the file was written to in the destination bucket, rendered from the
-  rule's [path template](/data-uploads/concepts/file-rules/rule-definition#param-path).
+  rule's path template.
 
   If another upload already holds the rendered path, `{upload_id}` is inserted as a
   folder before the path's last segment. For example, if `my-robot/run_42/camera.mcap`

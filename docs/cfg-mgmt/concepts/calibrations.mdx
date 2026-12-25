@@ -25,7 +25,7 @@ Calibrations flow one way, from the device to Miru. Editing calibrations is not 
 <ParamField path="component" type="Component">
   <ImmutableBadge />
 
-  The [component](/cfg-mgmt/concepts/components) that was calibrated.
+  The component that was calibrated.
 
   Examples: `kuka-arm`, `realsense-d435`, `arm-left`
 </ParamField>
@@ -81,7 +81,7 @@ Calibrations flow one way, from the device to Miru. Editing calibrations is not 
 <ParamField path="invalidated at" type="datetime">
   <MutableBadge /> {' '} <NullableBadge />
 
-  When the device marked the calibration [invalid](/cfg-mgmt/invalidate-calibrations), or `null` if it's valid. Once set, it never changes.
+  When the device marked the calibration invalid, or `null` if it's valid. Once set, it never changes.
 </ParamField>
 
 <ParamField path="invalidation reason" type="string">
@@ -94,7 +94,7 @@ Calibrations flow one way, from the device to Miru. Editing calibrations is not 
 
 ## History
 
-Calibrations are append-only. Every report adds a new calibration, even if its content matches an earlier one, and calibrations are never deleted. A device can mark its current calibration [invalid](#invalidate-a-calibration), but can't otherwise change it.
+Calibrations are append-only. Every report adds a new calibration, even if its content matches an earlier one, and calibrations are never deleted. A device can mark its current calibration invalid, but can't otherwise change it.
 
 A device keeps a separate history for each component it reports. The most recently reported calibration in a history is that component's current calibration.
 
@@ -114,19 +114,13 @@ Calibrations can only be invalidated on-device using the Miru Agent. Visit the [
 
 <PlatformApiBadge endpoint="calibrations/list" />
 
-Open a device from the [Devices page](https://app.mirurobotics.com/devices) and select the **Calibrations** tab. It lists the device's components, with the status of each one's current calibration:
-
-| Status | Meaning |
-|--------|---------|
-| Green dot | The current calibration is valid. |
-| Red dot, **Invalid** | The device marked the current calibration [invalid](/cfg-mgmt/invalidate-calibrations). |
-| Empty circle | The device hasn't reported a calibration for the component. |
+Open a device from the [Devices page](https://app.mirurobotics.com/devices) and select the **Calibrations** tab. It lists the device's components and whether each one's current calibration is valid.
 
 By default, the tab lists only components the device has reported. To list the components it should have, [choose a hardware manifest](/cfg-mgmt/concepts/hardware-manifests#choose-a-devices-manifest).
 
 Click a component to see its current calibration. To see an earlier one, select it under **History**.
 
-If a calibration is invalid, hover over **Invalid** to see the reason, when it was reported and when it was marked invalid.
+If a calibration is invalid, hover over **Invalid** to see why.
 
 <Frame>
   ![Invalid Calibration](https://assets.mirurobotics.com/docs/images/calibrations/invalid.png)
@@ -134,7 +128,7 @@ If a calibration is invalid, hover over **Invalid** to see the reason, when it w
 
 ### Compare with the previous calibration
 
-**Show changes** is on by default. It highlights what changed since the component's previous calibration, with added lines in green and removed lines in red. Turn it off to see only the calibration's content.
+**Show changes** highlights what changed since the component's previous calibration.
 
 <Frame>
   ![Changes From the Previous Calibration](https://assets.mirurobotics.com/docs/images/calibrations/changes.png)
@@ -148,4 +142,4 @@ Devices report **Reported by** as plain text. To show a workspace member instead
   ![Link a Reporter to a Member](https://assets.mirurobotics.com/docs/images/calibrations/link-reporter.png)
 </Frame>
 
-The link applies to every calibration reported under that name. To remove it, click the member and select **Unlink**.
+The link applies to every calibration reported under that name.

@@ -30,7 +30,7 @@ func ParseSingleImport(lineNum int, line string) *ParsedImport {
 		return nil
 	}
 	rest := strings.TrimLeft(strings.TrimPrefix(line, "import "), " \t")
-	names, rest, ok := parseImportBindings(rest)
+	names, ok := parseImportBindings(rest)
 	if !ok {
 		return nil
 	}
@@ -47,25 +47,25 @@ type ImportedName struct {
 	IsNamed bool // true if from { } syntax (named import)
 }
 
-func parseImportBindings(rest string) ([]ImportedName, string, bool) {
+func parseImportBindings(rest string) ([]ImportedName, bool) {
 	if strings.HasPrefix(rest, "{") {
 		return parseNamedBindings(rest)
 	}
 	fromIdx := strings.Index(rest, " from ")
 	if fromIdx < 0 {
-		return nil, "", false
+		return nil, false
 	}
 	token := strings.TrimSpace(rest[:fromIdx])
 	if token == "" {
-		return nil, "", false
+		return nil, false
 	}
-	return []ImportedName{{Name: token}}, rest[fromIdx:], true
+	return []ImportedName{{Name: token}}, true
 }
 
-func parseNamedBindings(rest string) ([]ImportedName, string, bool) {
+func parseNamedBindings(rest string) ([]ImportedName, bool) {
 	end := strings.Index(rest, "}")
 	if end < 0 {
-		return nil, "", false
+		return nil, false
 	}
 	var names []ImportedName
 	for _, part := range strings.Split(rest[1:end], ",") {
@@ -73,7 +73,7 @@ func parseNamedBindings(rest string) ([]ImportedName, string, bool) {
 			names = append(names, ImportedName{Name: name, IsNamed: true})
 		}
 	}
-	return names, rest[end+1:], true
+	return names, true
 }
 
 // ExtractImportPath returns the contents of the last quoted string in rest, if any.

@@ -8,17 +8,16 @@ from pathlib import Path
 from typing import Any, Final
 from urllib.parse import urlparse
 
-import yaml
-
 from output import write_line
 from spec import (
     Operation,
     code_presenter,
     is_streaming,
+    load_spec,
     operation_label,
     operations,
-    read_spec,
-    write_spec,
+    save_spec,
+    server_url,
 )
 
 LANG: Final = "powershell"
@@ -46,32 +45,14 @@ def main() -> None:
 def add_powershell_examples(spec_path: Path) -> None:
     """Add or replace the PowerShell example on every operation in the spec."""
     spec = load_spec(spec_path)
-    version_path = api_version_path(spec, spec_path)
+    if "paths" not in spec:
+        write_line(f"❌ No 'paths' section found in {spec_path}")
+        sys.exit(1)
+
+    version_path = urlparse(server_url(spec, spec_path)).path.rstrip("/")
     for operation in operations(spec):
         add_example(operation, version_path)
-    save_spec(spec_path, spec)
-
-
-def load_spec(spec_path: Path) -> dict[str, Any]:
-    try:
-        spec = read_spec(spec_path)
-    except (OSError, yaml.YAMLError) as err:
-        write_line(f"❌ Error reading {spec_path}: {err}")
-        sys.exit(1)
-
-    if not isinstance(spec, dict) or "paths" not in spec:
-        write_line(f"❌ {spec_path} does not contain an OpenAPI spec with paths")
-        sys.exit(1)
-    return spec
-
-
-def api_version_path(spec: dict[str, Any], spec_path: Path) -> str:
-    servers = spec.get("servers", [])
-    if not servers or not isinstance(servers, list) or "url" not in servers[0]:
-        write_line(f"❌ No 'servers' section with a 'url' found in {spec_path}")
-        sys.exit(1)
-    url: str = servers[0]["url"]
-    return urlparse(url).path.rstrip("/")
+    save_spec(spec_path, spec, code_presenter)
 
 
 def add_example(operation: Operation, version_path: str) -> None:
@@ -131,15 +112,6 @@ def insert_index(code_samples: list[Any]) -> int:
         if isinstance(sample, dict) and sample.get("lang", "").lower() == "curl":
             return i + 1
     return 0
-
-
-def save_spec(spec_path: Path, spec: dict[str, Any]) -> None:
-    try:
-        write_spec(spec_path, spec, code_presenter)
-    except OSError as err:
-        write_line(f"❌ Error writing {spec_path}: {err}")
-        sys.exit(1)
-    write_line(f"\n✅ Updated file: {spec_path}")
 
 
 if __name__ == "__main__":

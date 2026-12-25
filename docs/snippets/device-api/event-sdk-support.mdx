@@ -21,7 +21,9 @@ while True:
         continue
 ```
 
-`event.data` is a dictionary whose fields depend on `event.type` (see [Event data](/developers/device-api/events#event-data)). The `after` and `types` arguments are optional (see [Subscription options](/developers/device-api/events#subscription-options)). To also receive events sent while your application isn't running, save the last event's `id` and pass it as `after` when you start again. If that event has been [compacted](/developers/device-api/events#retention-and-compaction), the agent returns `410 Gone`, so reconnect without `after`.
+`event.data` is a dictionary whose fields depend on `event.type` (see [Event data](/developers/device-api/events#event-data)). The `after` and `types` arguments are optional (see [Subscription options](/developers/device-api/events#subscription-options)).
+
+To also receive events sent while your application isn't running, save the last event's `id` and pass it as `after` when you start again. If that event has been [compacted](/developers/device-api/events#retention-and-compaction), the agent returns `410 Gone`, so reconnect without `after`.
 
 <Warning>
 In SDK versions up to `v0.11.0`, the stream raises `json.JSONDecodeError` on the first [heartbeat](/developers/device-api/events#heartbeats) after an event. The example above catches the error and resumes after the last event it received.

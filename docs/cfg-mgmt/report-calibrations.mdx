@@ -12,7 +12,7 @@ This guide details how to report [calibrations](/cfg-mgmt/concepts/calibrations)
 
 <CalibrationDef />
 
-Miru allows on-device applications to report calibrations using the <DeviceApiLink endpoint="calibrations/create">create calibration</DeviceApiLink> endpoint in the Device API.
+Miru allows on-device applications to report calibrations through the Device API.
 
 When a calibration is reported, the agent saves it on the device and immediately returns a `200` response, regardless of whether the device is online or offline. Once a device is online, the agent uploads the calibration to Miru.
 
@@ -26,7 +26,7 @@ To provision a device, see the [Provision a device](/provision-devices/overview)
 
 <ComponentDef />
 
-A calibration names its [component](/cfg-mgmt/concepts/components) with a [slug](/cfg-mgmt/concepts/components#param-slug), such as `kuka-arm`, `realsense-d435`, or `robotiq-2f-85`.
+A calibration names its component with a [slug](/cfg-mgmt/concepts/components#param-slug), such as `kuka-arm`, `realsense-d435`, or `robotiq-2f-85`.
 
 When a calibration is reported, Miru checks if its component exists and creates it if it doesn't.
 
@@ -45,7 +45,7 @@ The following parameters are required.
 ### Required parameters
 
 <ParamField body="component" type="string" required>
-  The [slug](/cfg-mgmt/concepts/components#param-slug) of the calibrated component.
+  The slug of the calibrated component.
 
   Example: `kuka-arm`
 </ParamField>
@@ -73,7 +73,7 @@ In addition to the required parameters, you can also set the following optional 
 </ParamField>
 
 <ParamField body="reported_by" type="string">
-  The person who reported the calibration. Free text, at most 255 characters. Requires Miru Agent [v0.12.3](/changelog/agent#v0-12-3) or later.
+  The person who reported the calibration. Free text, at most 255 characters. Requires Miru Agent v0.12.3 or later.
 
   Example: `Jane Doe`
 </ParamField>
