@@ -57,18 +57,6 @@ def _curl(source: str) -> dict[str, str]:
 
 
 @pytest.mark.parametrize(
-    "rest", ["info: {}\n", "servers: [{url: http://localhost}]\npaths: {}\n"]
-)
-def test_main_leaves_spec_without_operations(
-    rest: str, tmp_path: Path, run_script: RunScript
-) -> None:
-    spec_path = tmp_path / "api.yaml"
-    spec_path.write_text(f"# kept\n{rest}")
-    run_script(main, [spec_path])
-    assert spec_path.read_text() == f"# kept\n{rest}"
-
-
-@pytest.mark.parametrize(
     ("content", "code"),
     [
         (b"", 0),

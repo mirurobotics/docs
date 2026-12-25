@@ -1,4 +1,5 @@
 import runpy
+from pathlib import Path
 from types import ModuleType
 from typing import Any
 
@@ -49,3 +50,21 @@ def test_script_exits_when_write_fails(
     with pytest.raises(SystemExit) as exit_info:
         run_script(script.main, [make_spec(device_spec)])
     assert exit_info.value.code == 1
+
+
+@pytest.mark.parametrize(
+    ("script", "rest"),
+    [
+        (add_unix_socket_curl, "info: {}\n"),
+        (add_unix_socket_curl, "servers: [{url: http://localhost}]\npaths: {}\n"),
+        (inject_scopes, "info: {}\n"),
+        (inject_scopes, "paths: {/devices: {get: {summary: List}}}\n"),
+    ],
+)
+def test_main_leaves_spec_with_nothing_to_add(
+    script: ModuleType, rest: str, tmp_path: Path, run_script: RunScript
+) -> None:
+    spec_path = tmp_path / "api.yaml"
+    spec_path.write_text(f"# kept\n{rest}")
+    run_script(script.main, [spec_path])
+    assert spec_path.read_text() == f"# kept\n{rest}"
