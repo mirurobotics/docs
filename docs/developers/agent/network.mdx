@@ -32,7 +32,9 @@ The connection to `mqtt.mirurobotics.com` is raw MQTT over TLS on port `443`, no
 Firewalls that perform TLS inspection, or that only allow HTTP traffic on port `443`, may drop the MQTT connection. Exempt `mqtt.mirurobotics.com` from these policies.
 </Warning>
 
-If the MQTT connection is blocked, the agent continues to work over HTTPS but loses real-time deployment notifications. New deployments reach the device on the next sync cycle triggered by polling, a [Device API](/developers/device-api/overview) request, or an agent restart. See [Triggers](/developers/agent/architecture#triggers) for details.
+If the MQTT connection is blocked, the agent continues to work over HTTPS but loses real-time deployment notifications.
+
+New deployments then reach the device on the next sync cycle triggered by polling, a [Device API](/developers/device-api/overview) request, or an agent restart. See [Triggers](/developers/agent/architecture#triggers) for details.
 
 ### Older agent versions
 
@@ -54,4 +56,4 @@ To avoid downloading on the device, download the package on another computer and
 
 ## On-device traffic
 
-Applications on the device reach the agent through the local [Device API](/developers/device-api/overview), which is not reachable from other machines and requires no firewall rules. See [Network posture](/developers/agent/security#network-posture) for details.
+Applications on the device reach the agent through the local Device API, which is not reachable from other machines and requires no firewall rules. See [Network posture](/developers/agent/security#network-posture) for details.

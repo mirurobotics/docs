@@ -58,7 +58,7 @@ Follow the instructions in [Granting access](#granting-access) to grant the perm
 
 ## Data uploads
 
-To upload files from disk, the agent **reads** the files matched by a [file
+To upload files from disk, the agent reads the files matched by a [file
 rule's](/data-uploads/concepts/file-rules/overview) `source.glob` and streams them to
 your bucket.
 
@@ -70,7 +70,7 @@ You must grant the [required permissions](#required-permissions) outlined below.
 
 Follow the instructions in [Granting access](#granting-access) to grant the permission.
 
-Uploads are read-only — the agent does **not** need write access to the source
+Uploads are read-only — the agent does not need write access to the source
 files, unless the rule also deletes them, covered next.
 
 ### Deleting local files
@@ -78,7 +78,7 @@ files, unless the rule also deletes them, covered next.
 If a file rule has a [`retention`](/data-uploads/concepts/file-rules/rule-definition#retention) block,
 the agent removes each matching file once its retention guarantee ends. Grant delete (`D`) as well as read and execute (`RX`) on that folder, with `(OI)(CI)`.
 
-Follow the instructions in [Granting access](#granting-access) to grant the permission.
+Follow the instructions in Granting access to grant the permission.
 
 ## Granting access
 
@@ -104,7 +104,9 @@ icacls "C:\path\to\folder" /grant "NT SERVICE\miru-agent:(OI)(CI)(RX,D)"
   Replace `C:\path\to\folder` with the actual folder path
 </Info>
 
-These grants add access for the agent and leave the folder's other permissions unchanged. A new folder at the root of `C:\`, such as `C:\robot\configs`, inherits modify access for signed-in users, so any local user could change the configs the agent deploys there.
+These grants add access for the agent and leave the folder's other permissions unchanged.
+
+A new folder at the root of `C:\`, such as `C:\robot\configs`, inherits modify access for signed-in users, so any local user could change the configs the agent deploys there.
 
 ### Restricting a config folder
 
