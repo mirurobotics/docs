@@ -55,13 +55,13 @@ if ! python3 -c "import yaml" 2>/dev/null; then
 fi
 
 # add Unix socket curl examples to the device-api.yaml file
-python3 add_unix_socket_curl.py "$DEVICE_API_FILE"
+python3 src/add_unix_socket_curl.py "$DEVICE_API_FILE"
 
 # add Windows PowerShell examples to the device-api.yaml file
-python3 add_powershell_samples.py "$DEVICE_API_FILE"
+python3 src/add_powershell_samples.py "$DEVICE_API_FILE"
 
 # insert the scopes into the platform-api.yaml file
-python3 inject_scopes.py "$PLATFORM_API_FILE"
+python3 src/inject_scopes.py "$PLATFORM_API_FILE"
 
 # generate the event pages
-python3 generate_event_pages.py "$DEVICE_API_FILE" "$git_repo_root_dir/api/events"
+python3 src/generate_event_pages.py "$DEVICE_API_FILE" "$git_repo_root_dir/api/events"

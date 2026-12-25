@@ -7,8 +7,13 @@ import (
 )
 
 type store interface {
-	etag(ctx context.Context, key string) (string, bool, error)
+	find(ctx context.Context, key string) (object, error)
 	putNew(ctx context.Context, key string, body []byte, mimeType string) error
+}
+
+type object struct {
+	exists bool
+	etag   string
 }
 
 func publish(ctx context.Context, pub publisher, base, head string) ([]result, error) {
@@ -41,12 +46,12 @@ type publisher struct {
 func (p publisher) publishKey(
 	ctx context.Context, key string, staged bool,
 ) (status, error) {
-	etag, found, err := p.store.etag(ctx, key)
+	published, err := p.store.find(ctx, key)
 	if err != nil {
 		return upToDate, err
 	}
-	if found {
-		return p.compare(key, etag, staged)
+	if published.exists {
+		return p.compare(key, published.etag, staged)
 	}
 	if !staged {
 		return notStaged, nil

@@ -63,4 +63,4 @@ fi
 source "${venv_dir}/bin/activate"
 pip install -q pyyaml 2>/dev/null
 
-python3 "${repo_root}/api/generate_event_pages.py" "${spec_path}" "${output_dir}"
+python3 "${repo_root}/api/src/generate_event_pages.py" "${spec_path}" "${output_dir}"

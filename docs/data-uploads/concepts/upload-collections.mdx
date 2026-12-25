@@ -44,9 +44,8 @@ import UploadCollectionDef from '/snippets/definitions/upload-collection.mdx';
 
 <PlatformApiBadge endpoint="upload-collections/list" />
 
-To view your upload collections, navigate to the
-[Collections page](https://app.mirurobotics.com/settings/collections). Each collection is
-listed with its name and slug.
+Your upload collections are listed on the
+[Collections page](https://app.mirurobotics.com/settings/collections).
 
 The uploads in a collection aren't shown in the dashboard.
 [List them](/data-uploads/concepts/uploads#view-uploads) through the Platform API.
@@ -71,30 +70,21 @@ On the [Collections page](https://app.mirurobotics.com/settings/collections), cl
   ![+ Collection button on the Collections page](https://assets.mirurobotics.com/docs/images/upload-collections/add-collection.png)
 </Frame>
 
-Enter a **Name**. The **Slug** is filled in from the name, and you can change it before
-creating the collection. Click **Create**.
-
-<Frame>
-  ![Create upload collection dialog](https://assets.mirurobotics.com/docs/images/upload-collections/create-dialog.png)
-</Frame>
+The slug is filled in from the name. You can edit it before you create the collection,
+but not after.
 
 ## Rename an upload collection  <PublisherBadge />
 
 <PlatformUnsupportedBadge />
 
-On the [Collections page](https://app.mirurobotics.com/settings/collections), click the
-ellipses **(...)** on the collection and select **Rename**.
+On the [Collections page](https://app.mirurobotics.com/settings/collections), click the ellipses **(...)**
+on the collection and select **Rename**.
 
 <Frame>
   ![Rename in an upload collection's menu](https://assets.mirurobotics.com/docs/images/upload-collections/rename-menu.png)
 </Frame>
 
-Enter the new name and click Rename. The slug stays the same, so file rules that reference
-the collection keep working.
-
-<Frame>
-  ![Rename upload collection dialog](https://assets.mirurobotics.com/docs/images/upload-collections/rename-dialog.png)
-</Frame>
+The slug stays the same, so file rules that reference the collection keep working.
 
 ## Archive an upload collection  <PublisherBadge />
 
@@ -107,14 +97,12 @@ use it. Creating a release with a file rule that references its slug fails. You 
 Existing uploads aren't affected, and file rules already deployed to your devices keep
 uploading to the collection.
 
-On the [Collections page](https://app.mirurobotics.com/settings/collections), click the
-ellipses (...) on the collection and select **Archive**.
+On the [Collections page](https://app.mirurobotics.com/settings/collections), click the ellipses (...)
+on the collection and select **Archive**.
 
 <Frame>
   ![Archive in an upload collection's menu](https://assets.mirurobotics.com/docs/images/upload-collections/archive-menu.png)
 </Frame>
-
-A confirmation dialog will appear. Click Archive to confirm.
 
 ## Unarchive an upload collection  <PublisherBadge />
 
@@ -122,16 +110,14 @@ A confirmation dialog will appear. Click Archive to confirm.
 
 Unarchiving an upload collection lets new file rules use it again.
 
-Archived collections are hidden at the bottom of the
-[Collections page](https://app.mirurobotics.com/settings/collections). Click
-**Show _N_ archived upload collections**, then click the ellipses (...) on the collection
-and select **Unarchive**.
+Archived collections are hidden. On the
+[Collections page](https://app.mirurobotics.com/settings/collections), click
+**Show _N_ archived upload collections**, then click the ellipses (...)
+on the collection and select **Unarchive**.
 
 <Frame>
   ![Unarchive in an archived upload collection's menu](https://assets.mirurobotics.com/docs/images/upload-collections/unarchive-menu.png)
 </Frame>
-
-A confirmation dialog will appear. Click Unarchive to confirm.
 
 ## Delete an upload collection  <AdminBadge />
 
@@ -140,11 +126,9 @@ A confirmation dialog will appear. Click Unarchive to confirm.
 Deleting an upload collection is irreversible. A collection can only be deleted if it has
 no file rules. Otherwise, [archive it](#archive-an-upload-collection) instead.
 
-On the [Collections page](https://app.mirurobotics.com/settings/collections), click the
-ellipses (...) on the collection and select **Delete**.
+On the [Collections page](https://app.mirurobotics.com/settings/collections), click the ellipses (...)
+on the collection and select **Delete**.
 
 <Frame>
   ![Delete in an upload collection's menu](https://assets.mirurobotics.com/docs/images/upload-collections/delete-menu.png)
 </Frame>
-
-A confirmation dialog will appear. Click Delete to confirm.
