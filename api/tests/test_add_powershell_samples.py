@@ -1,4 +1,3 @@
-from pathlib import Path
 from typing import Any, Final
 
 import pytest
@@ -63,15 +62,8 @@ def _sample(source: str) -> dict[str, str]:
     return {"lang": "powershell", "label": "PowerShell (Windows)", "source": source}
 
 
-@pytest.mark.parametrize(
-    "content",
-    [b"\xff", b"[", b"[]", b"servers: [url: a]", b"paths: {}", b"servers: [a]\npaths:"],
-)
-def test_main_exits_on_unusable_spec(
-    content: bytes, tmp_path: Path, run_script: RunScript
-) -> None:
-    spec_path = tmp_path / "api.yaml"
-    spec_path.write_bytes(content)
+def test_main_exits_without_paths(make_spec: MakeSpec, run_script: RunScript) -> None:
+    spec_path = make_spec({"servers": [{"url": "http://localhost/v0.3"}]})
     with pytest.raises(SystemExit) as exit_info:
         run_script(main, [spec_path])
     assert exit_info.value.code == 1

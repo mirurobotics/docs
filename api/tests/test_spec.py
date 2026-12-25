@@ -9,11 +9,32 @@ from spec import (
     Operation,
     code_presenter,
     is_streaming,
+    load_spec,
     multiline_presenter,
     operation_label,
     operations,
+    save_spec,
+    server_url,
     write_spec,
 )
+
+
+@pytest.mark.parametrize("content", [b"\xff", b"a: [", b"# only a comment\n", b"- a\n"])
+def test_load_spec_exits_on_unusable_spec(content: bytes, tmp_path: Path) -> None:
+    spec_path = tmp_path / "api.yaml"
+    spec_path.write_bytes(content)
+    with pytest.raises(SystemExit) as exit_info:
+        load_spec(spec_path)
+    assert exit_info.value.code == 1
+
+
+@pytest.mark.parametrize(
+    "spec", [{}, {"servers": []}, {"servers": {"url": "a"}}, {"servers": [{}]}]
+)
+def test_server_url_exits_without_url(spec: dict[str, Any], tmp_path: Path) -> None:
+    with pytest.raises(SystemExit) as exit_info:
+        server_url(spec, tmp_path)
+    assert exit_info.value.code == 1
 
 
 def test_operations_lists_only_http_methods() -> None:
@@ -42,6 +63,12 @@ def test_operation_label() -> None:
 )
 def test_is_streaming(body: dict[str, Any], *, expected: bool) -> None:
     assert is_streaming(Operation("/events", "get", body)) is expected
+
+
+def test_save_spec_exits_when_write_fails(tmp_path: Path) -> None:
+    with pytest.raises(SystemExit) as exit_info:
+        save_spec(tmp_path, {}, code_presenter)
+    assert exit_info.value.code == 1
 
 
 def test_write_spec_keeps_key_order_and_unicode(tmp_path: Path) -> None:

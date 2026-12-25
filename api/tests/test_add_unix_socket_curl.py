@@ -56,23 +56,9 @@ def _curl(source: str) -> dict[str, str]:
     return {"lang": "curl", "label": "curl (Linux)", "source": source}
 
 
-@pytest.mark.parametrize(
-    ("content", "code"),
-    [
-        (b"", 0),
-        (b"\xff", 1),
-        (b"a: [", 1),
-        (b"# only a comment\n", 1),
-        (b"- a\n", 1),
-        (b"paths: {}\n", 1),
-        (b"servers: [{}]\npaths: {}\n", 1),
-    ],
-)
-def test_main_exits_on_unusable_spec(
-    content: bytes, code: int, tmp_path: Path, run_script: RunScript
-) -> None:
+def test_main_skips_empty_spec(tmp_path: Path, run_script: RunScript) -> None:
     spec_path = tmp_path / "api.yaml"
-    spec_path.write_bytes(content)
+    spec_path.touch()
     with pytest.raises(SystemExit) as exit_info:
         run_script(main, [spec_path])
-    assert exit_info.value.code == code
+    assert exit_info.value.code == 0
