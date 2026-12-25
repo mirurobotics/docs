@@ -145,7 +145,7 @@ Once the workflow finishes, open the release from the dashboard's **Releases** p
 
 **CLI commands**
 
-The [`miru release get`](/references/cli/release-get) command looks the release up first. It exits with `3` only when no release has the version. Any other failure, such as an invalid API key, exits with `1` and fails the step instead of creating a release.
+The [`miru release get`](/references/cli/release-get) command looks the release up first. It exits with `3` only when the release does not exist. Any other failure, such as an invalid API key, exits with `1` and fails the step instead of creating a release.
 
 The [`miru release create`](/references/cli/release-create) command then creates the missing release. Its `--version` flag is used to specify the release's `version`, which is the tag pushed to the repository in this example. The `--schemas` flag is used to specify the directory containing the schemas to include in the release. To include [file rules](/data-uploads/define-file-rules), add the `--file-rules` flag with the directory that contains them.
 
