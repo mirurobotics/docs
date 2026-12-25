@@ -53,7 +53,9 @@ import SchemaLanguages from '/snippets/schemas/languages.mdx';
 
   A hash of the canonicalized schema content, language, instance format, and instance slots.
 
-  Digests are computed by converting schemas to a canonical format—a format that ignores whitespace, comments, and other non-semantic differences—and then hashing the result. This is useful for comparing schemas and detecting duplicates. A slot's name and description don't affect the digest.
+  Digests are computed by converting schemas to a canonical format—a format that ignores whitespace, comments, and other non-semantic differences—and then hashing the result. This is useful for comparing schemas and detecting duplicates.
+
+  A slot's name and description don't affect the digest.
 
   Examples: `sha256:9377b038eaec24cab37359e550d2f410c0623949264413b30770df83f6fd5164`
 </ParamField>
@@ -112,8 +114,9 @@ Config schemas are immutable. A schema is created once and never edited in place
 
 ## Git provenance
 
-When you define schemas as files in your Git repository and
-[release them via the CLI](/cfg-mgmt/create-a-release), each schema records the
-Git commits it was released from — the commit itself and the schema file's paths
-relative to the repository root — so the schema can be traced back to the exact
-lines that defined it.
+Schemas can be defined as files in your Git repository and created by
+[releasing them via the CLI](/cfg-mgmt/create-a-release).
+
+Each schema released this way records the Git commits it was released from, along with
+the schema file's paths in each commit, relative to the repository root. The schema can
+therefore be traced back to the exact lines that defined it.

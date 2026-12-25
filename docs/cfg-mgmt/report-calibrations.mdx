@@ -32,7 +32,9 @@ When a calibration is reported, Miru checks if its component exists and creates 
 
 ### Multiple units and parts
 
-A device often has several units of the same hardware, such as two arms, or calibrates parts of one unit separately, such as a camera's intrinsics and extrinsics. Give each its own component slug, such as `arm-left`, `arm-right`, or `realsense-d435-intrinsics`, and Miru keeps a separate [history](/cfg-mgmt/concepts/calibrations#history) for each.
+A device often has several units of the same hardware, such as two arms, or calibrates parts of one unit separately, such as a camera's intrinsics and extrinsics.
+
+Give each unit or part its own component slug, such as `arm-left`, `arm-right`, or `realsense-d435-intrinsics`. Miru then keeps a separate [history](/cfg-mgmt/concepts/calibrations#history) for each.
 
 ## Send a calibration
 
@@ -89,9 +91,13 @@ The agent saves the calibration on the device, then responds with `200 OK`, a ne
 }
 ```
 
-The agent responds the same way while the device is offline, and uploads the calibration once Miru is reachable. Miru records each report ID once, so the agent's own upload retries never record a calibration twice. Each request gets a new report ID, though, so don't resend one that got a `200`.
+The agent responds the same way while the device is offline, and uploads the calibration once Miru is reachable.
 
-The agent holds up to 1,000 calibrations that haven't uploaded yet. When it's holding 1,000, it saves nothing and responds with `507 Insufficient Storage` and the error code `calibration_buffer_full`. Retry once the device is back online and the agent has uploaded some of them. A calibration that still hasn't uploaded 90 days after its `reported_at` is dropped.
+Miru records each report ID once, so the agent's own upload retries never record a calibration twice. Each request gets a new report ID, though, so don't resend one that got a `200`.
+
+The agent holds up to 1,000 calibrations that haven't uploaded yet. When it's holding 1,000, it saves nothing and responds with `507 Insufficient Storage` and the error code `calibration_buffer_full`. Retry once the device is back online and the agent has uploaded some of them.
+
+A calibration that still hasn't uploaded 90 days after its `reported_at` is dropped.
 
 ## View calibrations
 
