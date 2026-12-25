@@ -143,7 +143,7 @@ jobs:
     permissions:
       contents: read
     # yamllint disable-line rule:line-length
-    uses: mirurobotics/workflows/.github/workflows/python-test.yml@e6c5c7ac9fa3409f5ffe298131c7556a959cfd85
+    uses: mirurobotics/workflows/.github/workflows/python-test.yml@b3f34cf4d1a38300546f9b56b42a8a4fdb3a63ca
     with:
       runs-on: ubuntu-latest # standard GitHub-hosted runners are free in public repos
       working-directory: api
