@@ -42,6 +42,7 @@ function tokensOf(line) {
 describe("command-highlight", () => {
   it.each([
     ["shellscript", "aws s3 --json", "command:aws argument:s3 option:--json"],
+    ["shellscript", "miru-agent -v", "command:miru-agent option:-v"],
     ["shellscript", "cat ${DIR}/a", "command:cat variable:${DIR} argument:/a"],
     ["shellscript", 'a "$B"', 'command:a argument:" variable:$B argument:"'],
     ["shellscript", "aws '$A'", "command:aws argument:'$A'"],
@@ -76,6 +77,7 @@ describe("command-highlight", () => {
 
   it.each([
     ["powershell", "Get-Item miru.yaml"],
+    ["powershell", "$item = Get-Item miru.yaml"],
     ["powershell", "return miru"],
     ["json", "miru whoami"],
     ["shellscript", '<span style="--shiki-dark: #dcdcaa">miru</span>'],
