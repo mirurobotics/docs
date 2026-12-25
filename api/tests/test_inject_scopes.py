@@ -2,7 +2,7 @@ from pathlib import Path
 from typing import Any, Final
 
 import pytest
-from conftest import RunScript, WriteSpec
+from conftest import MakeSpec, RunScript
 
 from inject_scopes import main
 from spec import read_spec
@@ -46,10 +46,10 @@ def _scopes() -> list[dict[str, Any]]:
 def test_main_replaces_scopes(
     body: dict[str, Any],
     expected: dict[str, Any],
-    write_spec: WriteSpec,
+    make_spec: MakeSpec,
     run_script: RunScript,
 ) -> None:
-    spec_path = write_spec({"paths": {"/devices": {"get": body}}})
+    spec_path = make_spec({"paths": {"/devices": {"get": body}}})
     run_script(main, [spec_path])
     assert read_spec(spec_path) == {"paths": {"/devices": {"get": expected}}}
 

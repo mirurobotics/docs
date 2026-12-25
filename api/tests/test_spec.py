@@ -17,14 +17,14 @@ from spec import (
 
 
 def test_operations_lists_only_http_methods() -> None:
-    get = {"operationId": "getDevice"}
-    spec: dict[str, Any] = {
-        "paths": {
-            "/device": {"x-meta": {}, "get": get, "post": None},
-            "/broken": None,
-        }
+    methods = ["get", "post", "put", "patch", "delete", "head", "options"]
+    item: dict[str, Any] = {
+        "x-meta": {},
+        "parameters": [],
+        **{method: {} for method in methods},
     }
-    assert operations(spec) == [Operation("/device", "get", get)]
+    spec = {"paths": {"/device": item, "/empty": {"get": None}, "/broken": None}}
+    assert operations(spec) == [Operation("/device", name, {}) for name in methods]
 
 
 def test_operation_label() -> None:

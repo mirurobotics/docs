@@ -2,7 +2,7 @@ from pathlib import Path
 from typing import Any, Final
 
 import pytest
-from conftest import RunScript, WriteSpec
+from conftest import MakeSpec, RunScript
 
 from add_unix_socket_curl import main
 from spec import read_spec
@@ -23,11 +23,11 @@ EVENTS_SOURCE: Final = (
 
 
 def test_main_puts_curl_first(
-    device_spec: dict[str, Any], write_spec: WriteSpec, run_script: RunScript
+    device_spec: dict[str, Any], make_spec: MakeSpec, run_script: RunScript
 ) -> None:
     other = {"lang": "go"}
     device_spec["paths"]["/device"]["post"]["x-codeSamples"] = [other]
-    spec_path = write_spec(device_spec)
+    spec_path = make_spec(device_spec)
     run_script(main, [spec_path])
     samples = [_curl(DEVICE_SOURCE), other]
     device_spec["paths"]["/device"]["post"]["x-codeSamples"] = samples
@@ -36,17 +36,19 @@ def test_main_puts_curl_first(
 
 
 def test_main_replaces_existing_curl(
-    write_spec: WriteSpec, run_script: RunScript
+    make_spec: MakeSpec, run_script: RunScript
 ) -> None:
     other = {"lang": "go"}
     old = {"lang": "cURL", "source": "curl old"}
     spec = {
         "servers": [{"url": "http://localhost/v0.3"}],
-        "paths": {"/device": {"post": {"x-codeSamples": [other, old]}}},
+        "paths": {"/device": {"post": {"x-codeSamples": [other, "text", old]}}},
     }
-    spec_path = write_spec(spec)
+    spec_path = make_spec(spec)
     run_script(main, [spec_path])
-    expected = {"/device": {"post": {"x-codeSamples": [other, _curl(DEVICE_SOURCE)]}}}
+    expected = {
+        "/device": {"post": {"x-codeSamples": [other, "text", _curl(DEVICE_SOURCE)]}}
+    }
     assert read_spec(spec_path) == {**spec, "paths": expected}
 
 

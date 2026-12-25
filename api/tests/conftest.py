@@ -6,12 +6,12 @@ from typing import Any
 import pytest
 import yaml
 
-type WriteSpec = Callable[[object], Path]
+type MakeSpec = Callable[[object], Path]
 type RunScript = Callable[[Callable[[], None], list[object]], None]
 
 
 @pytest.fixture
-def write_spec(tmp_path: Path) -> WriteSpec:
+def make_spec(tmp_path: Path) -> MakeSpec:
     def write(spec: object) -> Path:
         spec_path = tmp_path / "api.yaml"
         spec_path.write_text(yaml.safe_dump(spec, sort_keys=False), encoding="utf-8")

@@ -3,7 +3,7 @@ from types import ModuleType
 from typing import Any
 
 import pytest
-from conftest import RunScript, WriteSpec
+from conftest import MakeSpec, RunScript
 
 import add_powershell_samples
 import add_unix_socket_curl
@@ -38,7 +38,7 @@ def _run_as_program(path: str) -> None:
 def test_script_exits_when_write_fails(
     script: ModuleType,
     device_spec: dict[str, Any],
-    write_spec: WriteSpec,
+    make_spec: MakeSpec,
     run_script: RunScript,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
@@ -47,5 +47,5 @@ def test_script_exits_when_write_fails(
 
     monkeypatch.setattr(script, "write_spec", fail)
     with pytest.raises(SystemExit) as exit_info:
-        run_script(script.main, [write_spec(device_spec)])
+        run_script(script.main, [make_spec(device_spec)])
     assert exit_info.value.code == 1

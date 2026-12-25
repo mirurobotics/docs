@@ -2,7 +2,7 @@ from pathlib import Path
 from typing import Any, Final
 
 import pytest
-from conftest import RunScript, WriteSpec
+from conftest import MakeSpec, RunScript
 
 from generate_event_pages import FieldType, main, mintlify_type
 
@@ -45,10 +45,10 @@ Sent once.
 
 
 def test_main_writes_a_page_per_event(
-    tmp_path: Path, write_spec: WriteSpec, run_script: RunScript
+    tmp_path: Path, make_spec: MakeSpec, run_script: RunScript
 ) -> None:
     output_dir = tmp_path / "nested" / "events"
-    run_script(main, [write_spec({"components": {"schemas": _schemas()}}), output_dir])
+    run_script(main, [make_spec({"components": {"schemas": _schemas()}}), output_dir])
     pages = {page.name: page.read_text("utf-8") for page in output_dir.iterdir()}
     assert pages == {"deployment-rolled_back.mdx": PAGE}
 
@@ -81,13 +81,14 @@ def _schemas() -> dict[str, dict[str, Any]]:
         },
         "Status": {"description": "The status.\n\nMay change.", "enum": ["a", "b"]},
         "OtherEvent": {},
+        "DeviceStatus": {},
     }
 
 
 @pytest.mark.parametrize("spec", [[], {"components": {"schemas": {}}}])
 def test_main_exits_on_unusable_spec(
-    spec: object, tmp_path: Path, write_spec: WriteSpec, run_script: RunScript
+    spec: object, tmp_path: Path, make_spec: MakeSpec, run_script: RunScript
 ) -> None:
     with pytest.raises(SystemExit) as exit_info:
-        run_script(main, [write_spec(spec), tmp_path / "events"])
+        run_script(main, [make_spec(spec), tmp_path / "events"])
     assert exit_info.value.code == 1
