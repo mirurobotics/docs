@@ -51,10 +51,9 @@ Ensure you have proper permissions to access the Device API. See [Authentication
 ## Versioning
 Server-sent events are versioned alongside the Device API. The first Device API version that supports SSE events is [v0.2.1](/changelog/device-api#v0-2-1).
 
-So, the event envelope and event types streamed from endpoint `/v0.2/events` in `v0.2.1` may be different from the event envelope and event types streamed from endpoint `/v0.3/events` in `v0.3.0`. As an example, `deployment.deployed` in `v0.2.1` may contain different fields than `deployment.deployed` in `v0.3.0`.
+The event envelope and event types may differ between API versions. For example, `deployment.deployed` streamed from `/v0.2/events` in `v0.2.1` may contain different fields than `deployment.deployed` streamed from `/v0.3/events` in `v0.3.0`.
 
-
-To be clear, Miru does not version individual event types using `{resource}.{action}.{version}` (e.g. `deployment.deployed.v1`, `deployment.removed.v1`) strings like some other APIs do. Instead, each Device API version exposes a particular set of event types in the form `{resource}.{action}` (e.g. `deployment.deployed`, `deployment.removed`).
+Miru does not version individual event types using `{resource}.{action}.{version}` strings (e.g. `deployment.deployed.v1`, `deployment.removed.v1`) like some other APIs do. Instead, each Device API version exposes a particular set of event types in the form `{resource}.{action}` (e.g. `deployment.deployed`, `deployment.removed`).
 
 Miru's stability guarantees for event versioning adhere to the policy specified in the [Device API versioning](/developers/device-api/versions#stability-guarantees) section.
 
@@ -62,7 +61,7 @@ Miru's stability guarantees for event versioning adhere to the policy specified 
 
 ## Event frames
 
-An *event frame* is the wire-level structure each event takes as it arrives on the SSE stream. Every event is delivered as a single frame composed of a small set of fields—an identifier, a type, and a JSON payload—following the standard SSE format.
+An *event frame* is the wire-level structure each event takes as it arrives on the SSE stream. Every event is delivered as a single frame with an identifier, a type, and a JSON payload.
 
 ### Format
 
@@ -102,7 +101,9 @@ Comment lines should be ignored by SSE client libraries.
 
 ### Envelope
 
-The envelope is the JSON object carried in the `data` field of every event frame. It wraps the event-specific payload in a small set of metadata fields that are common to every event regardless of type. This allows clients to identify the event, deduplicate by id, and dispatch on type before they need to know anything about a particular event type.
+The envelope is the JSON object in the `data` field of every event frame. It wraps the event-specific payload in metadata fields that are common to every event type.
+
+Clients can use these fields to identify an event, deduplicate by id, and dispatch on type before they need to know anything about a particular event type.
 
 The envelope has the following top-level fields:
 
@@ -128,7 +129,9 @@ Below is an example of an envelope:
 
 ### Event types
 
-Every event has a *type*—a string in the form `{resource}.{action}` (e.g. `deployment.deployed`)—that identifies what happened on the device. The type is carried in both the SSE `event` field and the envelope's `type` field, so clients can dispatch on it without parsing the rest of the payload.
+Every event has a *type* that identifies what happened on the device. It is a string in the form `{resource}.{action}` (e.g. `deployment.deployed`).
+
+The type is carried in both the SSE `event` field and the envelope's `type` field, so clients can dispatch on it without parsing the rest of the payload.
 
 For example, when a deployment's config instances are written to the device's file system, the agent emits a `deployment.deployed` event:
 
@@ -143,9 +146,9 @@ For the full list of event types supported by a Device API version, visit the [E
 
 ### Cursor-based replay
 
-A *cursor* is a bookmark into the event stream—specifically, the `id` of the last event a client has successfully processed. Because event ids are monotonically increasing integers, the cursor uniquely identifies a position in the stream and lets the agent know exactly which events the client has already seen.
+A *cursor* is a bookmark into the event stream: the `id` of the last event a client has successfully processed. Because event ids are monotonically increasing integers, the cursor tells the agent exactly which events the client has already seen.
 
-Clients can use a cursor to resume from a known position after reconnection, picking up where they left off without missing or re-processing events (subject to retention; see [Retention and compaction](#retention-and-compaction)).
+Clients can use a cursor to resume where they left off after reconnection, without missing or re-processing events. This is subject to retention; see [Retention and compaction](#retention-and-compaction).
 
 When providing a cursor, the stream begins by replaying all retained events after the given cursor (non-inclusive), then continues to deliver live events as they occur.
 
@@ -227,9 +230,9 @@ If `types` is omitted, all event types are sent.
 
 ## Retention and compaction
 
-Events are persisted locally on the device in JSONL format. The agent automatically compacts the event log to bound disk usage. When compaction removes old events, cursors pointing to removed events become invalid.
+Events are persisted locally on the device in JSONL format. The agent automatically compacts the event log to bound disk usage.
 
-If the cursor provided via `after` or `Last-Event-ID` is older than the earliest retained event, the server responds with `410 Gone`.
+When compaction removes old events, cursors pointing to removed events become invalid. If the cursor provided via `after` or `Last-Event-ID` is older than the earliest retained event, the server responds with `410 Gone`.
 
 ## Errors
 

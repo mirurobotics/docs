@@ -10,7 +10,10 @@ backups to one bucket.
 
 ## Prerequisites
 
-- A [bucket](/data-uploads/concepts/buckets) connected to Miru. Connect an [AWS S3](/data-uploads/connect-a-bucket/aws) or [GCS](/data-uploads/connect-a-bucket/gcs) bucket. Connecting a bucket needs the <AdminBadge size="sm"/> role, and backups need no bucket permissions beyond the ones that connection grants.
+- A [bucket](/data-uploads/concepts/buckets) connected to Miru. Connect an [AWS S3](/data-uploads/connect-a-bucket/aws) or [GCS](/data-uploads/connect-a-bucket/gcs) bucket.
+
+  Connecting a bucket needs the <AdminBadge size="sm"/> role. Backups need no bucket
+  permissions beyond the ones that connection grants.
 
 ## Enable backups  <AdminBadge />
 
@@ -47,8 +50,9 @@ archive names don't include the workspace.
 
 ### Configure retention
 
-Miru never deletes a backup, so archives build up until you remove them. To expire old
-archives automatically, add a lifecycle rule for the backup folder in
+Miru never deletes a backup, so archives build up until you remove them.
+
+To expire old archives automatically, add a lifecycle rule for the backup folder in
 [AWS S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html)
 or [GCS](https://cloud.google.com/storage/docs/lifecycle). While backups keep running, an
 age-based rule always leaves the newest archives in place.
@@ -91,8 +95,9 @@ the next daily backup.
 
 On the [Backups page](https://app.mirurobotics.com/settings/backups), click **Change**
 and select a different bucket or folder. Miru checks the new location the same way before
-saving. Later backups go to the new location, and earlier archives stay where they were
-written.
+saving.
+
+Later backups go to the new location, and earlier archives stay where they were written.
 
 <Frame>
   ![Change destination dialog](https://assets.mirurobotics.com/docs/images/backups/change-dialog.png)
@@ -100,8 +105,9 @@ written.
 
 While the backup settings point at a bucket, you can't delete or
 [archive](/data-uploads/concepts/buckets#archive-a-bucket) that bucket. Choose another
-bucket, or [turn off backups](#turn-off-backups), first. A bucket that any backup has run
-to can't be deleted, only archived.
+bucket, or [turn off backups](#turn-off-backups), first.
+
+A bucket that any backup has run to can't be deleted, only archived.
 
 ## Turn off backups  <AdminBadge />
 
