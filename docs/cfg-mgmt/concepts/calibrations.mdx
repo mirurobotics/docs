@@ -25,7 +25,7 @@ Calibrations flow one way, from the device to Miru. Editing calibrations is not 
 <ParamField path="component" type="Component">
   <ImmutableBadge />
 
-  The [component](/cfg-mgmt/concepts/components) that was calibrated.
+  The component that was calibrated.
 
   Examples: `kuka-arm`, `realsense-d435`, `arm-left`
 </ParamField>
@@ -81,7 +81,7 @@ Calibrations flow one way, from the device to Miru. Editing calibrations is not 
 <ParamField path="invalidated at" type="datetime">
   <MutableBadge /> {' '} <NullableBadge />
 
-  When the device marked the calibration [invalid](/cfg-mgmt/invalidate-calibrations), or `null` if it's valid. Once set, it never changes.
+  When the device marked the calibration invalid, or `null` if it's valid. Once set, it never changes.
 </ParamField>
 
 <ParamField path="invalidation reason" type="string">
@@ -94,7 +94,7 @@ Calibrations flow one way, from the device to Miru. Editing calibrations is not 
 
 ## History
 
-Calibrations are append-only. Every report adds a new calibration, even if its content matches an earlier one, and calibrations are never deleted. A device can mark its current calibration [invalid](#invalidate-a-calibration), but can't otherwise change it.
+Calibrations are append-only. Every report adds a new calibration, even if its content matches an earlier one, and calibrations are never deleted. A device can mark its current calibration invalid, but can't otherwise change it.
 
 A device keeps a separate history for each component it reports. The most recently reported calibration in a history is that component's current calibration.
 
@@ -120,7 +120,7 @@ By default, the tab lists only components the device has reported. To list the c
 
 Click a component to see its current calibration. To see an earlier one, select it under **History**.
 
-If a calibration is [invalid](/cfg-mgmt/invalidate-calibrations), hover over **Invalid** to see why.
+If a calibration is invalid, hover over **Invalid** to see why.
 
 <Frame>
   ![Invalid Calibration](https://assets.mirurobotics.com/docs/images/calibrations/invalid.png)
