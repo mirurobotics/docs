@@ -62,7 +62,7 @@ rule for each pattern.
 
 Brace expansion is not supported: a brace group containing a comma, such as `{a,b}`,
 matches literally. A brace group without a comma, such as `{Recording}` or `{}`, is read
-as a capture and must be valid (see [Glob captures](#glob-captures)). 
+as a capture and must be valid.
 
 Backslash escapes
 (`\*`) and extended patterns such as `!(x)` are not supported. On Linux, backslashes
@@ -143,7 +143,7 @@ Captured values have two main uses:
   </Accordion>
 
   <Accordion title="Group related uploads into a bundle">
-    Reference captures in the [`upload.bundle`](/data-uploads/concepts/file-rules/rule-definition#param-bundle) field. Uploads with the same device, upload collection, and capture values are [bundled](/data-uploads/concepts/upload-bundles).
+    Reference captures in the [`upload.bundle`](/data-uploads/concepts/file-rules/rule-definition#param-bundle) field. Uploads with the same device, upload collection, and capture values are bundled.
 
     <RecordingsBundle />
 
@@ -159,7 +159,7 @@ Capture keys must:
 - Contain only lowercase letters, digits, and `_`
 - Be unique within the glob
 - Not reuse a built-in upload path [variable](/data-uploads/concepts/file-rules/rule-definition#param-path)
-- Be used in the [upload path](/data-uploads/concepts/file-rules/rule-definition#param-path) or [upload bundle](/data-uploads/concepts/file-rules/rule-definition#param-bundle)
+- Be used in the upload path or upload bundle
 
 A path segment holds at most one capture, and the rest of that segment must be constant
 text, with no `*`, `?`, `[`, `\`, or other braces. A capture may not have `**` segments

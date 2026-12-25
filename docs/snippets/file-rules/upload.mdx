@@ -39,7 +39,7 @@ The `upload` block is optional. If omitted, the rule only manages local retentio
   | `{hour}` | `00` | The hour (24-hour), zero-padded. |
   | `{minute}` | `00` | The minute, zero-padded. |
   | `{timezone}` | `-0500` | The UTC offset of that time, in ISO 8601 basic format (`+0000` in UTC). |
-  | `{bundle_id}` | `upl_bdl_123` | The upload's [bundle](/data-uploads/concepts/upload-bundles) ID. Requires `bundle`. |
+  | `{bundle_id}` | `upl_bdl_123` | The upload's bundle ID. Requires `bundle`. |
   | Any [capture](/data-uploads/concepts/file-rules/rule-definition#glob-captures) | `run_42` | The value matched by the capture. |
 
   Time variables are rendered from the file's modification time (`mtime`). By default, the timezone is set to UTC. Set [`timezone`](#param-timezone) to

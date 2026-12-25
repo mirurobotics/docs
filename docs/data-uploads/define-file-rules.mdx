@@ -61,11 +61,11 @@ For a complete specification of available fields and settings, see the [rule def
 
 ## Bundle related files
 
-For rules that upload files, you can [bundle](/data-uploads/concepts/upload-bundles) related files together under one logical unit.
+For rules that upload files, you can bundle related files together under one logical unit.
 
 Bundles are identified by a file rule's [captures](/data-uploads/concepts/file-rules/rule-definition#glob-captures) and are only shared within a given device: uploads from different devices are never bundled together.
 
-To illustrate bundling, consider the following rule which specifies the `{recording}` capture in `source.glob` and uses it in `upload.bundle` to bundle together all files from a single recording.
+To illustrate bundling, consider the following rule which specifies the `{recording}` capture in `source.glob` and uses it in [`upload.bundle`](/data-uploads/concepts/file-rules/rule-definition#param-bundle) to bundle together all files from a single recording.
 
 <RecordingsBundle />
 

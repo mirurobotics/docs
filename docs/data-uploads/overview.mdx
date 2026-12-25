@@ -6,7 +6,7 @@ import { ImmutableBadge } from '/snippets/components/field-badges.jsx';
 
 Data uploads move data *off* your devices and into *your* cloud storage.
 
-You define a small set of [**file rules**](/data-uploads/concepts/file-rules/overview) — what to
+You define a small set of [file rules](/data-uploads/concepts/file-rules/overview) — what to
 collect, when it is considered finished, and where it goes. The
 [Miru Agent](/developers/agent/overview) detects matching files, waits for each file
 to finish being written to, and uploads it directly to your bucket.
@@ -21,7 +21,7 @@ to finish being written to, and uploads it directly to your bucket.
 1. The Miru Agent detects a new file to upload
 2. The Agent registers a new [upload](/data-uploads/concepts/uploads) with the Miru control plane.
 3. Using credentials setup in the [bucket connection](/data-uploads/concepts/buckets#connect-a-bucket), the control plane issues a short-lived token valid only for the exact storage object key the file will be uploaded to.
-4. The Agent uploads the file **directly to your bucket**.
+4. The Agent uploads the file directly to your bucket.
 
 Your data moves straight from the device to your storage — only the upload request and
 the credential exchange touch Miru. 
@@ -45,7 +45,7 @@ the device. Files that already match a rule when it is deployed are skipped. See
 
 Devices' uploads are strictly isolated from each other. For each upload, Miru renders
 the object key from the rule's [upload path](/data-uploads/concepts/file-rules/rule-definition#param-path)
-and issues the device credentials scoped to that **exact object key**.
+and issues the device credentials scoped to that exact object key.
 
 Each object key in a bucket is restricted to at most one upload, so devices never receive
 credentials that grant any access to another device's data. Uploads whose object key
@@ -66,7 +66,7 @@ provider's object-metadata size limits (roughly 2 KB on S3, 8 KB on GCS).
 <ParamField path="upload_id" type="string">
   <ImmutableBadge />
 
-  The ID of the [upload](/data-uploads/concepts/uploads).
+  The ID of the upload.
 
   Example: `upl_123`
 </ParamField>
@@ -114,7 +114,7 @@ provider's object-metadata size limits (roughly 2 KB on S3, 8 KB on GCS).
 <ParamField path="file_rule_id" type="string">
   <ImmutableBadge />
 
-  The ID of the [file rule](/data-uploads/concepts/file-rules/overview) that produced the upload.
+  The ID of the file rule that produced the upload.
 
   Example: `file_rule_123`
 </ParamField>
