@@ -5,7 +5,7 @@ title: "Deployment status"
 import { ONLINE_TOOLTIP } from '/snippets/components/devices/statuses.jsx';
 import DeploymentStatus from '/snippets/deployments/status.mdx';
 
-A deployment tracks its state with three independent statuses: a [target status](#target-status), an [activity status](#activity-status), and an [error status](#error-status). The activity and error statuses are merged into a single [status](#status).
+A deployment tracks its state with three independent statuses: a target status, an activity status, and an error status. The activity and error statuses are merged into a single status.
 
 ## Status
 
@@ -68,9 +68,9 @@ There are six possible activity states for a deployment.
 
 **With Staging**
 
-When a deployment is [staged](/cfg-mgmt/deploy/staging-area) before being deployed, its lifecycle has two phases: a **review phase** and a **deployment phase**.
+When a deployment is staged before being deployed, its lifecycle has two phases: a **review phase** and a **deployment phase**.
 
-During the review phase, a staged deployment may [drift](/cfg-mgmt/deploy/staging-area#deployment-drift) if a new deployment is made to its device, on any release. The deployment's activity status becomes `drifted`, and it can't be deployed until you [resolve the drift](/cfg-mgmt/deploy/staging-area#resolve-drift). Restaging returns it to `staged`. Editing archives it and stages a new deployment in its place. You can also archive it.
+During the review phase, a staged deployment may drift if a new deployment is made to its device, on any release. The deployment's activity status becomes `drifted`, and it can't be deployed until you [resolve the drift](/cfg-mgmt/deploy/staging-area#resolve-drift). Restaging returns it to `staged`. Editing archives it and stages a new deployment in its place. You can also archive it.
 
 <img src="https://assets.mirurobotics.com/docs/images/deployments/activity-status-review.light.svg" alt="Deployment activity status during review phase" className="block dark:hidden" />
 <img src="https://assets.mirurobotics.com/docs/images/deployments/activity-status-review.dark.svg" alt="Deployment activity status during review phase" className="hidden dark:block" />

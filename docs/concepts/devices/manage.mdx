@@ -42,7 +42,7 @@ To provision a device, visit the [device provisioning](/provision-devices/overvi
 You can change a device's name and description. To change its group,
 [move the device](#move-a-device) instead.
 
-To edit a device, navigate to the [Devices page](https://app.mirurobotics.com/devices),
+To edit a device, navigate to the Devices page,
 click the ellipses (...) of the device, and hit **Edit**.
 
 <Frame>
@@ -81,13 +81,13 @@ To ping a device, click the ellipses (...) of the device and hit **Ping**. Devic
 
 Archiving a device:
 
-- Sets its [status](/concepts/devices/overview#status) to `archived` and moves it from the **Active** tab of the Devices page to the **Archived** tab
+- Sets its status to `archived` and moves it from the **Active** tab of the Devices page to the **Archived** tab
 - Immediately invalidates the device's authentication session, so the Miru Agent can no
   longer connect to Miru or receive config updates
 - Prevents new deployments to the device
 - Frees up a device slot in your plan's device limit (archived devices do not count toward billing)
 
-Archiving keeps the device's full deployment and configuration history. No data is lost when archiving a device, and it can be [restored](#restore-an-archived-device) later.
+Archiving keeps the device's full deployment and configuration history. No data is lost when archiving a device, and it can be restored later.
 
 To archive a device, click the ellipses (...) of the device and hit **Archive**.
 
@@ -144,6 +144,5 @@ want to move or archive.
 </Frame>
 
 - **Move** <AdminBadge /> <GroupManagerBadge />: move the devices to a group, up to
-  1,000 at a time. See [Move a device](#move-a-device).
-- **Archive** <ProvisionerBadge />: archive the devices, up to 100 at a time. See
-  [Archive a device](#archive-a-device).
+  1,000 at a time.
+- **Archive** <ProvisionerBadge />: archive the devices, up to 100 at a time.
