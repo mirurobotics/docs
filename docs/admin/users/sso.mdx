@@ -29,7 +29,9 @@ SSO has two parts, both set up from your workspace's [Authentication page](https
 
 Once the connection to your IdP is active, all users with an email on a verified domain sign in through your IdP. All other sign-in methods (Google, email, etc.) stop working.
 
-Your IdP decides who can sign in to Miru and who can't. Be sure to configure your IdP to allow only the individuals who need access to Miru. Individuals who don't yet exist in Miru still get access: they are provisioned automatically the first time they sign in, via [just-in-time provisioning](#just-in-time-provisioning).
+Your IdP decides who can sign in to Miru and who can't. Be sure to configure your IdP to allow only the individuals who need access to Miru.
+
+Individuals who don't yet exist in Miru still get access: they are provisioned automatically the first time they sign in, via [just-in-time provisioning](#just-in-time-provisioning).
 
 Members whose email addresses are outside your verified domains can still sign in using any supported authentication method. To block them from your workspace, turn on [Require SSO](#require-sso).
 
@@ -55,13 +57,15 @@ Once you finish, your IdP shows as **Active** on the Authentication page.
 
 ### Verify your domain
 
-To verify an email domain, click **Add domain** under **Domains** on the [Authentication page](https://app.mirurobotics.com/settings/authentication).
+To verify an email domain, click **Add domain** under **Domains** on the Authentication page.
 
 <Frame>
   ![Add Domain Button](https://assets.mirurobotics.com/docs/images/users/sso/add-domain-button.v2.png)
 </Frame>
 
-The Admin Portal opens. Enter your domain, then add the TXT record it shows to your domain's DNS. Verification finishes once the record is visible, which can take a while depending on your DNS provider. The domain then shows as **Verified**.
+The Admin Portal opens. Enter your domain, then add the TXT record it shows to your domain's DNS.
+
+Verification finishes once the record is visible, which can take a while depending on your DNS provider. The domain then shows as **Verified**.
 
 To add another domain, click **Manage** under Domains and repeat these steps.
 
@@ -75,7 +79,7 @@ People on a verified domain don't need an invite. The first time they sign in th
 
 People who left your workspace and haven't joined another one rejoin the same way the next time they sign in. They get the default roles, not the roles they had before. [Suspended members](#remove-access) can't rejoin this way.
 
-To change the default roles, navigate to the [Authentication page](https://app.mirurobotics.com/settings/authentication) and pick roles under **Default roles**. Anyone who joins via just-in-time provisioning then receives these roles. Existing members keep their roles.
+To change the default roles, navigate to the Authentication page and pick roles under Default roles. Anyone who joins via just-in-time provisioning then receives these roles. Existing members keep their roles.
 
 <Frame>
   ![Default Roles](https://assets.mirurobotics.com/docs/images/users/sso/default-roles.v2.png)
@@ -85,7 +89,7 @@ To change the default roles, navigate to the [Authentication page](https://app.m
 
 Some people on your verified domains may already use another Miru workspace. Their accounts stay where they are but are required to sign in through your IdP.
 
-The **Other workspaces** list on the [Authentication page](https://app.mirurobotics.com/settings/authentication) enumerates these users by email. To bring someone into your workspace, click **Invite** next to their email.
+The **Other workspaces** list on the Authentication page enumerates these users by email. To bring someone into your workspace, click **Invite** next to their email.
 
 <Frame>
   ![Other Workspaces](https://assets.mirurobotics.com/docs/images/users/sso/other-workspaces.png)
@@ -104,7 +108,7 @@ Require SSO can be turned on once the connection to your IdP is active and at le
 
 ### Enable
 
-To require SSO, navigate to the [Authentication page](https://app.mirurobotics.com/settings/authentication) and turn on **Require SSO** under **Sign-in rules**.
+To require SSO, navigate to the Authentication page and turn on Require SSO under **Sign-in rules**.
 
 <Frame>
   ![Require SSO Toggle](https://assets.mirurobotics.com/docs/images/users/sso/require-sso-enable.v2.png)
@@ -112,7 +116,7 @@ To require SSO, navigate to the [Authentication page](https://app.mirurobotics.c
 
 ## Manage your connection  <OwnerBadge />
 
-To change your IdP settings, navigate to the [Authentication page](https://app.mirurobotics.com/settings/authentication) and click **Manage** next to your IdP. The Admin Portal opens.
+To change your IdP settings, navigate to the Authentication page and click **Manage** next to your IdP. The Admin Portal opens.
 
 <Frame>
   ![Manage Identity Provider](https://assets.mirurobotics.com/docs/images/users/sso/manage-button.png)
@@ -120,8 +124,12 @@ To change your IdP settings, navigate to the [Authentication page](https://app.m
 
 ### Renew a SAML certificate
 
-SAML certificates expire. Before yours does, the IT contact you entered during setup will receive email notifications about the expiry, with a link to renew it. To renew it yourself, click Manage next to your IdP and upload a new certificate in the Admin Portal. Do this before it expires: after that, sign-in through your IdP may fail, and people on your verified domains can't sign in another way.
+SAML certificates expire. Before yours does, the IT contact you entered during setup will receive email notifications about the expiry, with a link to renew it.
+
+To renew it yourself, click Manage next to your IdP and upload a new certificate in the Admin Portal. Renew it before it expires: after that, sign-in through your IdP may fail, and people on your verified domains can't sign in another way.
 
 ### Remove access
 
-Removing someone from the Miru app in your IdP stops them from signing in again. To end their access right away, also [suspend them](/admin/users/manage#suspend-a-member) in Miru. Suspended members can't rejoin by signing in through your IdP; to bring one back, [invite them back](/admin/users/manage#invite-a-member-back).
+Removing someone from the Miru app in your IdP stops them from signing in again. To end their access right away, also [suspend them](/admin/users/manage#suspend-a-member) in Miru.
+
+Suspended members can't rejoin by signing in through your IdP; to bring one back, [invite them back](/admin/users/manage#invite-a-member-back).
