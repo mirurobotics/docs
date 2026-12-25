@@ -1,3 +1,4 @@
+min_coverage: 93
 lint:
   paths: .
   exclude: tempdir
