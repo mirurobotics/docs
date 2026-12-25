@@ -60,8 +60,16 @@ describe("links", () => {
     render(<Component version={version} />);
     const reference = screen.getByRole("link", { name: version });
     const spec = screen.getByRole("link", { name: "Download YAML" });
-    expect(reference.getAttribute("href")).toMatch(`/${api}-api/${path}`);
+    const page = `/references/${api}-api/${path}`;
+    expect(reference.getAttribute("href")).toBe(page);
     expect(spec.getAttribute("href")).toMatch(`/openapi/${api}/${path}.yaml`);
+  });
+
+  it("should link and badge the same Platform API version", () => {
+    render(<platform.PlatformApiLink {...ENDPOINT} />);
+    render(<platform.PlatformApiBadge {...ENDPOINT} />);
+    const [link, badge] = screen.getAllByRole("link");
+    expect(badge.getAttribute("href")).toBe(link.getAttribute("href"));
   });
 
   it("should leave a card without a link alone", () => {

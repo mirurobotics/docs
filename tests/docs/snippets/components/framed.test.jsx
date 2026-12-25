@@ -36,6 +36,7 @@ describe("Framed", () => {
     const props = { background: "/background.png", borderWidth };
     const { container } = render(<Framed {...props} outerRadius={radius} />);
     const { style } = container.querySelector(BACKGROUND);
+    expect(style.backgroundImage).toContain("/background.png");
     expect(cutCorners(style.maskImage)).toEqual(corners);
   });
 });

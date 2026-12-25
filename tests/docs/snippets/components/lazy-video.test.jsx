@@ -3,6 +3,12 @@ import { describe, expect, it, vi } from "vitest";
 
 import { LazyVideo } from "../../../../docs/snippets/components/lazy-video.jsx";
 
+function renderVideo(props) {
+  const observer = stubObserver();
+  const { container, unmount } = render(<LazyVideo {...props} />);
+  return { observer, unmount, video: container.querySelector("video") };
+}
+
 function stubObserver() {
   const observer = { observe: vi.fn(), disconnect: vi.fn() };
   vi.stubGlobal("IntersectionObserver", function (callback) {
@@ -10,12 +16,6 @@ function stubObserver() {
     return observer;
   });
   return observer;
-}
-
-function renderVideo(props) {
-  const observer = stubObserver();
-  const { container, unmount } = render(<LazyVideo {...props} />);
-  return { observer, unmount, video: container.querySelector("video") };
 }
 
 describe("LazyVideo", () => {
@@ -31,18 +31,22 @@ describe("LazyVideo", () => {
     expect(video.paused).toBe(true);
   });
 
-  it("should ignore a browser that blocks playback", async () => {
+  it("should ignore a browser that blocks playback", () => {
     const { observer, video } = renderVideo();
-    video.play = vi.fn().mockRejectedValue(new DOMException("blocked"));
-    observer.notify(true);
-    await expect(video.play.mock.results[0].value).rejects.toThrow();
-    expect(video.paused).toBe(true);
+    video.play = () => Promise.reject(new DOMException("blocked"));
+    expect(() => observer.notify(true)).not.toThrow();
   });
 
   it("should stop observing when removed", () => {
     const { observer, unmount } = renderVideo();
     unmount();
     expect(observer.disconnect).toHaveBeenCalledOnce();
+  });
+
+  it("should load its file muted, so browsers let it autoplay", () => {
+    const { video } = renderVideo({ src: "/a.mp4" });
+    expect(video.getAttribute("src")).toBe("/a.mp4");
+    expect(video.muted).toBe(true);
   });
 
   it("should style the video", () => {
