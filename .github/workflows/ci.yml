@@ -47,6 +47,9 @@ jobs:
 
   ts-test:
     runs-on: ubuntu-latest # standard GitHub-hosted runners are free in public repos
+    timeout-minutes: 5
+    permissions:
+      contents: read
 
     steps:
       - name: Check out repository

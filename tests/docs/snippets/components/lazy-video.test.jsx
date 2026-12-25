@@ -43,6 +43,12 @@ describe("LazyVideo", () => {
     expect(observer.disconnect).toHaveBeenCalledOnce();
   });
 
+  it("should load its file muted, so browsers let it autoplay", () => {
+    const { video } = renderVideo({ src: "/a.mp4" });
+    expect(video.getAttribute("src")).toBe("/a.mp4");
+    expect(video.muted).toBe(true);
+  });
+
   it("should style the video", () => {
     const { video } = renderVideo({ className: "a", aspectRatio: "16 / 9" });
     expect(video.className).toBe("w-full a");
