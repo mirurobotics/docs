@@ -14,12 +14,12 @@ type fakeStore struct {
 	puts  map[string]string
 }
 
-func (f *fakeStore) etag(_ context.Context, key string) (string, bool, error) {
+func (f *fakeStore) find(_ context.Context, key string) (object, error) {
 	if key == "docs/broken.png" {
-		return "", false, errors.New("head failed")
+		return object{}, errors.New("head failed")
 	}
 	etag, ok := f.etags[key]
-	return etag, ok, nil
+	return object{exists: ok, etag: etag}, nil
 }
 
 func (f *fakeStore) putNew(

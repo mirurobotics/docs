@@ -13,17 +13,25 @@ const (
 
 // Check flags wrong-shell continuations and missing or differing Bash/PowerShell twins.
 func Check(file string, lines []string) []analysis.Violation {
-	blocks, groups := scan(lines)
+	scanned := scan(lines)
 	var violations []analysis.Violation
-	for _, b := range blocks {
+	for _, b := range scanned.blocks {
 		if msg := wrongContinuation(b); msg != "" {
 			violations = append(violations, violation(file, b.line, msg)...)
 		}
 	}
-	for _, group := range groups {
+	for _, group := range scanned.groups {
 		violations = append(violations, checkGroup(file, group)...)
 	}
 	return violations
+}
+
+func scan(lines []string) scanner {
+	var scn scanner
+	for i, line := range lines {
+		scn.scanLine(i+1, line)
+	}
+	return scn
 }
 
 type block struct {
@@ -31,14 +39,6 @@ type block struct {
 	title string
 	line  int
 	body  []string
-}
-
-func scan(lines []string) ([]*block, [][]*block) {
-	var scn scanner
-	for i, line := range lines {
-		scn.scanLine(i+1, line)
-	}
-	return scn.blocks, scn.groups
 }
 
 func checkGroup(file string, group []*block) []analysis.Violation {
@@ -149,21 +149,21 @@ func (s *scanner) scanLine(lineNum int, line string) {
 
 func (s *scanner) openBlock(lineNum int, trimmed, marker string) {
 	s.fence = marker
-	lang, title := fenceInfo(trimmed, marker)
-	s.open = &block{lang: lang, title: title, line: lineNum}
+	s.open = newBlock(lineNum, strings.TrimPrefix(trimmed, marker))
 	s.blocks = append(s.blocks, s.open)
 	if s.inGroup {
 		s.current = append(s.current, s.open)
 	}
 }
 
-func fenceInfo(trimmed, fence string) (lang, title string) {
-	fields := strings.Fields(strings.TrimPrefix(trimmed, fence))
+func newBlock(lineNum int, fenceInfo string) *block {
+	b := &block{line: lineNum}
+	fields := strings.Fields(fenceInfo)
 	if len(fields) > 0 {
-		lang = fields[0]
+		b.lang = fields[0]
 	}
 	if len(fields) > 1 {
-		title = fields[1]
+		b.title = fields[1]
 	}
-	return lang, title
+	return b
 }

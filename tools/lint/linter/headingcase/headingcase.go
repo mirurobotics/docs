@@ -150,14 +150,14 @@ func (c *checker) checkTitle(file string, lines []string) []analysis.Violation {
 		if c.title.FindStringSubmatch(line) == nil {
 			continue
 		}
-		value, valueByteOffset := titleValueAndOffset(line)
-		if !c.casingViolation(value) {
+		title := parseTitle(line)
+		if !c.casingViolation(title.value) {
 			return nil
 		}
 		return []analysis.Violation{{
 			File:    file,
 			Line:    i + 1,
-			Col:     valueByteOffset + 1,
+			Col:     title.offset + 1,
 			Message: Message,
 		}}
 	}
@@ -199,7 +199,12 @@ func (c *checker) maskHeading(text string) string {
 	return text
 }
 
-func titleValueAndOffset(line string) (string, int) {
+type titleValue struct {
+	value  string
+	offset int
+}
+
+func parseTitle(line string) titleValue {
 	idx := len("title:")
 	for idx < len(line) && (line[idx] == ' ' || line[idx] == '\t') {
 		idx++
@@ -213,7 +218,7 @@ func titleValueAndOffset(line string) (string, int) {
 			idx++
 		}
 	}
-	return value, idx
+	return titleValue{value: value, offset: idx}
 }
 
 func stripOuterPunct(token string) string { return strings.Trim(token, outerPunct) }

@@ -32,19 +32,20 @@ type r2 struct {
 	name   string
 }
 
-func (b r2) etag(ctx context.Context, key string) (string, bool, error) {
+func (b r2) find(ctx context.Context, key string) (object, error) {
 	out, err := b.client.HeadObject(ctx, &s3.HeadObjectInput{
 		Bucket: aws.String(b.name),
 		Key:    aws.String(key),
 	})
 	var notFound *types.NotFound
 	if errors.As(err, &notFound) {
-		return "", false, nil
+		return object{}, nil
 	}
 	if err != nil {
-		return "", false, fmt.Errorf("head %s: %w", key, err)
+		return object{}, fmt.Errorf("head %s: %w", key, err)
 	}
-	return strings.Trim(aws.ToString(out.ETag), `"`), true, nil
+	etag := strings.Trim(aws.ToString(out.ETag), `"`)
+	return object{exists: true, etag: etag}, nil
 }
 
 func (b r2) putNew(
