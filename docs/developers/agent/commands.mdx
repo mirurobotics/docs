@@ -116,7 +116,13 @@ To check the version of the agent, run the following command on the device:
     systemctl status miru
     ```
 
-    The service is `active (running)` when the agent is running as expected, `inactive (dead)` when it is stopped, and `failed` when it exited with an error, such as when it could not start. Agent versions prior to [v0.11.0](/changelog/agent#v0-11-0) show `inactive (dead)` when they cannot start.
+    The service is:
+
+    - `active (running)` when the agent is running as expected
+    - `inactive (dead)` when it is stopped
+    - `failed` when it exited with an error, such as when it could not start
+
+    Agent versions prior to [v0.11.0](/changelog/agent#v0-11-0) show `inactive (dead)` when they cannot start.
   </Tab>
   <Tab title="Windows">
     To check the status of the agent, use `Get-Service`.
@@ -209,7 +215,7 @@ This does not immediately [stop](/developers/agent/commands#stop) the agent—it
     systemctl disable miru.socket miru.service
     ```
 
-    Disable both units. If only `miru.service` is disabled, the first [Device API](/developers/device-api/overview) request after boot starts the agent.
+    Disable both units. If only `miru.service` is disabled, the first Device API request after boot starts the agent.
   </Tab>
   <Tab title="Windows">
     ```powershell PowerShell
@@ -220,7 +226,7 @@ This does not immediately [stop](/developers/agent/commands#stop) the agent—it
 
 ### Enable
 
-Enabling the agent allows it to start automatically on boot. This is the default behavior after installation and only needs to be done if the agent has been [disabled](/developers/agent/commands#disable).
+Enabling the agent allows it to start automatically on boot. This is the default behavior after installation and only needs to be done if the agent has been disabled.
 
 Enabling the agent will not immediately start it—it will still need to be [started](/developers/agent/commands#start) manually.
 

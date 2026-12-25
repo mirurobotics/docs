@@ -52,7 +52,7 @@ When a deployment is deployed from the dashboard or Platform API, the control pl
 
 **2. Manual request (REST API)**
 
-Oftentimes it's beneficial to manually trigger a sync cycle from an on-device application to ensure that the local state is in sync with the control plane's state. A local application can request the agent perform a sync cycle via the [Device API](/developers/device-api/overview).
+A local application can request a sync cycle via the [Device API](/developers/device-api/overview) to ensure that the device's local state is in sync with the control plane's state.
 
 <img src="https://assets.mirurobotics.com/docs/images/agent/architecture/rest-trigger.light.svg" alt="REST trigger sequence" className="block dark:hidden" />
 <img src="https://assets.mirurobotics.com/docs/images/agent/architecture/rest-trigger.dark.svg" alt="REST trigger sequence" className="hidden dark:block" />
@@ -71,7 +71,10 @@ Miru takes a declarative approach to deployments. Each deployment has a [target 
 
 During each sync, the agent compares these two states and determines the appropriate action to transition a deployment from its current state to its target state.
 
-For example, when the control plane sets a deployment's target to `deployed`, the agent copies the configuration files to the appropriate location on the device's file system. When the control plane sets a target to `archived`, the agent removes the deployment's files from the file system.
+For example, when the control plane sets a deployment's target to:
+
+- `deployed`, the agent copies the configuration files to the appropriate location on the device's file system
+- `archived`, the agent removes the deployment's files from the file system
 
 ### Atomicity
 
@@ -81,13 +84,15 @@ It is not possible for some of the new deployment's config instances to be writt
 
 ### Failure and retry
 
-If a deployment fails (for example, because a config file can't be written), the agent does not immediately retry. Instead, it enters a cooldown period that starts at 30 seconds and doubles with each consecutive failure, up to 24 hours. This prevents the agent from repeatedly attempting a broken deployment and consuming resources.
+If a deployment fails (for example, because a config file can't be written), the agent does not immediately retry. Instead, it enters a cooldown period that starts at 30 seconds and doubles with each consecutive failure, up to 24 hours.
 
-Once the cooldown expires, the agent syncs again and retries the deployment. If the deployment eventually succeeds, the retry state resets and the agent resumes normal operation.
+The cooldown prevents the agent from repeatedly attempting a broken deployment and consuming resources. Once it expires, the agent syncs again and retries the deployment.
+
+If the deployment eventually succeeds, the retry state resets and the agent resumes normal operation.
 
 ### Offline resilience
 
 The agent persists all state locally on the device, including deployment metadata and configuration file content. If the device loses network connectivity:
 
-- Configurations that are already deployed remain on the file system and continue to be served by the local [REST API](/developers/device-api/overview)
+- Configurations that are already deployed remain on the file system and continue to be served by the local REST API
 - Status updates are persisted on disk and sent to the control plane as soon as the agent reconnects

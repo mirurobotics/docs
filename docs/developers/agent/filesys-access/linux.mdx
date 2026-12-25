@@ -103,7 +103,7 @@ To grant these permissions, follow the instructions in [Granting access](#granti
 
 ## Data uploads
 
-To upload files from disk, the agent **reads** the files matched by a [file
+To upload files from disk, the agent reads the files matched by a [file
 rule's](/data-uploads/concepts/file-rules/overview) `source.glob` and streams them to
 your bucket. 
 
@@ -150,15 +150,16 @@ To read a given file, the `miru` user requires the following Unix permissions:
 
 To grant these permissions, follow the instructions in [Granting access](#granting-access).
 
-Uploads are read-only — the `miru` user does **not** need write access to the source
+Uploads are read-only — the `miru` user does not need write access to the source
 files, unless the rule also deletes them, covered next.
 
 ### Deleting local files
 
 If a file rule has a [`retention`](/data-uploads/concepts/file-rules/rule-definition#retention) block,
-the agent removes each matching file once its retention guarantee ends. Deleting a file
-requires **write (`w`)** access to its **parent directory** (to remove the directory
-entry), so grant the `miru` user `r`, `w`, and `x` on the directory in that case:
+the agent removes each matching file once its retention guarantee ends.
+
+Deleting a file requires write (`w`) access to its parent directory (to remove the
+directory entry), so for these rules, grant the `miru` user `r`, `w`, and `x` on the directory:
 
 | Path | Permissions |
 |------|----------------------|
@@ -167,7 +168,7 @@ entry), so grant the `miru` user `r`, `w`, and `x` on the directory in that case
 | `/var/log` | execute (`x`) |
 | `/var` | execute (`x`) |
 
-To grant these permissions, follow the instructions in [Granting access](#granting-access).
+To grant these permissions, follow the instructions in Granting access.
 
 ## Granting access
 
@@ -179,10 +180,9 @@ There are two common methods for granting a user (the `miru` user) access to a g
 Since standard Unix permissions are the most familiar, you'll likely find them simpler
 to work with. We recommend starting here.
 
-However, you may find that changing ownership or group is not possible or desirable. In
-this case, ACLs may be a better fit. ACLs provide flexibility by allowing you to retain
-existing permissions for a given path while granting the `miru` user or group the
-required permissions.
+However, if changing ownership or group is not possible or desirable, ACLs may be a better
+fit. They retain a path's existing permissions while granting the `miru` user or group the
+required ones.
 
 ### Standard Unix permissions
 
