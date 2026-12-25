@@ -30,15 +30,15 @@ func ParseSingleImport(lineNum int, line string) *ParsedImport {
 		return nil
 	}
 	rest := strings.TrimLeft(strings.TrimPrefix(line, "import "), " \t")
-	names, rest, ok := parseImportBindings(rest)
+	bindings, ok := parseImportBindings(rest)
 	if !ok {
 		return nil
 	}
-	path, ok := ExtractImportPath(rest)
+	path, ok := ExtractImportPath(bindings.rest)
 	if !ok {
 		return nil
 	}
-	return &ParsedImport{Line: lineNum, Raw: line, Names: names, Path: path}
+	return &ParsedImport{Line: lineNum, Raw: line, Names: bindings.names, Path: path}
 }
 
 // ImportedName represents a single binding from an import statement.
@@ -47,25 +47,31 @@ type ImportedName struct {
 	IsNamed bool // true if from { } syntax (named import)
 }
 
-func parseImportBindings(rest string) ([]ImportedName, string, bool) {
+type importBindings struct {
+	names []ImportedName
+	rest  string
+}
+
+func parseImportBindings(rest string) (importBindings, bool) {
 	if strings.HasPrefix(rest, "{") {
 		return parseNamedBindings(rest)
 	}
 	fromIdx := strings.Index(rest, " from ")
 	if fromIdx < 0 {
-		return nil, "", false
+		return importBindings{}, false
 	}
 	token := strings.TrimSpace(rest[:fromIdx])
 	if token == "" {
-		return nil, "", false
+		return importBindings{}, false
 	}
-	return []ImportedName{{Name: token}}, rest[fromIdx:], true
+	names := []ImportedName{{Name: token}}
+	return importBindings{names: names, rest: rest[fromIdx:]}, true
 }
 
-func parseNamedBindings(rest string) ([]ImportedName, string, bool) {
+func parseNamedBindings(rest string) (importBindings, bool) {
 	end := strings.Index(rest, "}")
 	if end < 0 {
-		return nil, "", false
+		return importBindings{}, false
 	}
 	var names []ImportedName
 	for _, part := range strings.Split(rest[1:end], ",") {
@@ -73,7 +79,7 @@ func parseNamedBindings(rest string) ([]ImportedName, string, bool) {
 			names = append(names, ImportedName{Name: name, IsNamed: true})
 		}
 	}
-	return names, rest[end+1:], true
+	return importBindings{names: names, rest: rest[end+1:]}, true
 }
 
 // ExtractImportPath returns the contents of the last quoted string in rest, if any.

@@ -30,7 +30,8 @@ func Check(contentRoot string) []analysis.Violation {
 
 func validate(docsJSONBytes []byte, contentRoot string) []analysis.Violation {
 	var parsed map[string]any
-	if err := json.Unmarshal(docsJSONBytes, &parsed); err != nil {
+	err := json.Unmarshal(docsJSONBytes, &parsed) //nolint:stdjson // core is private
+	if err != nil {
 		return []analysis.Violation{{
 			File:    "docs.json",
 			Line:    1,

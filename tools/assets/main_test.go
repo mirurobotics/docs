@@ -72,7 +72,7 @@ func TestRun_Errors(t *testing.T) {
 }
 
 func TestRun_Publish(t *testing.T) {
-	fake, _ := newFakeR2(t)
+	fake := newFakeR2(t)
 	repository := newRepo(t)
 	base := commit(t, repository, nil)
 	head := commit(t, repository, map[string]string{
@@ -97,7 +97,7 @@ func TestRun_Publish(t *testing.T) {
 }
 
 func TestRun_PublishErrors(t *testing.T) {
-	fake, _ := newFakeR2(t)
+	fake := newFakeR2(t)
 	repository := newRepo(t)
 	commit(t, repository, nil)
 	settings := map[string]string{"R2_ENDPOINT": fake.url, "R2_BUCKET": "bucket"}

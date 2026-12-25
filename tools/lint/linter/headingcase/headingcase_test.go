@@ -227,8 +227,8 @@ func TestCheck_FrontmatterTitle(t *testing.T) {
 func runCheckCases(t *testing.T, cases []checkCase) {
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
-			lines, spans := build(tc.content)
-			violations := Check("test.mdx", lines, spans)
+			scanned := scanPage(tc.content)
+			violations := Check("test.mdx", scanned.lines, scanned.spans)
 			if len(violations) != tc.wantCount {
 				t.Fatalf(
 					"violations count = %d, want %d; violations=%+v",
@@ -254,12 +254,17 @@ func runCheckCases(t *testing.T, cases []checkCase) {
 	}
 }
 
-func build(content string) ([]string, [][]analysis.ProseSpan) {
+type page struct {
+	lines []string
+	spans [][]analysis.ProseSpan
+}
+
+func scanPage(content string) page {
 	lines := strings.Split(content, "\n")
 	scanner := analysis.NewScanner()
 	spans := make([][]analysis.ProseSpan, len(lines))
 	for i, line := range lines {
 		spans[i] = scanner.ScanLine(line)
 	}
-	return lines, spans
+	return page{lines: lines, spans: spans}
 }
