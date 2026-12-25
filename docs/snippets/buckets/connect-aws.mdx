@@ -6,13 +6,14 @@
       ![+ Bucket button on the Buckets page](https://assets.mirurobotics.com/docs/images/buckets/add-bucket.png)
     </Frame>
 
-    Switch to the **S3** tab, copy your workspace's **External ID**, and set it as a
-    variable — the trust policy in a later step pins to this value so that only Miru,
-    acting on behalf of your workspace, can assume the role.
+    Switch to the **S3** tab and copy your workspace's **External ID**.
 
     <Frame>
       ![External ID on the S3 tab of the Add Bucket dialog](https://assets.mirurobotics.com/docs/images/buckets/aws-external-id.png)
     </Frame>
+
+    Set the external ID as a variable. The trust policy in a later step pins to this
+    value so that only Miru, acting on behalf of your workspace, can assume the role.
 
     ```bash
     EXTERNAL_ID="<external-id>"

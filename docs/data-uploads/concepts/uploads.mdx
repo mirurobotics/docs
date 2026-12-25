@@ -178,9 +178,10 @@ Agent stops retrying a failing upload when any of these is true:
   ran for 30 minutes or longer
 - 7 days have passed since the agent first observed the file
 
-If Miru never accepted the upload, no upload is recorded.
+The agent doesn't try the file again unless its contents change. If Miru never accepted
+the upload, no upload is recorded.
 
-The agent doesn't try the file again unless its contents change. If the file rule sets
+If the file rule sets
 [`require_upload: true`](/data-uploads/concepts/file-rules/rule-definition#param-require-upload),
 the file stays on the device. Otherwise, a rule with a `retention` block deletes the file
 after `ttl_secs`, even if its upload was abandoned.

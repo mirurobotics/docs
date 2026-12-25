@@ -90,9 +90,12 @@ on the bucket and select **Edit**.
 
 <PlatformUnsupportedBadge />
 
-Deleting a bucket is only possible if there are no file rules associated with the bucket,
-the [backup settings](/admin/backups/set-up#change-where-backups-go) don't point at it, and
-no backup has run to it.
+Deleting a bucket is only possible if all of these are true:
+
+- no file rules are associated with it
+- the [backup settings](/admin/backups/set-up#change-where-backups-go) don't point at it
+- no backup has run to it
+
 Otherwise, you must archive the bucket instead, or first change where backups go.
 
 On the Buckets page, click the ellipses (...)
