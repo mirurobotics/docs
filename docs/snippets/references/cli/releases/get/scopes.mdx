@@ -4,4 +4,4 @@ If looking up a release from a [CI pipeline](/developers/ci/overview), the follo
 
 An API key with `releases:manage` already includes this scope.
 
-To also show the commit, schemas and file rules, the key needs `git_commits:read`, `config_schemas:read` and `file_rules:read`. Without them, the command leaves those lines out.
+To also show the commit, schemas and file rules, the key needs `git_commits:read`, `config_schemas:read` and `file_rules:read`. Without one, its line shows `no permission` and the scope it needs.
