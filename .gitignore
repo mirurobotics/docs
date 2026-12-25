@@ -15,8 +15,6 @@ videos/
 /changelog/
 
 node_modules/
-
-# test coverage
 coverage/
 
 # lint compiled binary
