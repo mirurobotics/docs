@@ -100,8 +100,13 @@ To archive a device, click the ellipses (...) of the device and hit **Archive**.
 Archived devices can't be unarchived directly. To bring an archived device back, you
 must [reprovision](/provision-devices/reprovision) it: open the Archived tab, click the
 ellipses (...) of the device, hit **Reprovision**, and run the command from the dialog on
-the device. The device returns to `activating` and then `online`, and keeps its deployment
-history.
+the device.
+
+<Frame>
+  ![Archived Device Ellipses Dropdown](https://assets.mirurobotics.com/docs/images/devices/manage/restore-menu.png)
+</Frame>
+
+The device returns to `activating` and then `online`, and keeps its deployment history.
 
 Reprovisioning requires Miru Agent `v0.9.0` or later, so
 [upgrade the agent](/developers/agent/install#upgrade) on older devices before archiving
