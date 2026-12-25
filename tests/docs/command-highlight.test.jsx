@@ -13,11 +13,6 @@ const KINDS = {
   "#CF222E #D7BA7D": "continuation",
 };
 
-function codeBlock(language, lines) {
-  const spans = lines.map((line) => `<span class="line">${line}</span>`);
-  return `<code language="${language}">${spans.join("\n")}</code>`;
-}
-
 async function highlight(language, ...lines) {
   const lastBlock = codeBlock("shellscript", ["last"]);
   const html = { __html: codeBlock(language, lines) + lastBlock };
@@ -26,6 +21,11 @@ async function highlight(language, ...lines) {
   const lastLine = rendered.pop();
   await waitFor(() => expect(lastLine.dataset.highlighted).toBe("true"));
   return rendered;
+}
+
+function codeBlock(language, lines) {
+  const spans = lines.map((line) => `<span class="line">${line}</span>`);
+  return `<code language="${language}">${spans.join("\n")}</code>`;
 }
 
 function tokensOf(line) {

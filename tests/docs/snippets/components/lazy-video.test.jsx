@@ -3,6 +3,12 @@ import { describe, expect, it, vi } from "vitest";
 
 import { LazyVideo } from "../../../../docs/snippets/components/lazy-video.jsx";
 
+function renderVideo(props) {
+  const observer = stubObserver();
+  const { container, unmount } = render(<LazyVideo {...props} />);
+  return { observer, unmount, video: container.querySelector("video") };
+}
+
 function stubObserver() {
   const observer = { observe: vi.fn(), disconnect: vi.fn() };
   vi.stubGlobal("IntersectionObserver", function (callback) {
@@ -10,12 +16,6 @@ function stubObserver() {
     return observer;
   });
   return observer;
-}
-
-function renderVideo(props) {
-  const observer = stubObserver();
-  const { container, unmount } = render(<LazyVideo {...props} />);
-  return { observer, unmount, video: container.querySelector("video") };
 }
 
 describe("LazyVideo", () => {
