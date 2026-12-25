@@ -12,7 +12,7 @@ Test: if the reader would find out just by clicking, cut it. For example, write 
 
 Links and bold help only while they stand out. Repeated or decorative ones hide the few that matter.
 
-Link a page once, where the reader first needs it, and use plain text after that. This covers dashboard pages too: link the Releases page in the first step that opens it, then write "On the Releases page". Count the links that imported snippets add. Link again only when the new link goes to a different section that the reader needs for that step. Leave a passing mention plain: in "Its Overview tab shows its Git commit and file rules", nothing needs a link.
+Link a page once, where the reader first needs it, and use plain text after that. This covers dashboard pages too: link the Releases page in the first step that opens it, then write "On the Releases page". Count the links that imported snippets add. Link again only when a reader who jumps to a later section would be stuck without it, such as a step that depends on another guide, or when the new link goes to a different section they need for that step. Leave a passing mention plain: in "Its Overview tab shows its Git commit and file rules", nothing needs a link.
 
 Bold a tab, button, field or section name the reader has to find on screen, the first time it appears on the page. Also bold a term where it's defined, and the label that starts a list item. Don't bold for emphasis, and don't bold code or symbols such as `expand` or (...).
 
