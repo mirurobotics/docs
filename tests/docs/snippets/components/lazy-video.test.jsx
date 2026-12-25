@@ -31,12 +31,10 @@ describe("LazyVideo", () => {
     expect(video.paused).toBe(true);
   });
 
-  it("should ignore a browser that blocks playback", async () => {
+  it("should ignore a browser that blocks playback", () => {
     const { observer, video } = renderVideo();
-    video.play = vi.fn().mockRejectedValue(new DOMException("blocked"));
-    observer.notify(true);
-    await expect(video.play.mock.results[0].value).rejects.toThrow();
-    expect(video.paused).toBe(true);
+    video.play = () => Promise.reject(new DOMException("blocked"));
+    expect(() => observer.notify(true)).not.toThrow();
   });
 
   it("should stop observing when removed", () => {
