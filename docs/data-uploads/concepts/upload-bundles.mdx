@@ -27,7 +27,7 @@ single device, such as every file from one recording or run.
 <ParamField path="capture_keys" type="string[]">
   <ImmutableBadge />
 
-  The capture keys from [upload.bundle](/data-uploads/concepts/file-rules/rule-definition#param-bundle) of the file rule that created the bundle. 
+  The capture keys from `upload.bundle` of the file rule that created the bundle. 
   
   Capture keys do not affect membership, only captured values do. See [Same capture values](#same-capture-values).
 
@@ -297,7 +297,7 @@ Below are some examples of captured values and whether they would join the same 
     | Upload A | `[mission, run]` | `["01", "02"]` |
     | Upload B | `[mission, run]` | `["01", "02"]` |
 
-    **Explanation:** Both uploads captured `["01", "02"]` in that order.
+    Explanation: Both uploads captured `["01", "02"]` in that order.
 
   </Accordion>
   <Accordion title="Keys differ, values and order match">
@@ -307,7 +307,7 @@ Below are some examples of captured values and whether they would join the same 
     | Upload A | `[mission, run]` | `["01", "02"]` |
     | Upload B | `[session, id]` | `["01", "02"]` |
 
-    **Explanation:** Capture keys are ignored. Both uploads captured `["01", "02"]` in that order.
+    Explanation: Capture keys are ignored. Both uploads captured `["01", "02"]` in that order.
 
   </Accordion>
 </AccordionGroup>
@@ -322,7 +322,7 @@ Below are some examples of captured values and whether they would join the same 
     | Upload A | `[mission, run]` | `["02", "01"]` |
     | Upload B | `[mission, run]` | `["01", "02"]` |
 
-    **Explanation:** Both uploads captured `01` and `02`, but in opposite order.
+    Explanation: Both uploads captured `01` and `02`, but in opposite order.
 
   </Accordion>
   <Accordion title="A value differs">
@@ -332,7 +332,7 @@ Below are some examples of captured values and whether they would join the same 
     | Upload A | `[mission, run]` | `["03", "02"]` |
     | Upload B | `[mission, run]` | `["01", "02"]` |
 
-    **Explanation:** The first capture value is `03` vs `01`.
+    Explanation: The first capture value is `03` vs `01`.
 
   </Accordion>
   <Accordion title="Fewer values">
@@ -342,7 +342,7 @@ Below are some examples of captured values and whether they would join the same 
     | Upload A | `[mission, run]` | `["01", "02"]` |
     | Upload B | `[mission]` | `["01"]` |
 
-    **Explanation:** One upload captured two values and the other captured one.
+    Explanation: One upload captured two values and the other captured one.
 
   </Accordion>
 </AccordionGroup>

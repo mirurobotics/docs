@@ -8,7 +8,7 @@ deleted unless they change afterward. See
 [deployment](/data-uploads/concepts/file-rules/overview#deployment).
 
 <ParamField path="require_upload" type="boolean">
-  Whether a file must have its upload durably confirmed before it may be deleted. Must be set when the rule has an [`upload`](/data-uploads/concepts/file-rules/rule-definition#uploads) block.
+  Whether a file must have its upload durably confirmed before it may be deleted. Must be set when the rule has an `upload` block.
 
   - `true` — files are *never* deleted before their upload is confirmed. 
   - `false` — upload is best-effort; files may be deleted once they are eligible, even if their upload has not completed.
