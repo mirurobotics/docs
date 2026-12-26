@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from output import write_line
-from script import ScriptError, run_script
+from script import ScriptError, exit_code
 from spec import (
     Operation,
     load_spec,
@@ -88,4 +88,4 @@ def scope_table(scopes: list[dict[str, Any]]) -> str:
 
 
 if __name__ == "__main__":
-    sys.exit(run_script(main))
+    sys.exit(exit_code(main))

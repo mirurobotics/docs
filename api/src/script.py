@@ -9,7 +9,7 @@ class ScriptError(Exception):
     pass
 
 
-def run_script(run: Callable[[], None]) -> int:
+def exit_code(run: Callable[[], None]) -> int:
     try:
         run()
     except ScriptError as err:

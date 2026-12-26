@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Any
 
 from output import write_line
-from script import ScriptError, run_script
+from script import ScriptError, exit_code
 from spec import load_spec
 
 
@@ -191,4 +191,4 @@ def enum_lines(enum_desc: str, enum_values: list[Any]) -> list[str]:
 
 
 if __name__ == "__main__":
-    sys.exit(run_script(main))
+    sys.exit(exit_code(main))
