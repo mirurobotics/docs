@@ -26,6 +26,16 @@ func TestCheck_NoViolations(t *testing.T) {
 		}
 	})
 
+	t.Run("name with dollar sign", func(t *testing.T) {
+		content := `import $Framed from '/snippets/components/framed.jsx';
+
+<$Framed />`
+		violations := Check("test.mdx", strings.Split(content, "\n"))
+		if len(violations) != 0 {
+			t.Errorf("expected 0 violations, got %d: %v", len(violations), violations)
+		}
+	})
+
 	t.Run("no imports", func(t *testing.T) {
 		violations := Check("test.mdx", []string{"# Hello"})
 		if len(violations) != 0 {
@@ -42,6 +52,16 @@ Some text without the component.`
 		violations := Check("test.mdx", strings.Split(content, "\n"))
 		if len(violations) != 1 {
 			t.Errorf("expected 1 violation, got %d", len(violations))
+		}
+	})
+
+	t.Run("name only inside a longer identifier is unused", func(t *testing.T) {
+		content := `import Framed from '/snippets/components/framed.jsx';
+
+<FramedImage /> <$Framed />`
+		violations := Check("test.mdx", strings.Split(content, "\n"))
+		if len(violations) != 1 {
+			t.Errorf("expected 1 violation, got %d: %v", len(violations), violations)
 		}
 	})
 
