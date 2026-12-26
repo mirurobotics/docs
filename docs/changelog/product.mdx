@@ -10,6 +10,77 @@ import { LazyVideo } from '/snippets/components/lazy-video.jsx';
 import { Separator } from '/snippets/components/separator.jsx';
 
 <div className="changelog-page">
+  <Update label="December 18, 2026">
+    ## Single Sign-On
+
+    Your team can now sign in to Miru through your company's identity provider, such as Okta,
+    Microsoft Entra ID, or Google Workspace. Any provider that supports SAML or OIDC works.
+
+    <Framed background="https://assets.mirurobotics.com/docs/changelog/26-12-18/background.jpeg" image="https://assets.mirurobotics.com/docs/changelog/26-12-18/single-sign-on.png" borderWidth="24px" innerRadius="8px" />
+
+    Once your connection is active, everyone with an email on a verified domain signs in
+    through your identity provider, and other sign-in methods stop working for them. New people
+    join your workspace the first time they sign in, so they don't need an invite.
+
+    SSO is available on the Enterprise plan. The workspace owner sets it up on the
+    [Authentication page](https://app.mirurobotics.com/settings/authentication).
+
+    [Single sign-on »](/admin/users/sso)
+
+    ## Sign In with Microsoft
+
+    Miru has a new sign-in page, where you can now sign in with your Microsoft account as an
+    alternative to Google or email.
+  </Update>
+
+  <Update label="December 14, 2026">
+    ## Browse Schemas in the Editor
+
+    The config editor can now show every field a config's schema allows, including the ones
+    your file doesn't set yet. Open the schema panel and select **Browse** to search the fields
+    and jump to where each one is set.
+
+    <Framed background="https://assets.mirurobotics.com/docs/changelog/26-12-14/background.jpeg" image="https://assets.mirurobotics.com/docs/changelog/26-12-14/browse-schema.png" borderWidth="28px 28px 0 28px" innerRadius="8px 8px 0 0" />
+
+    Click a missing field to preview the exact lines it adds, then add it to the file.
+
+    Browsing works for JSON and YAML configs with a JSON Schema.
+
+    [Schema panel »](/cfg-mgmt/deploy/config-editor#schema-panel)
+  </Update>
+
+  <Update label="December 4, 2026">
+    ## Schema Suggestions in the Editor
+
+    The config editor now uses your schema to help you write configs. It suggests keys and
+    values as you type, and lists the allowed values when you click an enum or boolean.
+
+    <Framed background="https://assets.mirurobotics.com/docs/changelog/26-12-04/background.jpeg" image="https://assets.mirurobotics.com/docs/changelog/26-12-04/schema-suggestions.png" borderWidth="28px 28px 0 28px" innerRadius="8px 8px 0 0" />
+
+    Hover over a key to see its description, type, default, and limits, or keep them in view in
+    the new schema panel below the editor. Keys the schema doesn't define are underlined as
+    warnings. They only block deploying if the schema forbids extra keys.
+
+    Suggestions work for JSON and YAML configs with a JSON Schema.
+
+    [Config editor »](/cfg-mgmt/deploy/config-editor)
+
+    ## Deployments Page
+
+    The new [Deployments page](https://app.mirurobotics.com/deployments) lists the deployments
+    across all your devices in one place. Filter them by status, device, or release to find
+    what was deployed where, or which deployments failed.
+
+    <Framed background="https://assets.mirurobotics.com/docs/changelog/26-12-04/background.jpeg" image="https://assets.mirurobotics.com/docs/changelog/26-12-04/deployments.png" borderWidth="24px" innerRadius="8px" />
+
+    ## Roles on Invites
+
+    Admins can now choose a member's workspace [roles](/admin/users/access-control#roles) when
+    inviting them, instead of waiting for them to join.
+
+    [Invites »](/admin/users/invites)
+  </Update>
+
   <Update label="November 17, 2026">
     ## Hardware Manifests
 
@@ -38,6 +109,55 @@ import { Separator } from '/snippets/components/separator.jsx';
     and [Device API v0.3.0](/changelog/device-api#v0-3-0).
 
     [Invalidate calibrations »](/cfg-mgmt/invalidate-calibrations)
+
+    ## Platform API: Lassen
+
+    The new `2026-11-16.lassen` version of the Platform API adds endpoints to archive and
+    delete devices, and to read uploads, upload collections, and file rules.
+
+    It has one breaking change: a calibration now belongs to a single component and no longer
+    has a role or an aspect. Integrations on an `everglades` version keep working without
+    changes.
+
+    [Platform API changelog »](/changelog/platform-api)
+
+    <Separator />
+
+    <Dropdown title="Improvements">
+      <DropdownItem>
+        **Account menu:** Your settings, the docs, and this changelog are now in the menu
+        behind your name, in the bottom left corner.
+      </DropdownItem>
+
+      <DropdownItem>
+        **Resizable sidebar:** Drag the edge of the main sidebar to resize it.
+      </DropdownItem>
+    </Dropdown>
+  </Update>
+
+  <Update label="November 13, 2026">
+    ## Miru CLI for Windows
+
+    The Miru CLI now runs on **Windows (x64)**, so you can create releases and deploy configs
+    from a Windows machine. It's a single signed `miru.exe` and doesn't need administrator
+    rights to install.
+
+    Windows support requires [Miru CLI v0.12.5](/changelog/cli#v0-12-5) or later.
+
+    [Install the CLI »](/developers/cli/install)
+  </Update>
+
+  <Update label="November 10, 2026">
+    ## Link Calibration Reporters to Members
+
+    Devices report who ran a calibration as plain text. Admins can now link that name to a
+    workspace member, so the calibration shows the member instead.
+
+    <Framed background="https://assets.mirurobotics.com/docs/changelog/26-11-10/background.jpeg" image="https://assets.mirurobotics.com/docs/changelog/26-11-10/link-reporter.png" borderWidth="24px" innerRadius="8px" />
+
+    The link applies to every calibration reported under that name, including past ones.
+
+    [Link a reporter to a member »](/cfg-mgmt/concepts/calibrations#link-a-reporter-to-a-member)
   </Update>
 
   <Update label="November 6, 2026">
@@ -57,6 +177,27 @@ import { Separator } from '/snippets/components/separator.jsx';
     backup, so you control how long each one is kept.
 
     [Data backups »](/admin/backups/overview)
+  </Update>
+
+  <Update label="October 29, 2026">
+    ## CSV Configs
+
+    You can now manage CSV config files with Miru, such as waypoints or motion profiles. The
+    config editor colors each column and shows which row and column you're in.
+
+    <Framed background="https://assets.mirurobotics.com/docs/changelog/26-10-29/background.jpeg" image="https://assets.mirurobotics.com/docs/changelog/26-10-29/csv-configs.png" borderWidth="24px" innerRadius="8px" />
+
+    Miru checks that each CSV file is well-formed before you deploy it. To add CSV configs, use
+    an [opaque schema](/cfg-mgmt/concepts/schemas/languages/opaque) with the `csv` instance
+    format and [Miru CLI v0.12.4](/changelog/cli#v0-12-4) or later.
+
+    ## Calibration Reporters
+
+    Calibrations now show who reported them, on the calibration itself and in its history. Your
+    application sends the name when it
+    [reports the calibration](/cfg-mgmt/report-calibrations).
+
+    Naming a reporter requires [Miru Agent v0.12.3](/changelog/agent#v0-12-3) or later.
   </Update>
 
   <Update label="October 27, 2026">
