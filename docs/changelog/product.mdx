@@ -19,8 +19,8 @@ import { Separator } from '/snippets/components/separator.jsx';
     <Framed background="https://assets.mirurobotics.com/docs/changelog/26-12-18/background.jpeg" image="https://assets.mirurobotics.com/docs/changelog/26-12-18/single-sign-on.png" borderWidth="24px" innerRadius="8px" />
 
     Once your connection is active, everyone with an email on a verified domain signs in
-    through your identity provider. New people join your workspace the first time they sign in,
-    so they don't need an invite.
+    through your identity provider, and other sign-in methods stop working for them. New people
+    join your workspace the first time they sign in, so they don't need an invite.
 
     SSO is available on the Enterprise plan. The workspace owner sets it up on the
     [Authentication page](https://app.mirurobotics.com/settings/authentication).
@@ -59,7 +59,7 @@ import { Separator } from '/snippets/components/separator.jsx';
 
     Hover over a key to see its description, type, default, and limits, or keep them in view in
     the new schema panel below the editor. Keys the schema doesn't define are underlined as
-    warnings, which don't block deploying.
+    warnings. They only block deploying if the schema forbids extra keys.
 
     Suggestions work for JSON and YAML configs with a JSON Schema.
 
