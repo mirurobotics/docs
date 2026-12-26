@@ -26,32 +26,27 @@ func TestCheck_NoViolations(t *testing.T) {
 		}
 	})
 
-	t.Run("name with dollar sign", func(t *testing.T) {
-		content := `import $Framed from '/snippets/components/framed.jsx';
-
-<$Framed />`
-		violations := Check("test.mdx", strings.Split(content, "\n"))
-		if len(violations) != 0 {
-			t.Errorf("expected 0 violations, got %d: %v", len(violations), violations)
-		}
-	})
-
-	t.Run("name with non-ASCII letter", func(t *testing.T) {
-		content := `import Café from '/snippets/components/cafe.jsx';
-
-<Café />`
-		violations := Check("test.mdx", strings.Split(content, "\n"))
-		if len(violations) != 0 {
-			t.Errorf("expected 0 violations, got %d: %v", len(violations), violations)
-		}
-	})
-
 	t.Run("no imports", func(t *testing.T) {
 		violations := Check("test.mdx", []string{"# Hello"})
 		if len(violations) != 0 {
 			t.Errorf("expected 0 violations, got %d", len(violations))
 		}
 	})
+}
+
+func TestCheck_UsedNonWordName(t *testing.T) {
+	for _, name := range []string{"$Framed", "Café"} {
+		t.Run(name, func(t *testing.T) {
+			lines := []string{
+				"import " + name + " from '/snippets/components/framed.jsx';",
+				"<" + name + " />",
+			}
+			violations := Check("test.mdx", lines)
+			if len(violations) != 0 {
+				t.Errorf("expected 0 violations, got %v", violations)
+			}
+		})
+	}
 }
 
 func TestCheck_UnusedDefaultImport(t *testing.T) {
