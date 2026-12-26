@@ -5,6 +5,7 @@ import pytest
 from conftest import MakeSpec, RunScript
 
 from generate_event_pages import FieldType, main, mintlify_type
+from script import ScriptError
 
 PAGE: Final = """\
 ---
@@ -86,9 +87,8 @@ def _schemas() -> dict[str, dict[str, Any]]:
 
 
 @pytest.mark.parametrize("spec", [[], {"components": {"schemas": {}}}])
-def test_main_exits_on_unusable_spec(
+def test_main_raises_on_unusable_spec(
     spec: object, tmp_path: Path, make_spec: MakeSpec, run_script: RunScript
 ) -> None:
-    with pytest.raises(SystemExit) as exit_info:
+    with pytest.raises(ScriptError):
         run_script(main, [make_spec(spec), tmp_path / "events"])
-    assert exit_info.value.code == 1

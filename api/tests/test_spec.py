@@ -5,6 +5,7 @@ from typing import Any
 import pytest
 import yaml
 
+from script import ScriptError
 from spec import (
     Operation,
     code_presenter,
@@ -20,21 +21,19 @@ from spec import (
 
 
 @pytest.mark.parametrize("content", [b"\xff", b"a: [", b"# only a comment\n", b"- a\n"])
-def test_load_spec_exits_on_unusable_spec(content: bytes, tmp_path: Path) -> None:
+def test_load_spec_rejects_unusable_spec(content: bytes, tmp_path: Path) -> None:
     spec_path = tmp_path / "api.yaml"
     spec_path.write_bytes(content)
-    with pytest.raises(SystemExit) as exit_info:
+    with pytest.raises(ScriptError, match=str(spec_path)):
         load_spec(spec_path)
-    assert exit_info.value.code == 1
 
 
 @pytest.mark.parametrize(
     "spec", [{}, {"servers": []}, {"servers": {"url": "a"}}, {"servers": [{}]}]
 )
-def test_server_url_exits_without_url(spec: dict[str, Any], tmp_path: Path) -> None:
-    with pytest.raises(SystemExit) as exit_info:
+def test_server_url_rejects_missing_url(spec: dict[str, Any], tmp_path: Path) -> None:
+    with pytest.raises(ScriptError, match="must define"):
         server_url(spec, tmp_path)
-    assert exit_info.value.code == 1
 
 
 def test_operations_lists_only_http_methods() -> None:
@@ -65,10 +64,9 @@ def test_is_streaming(body: dict[str, Any], *, expected: bool) -> None:
     assert is_streaming(Operation("/events", "get", body)) is expected
 
 
-def test_save_spec_exits_when_write_fails(tmp_path: Path) -> None:
-    with pytest.raises(SystemExit) as exit_info:
+def test_save_spec_raises_when_write_fails(tmp_path: Path) -> None:
+    with pytest.raises(ScriptError, match="Error writing"):
         save_spec(tmp_path, {}, code_presenter)
-    assert exit_info.value.code == 1
 
 
 def test_write_spec_keeps_key_order_and_unicode(tmp_path: Path) -> None:

@@ -11,20 +11,21 @@ from pathlib import Path
 from typing import Any
 
 from output import write_line
+from script import ScriptError, run_script
 from spec import load_spec
 
 
 def main() -> None:
     if len(sys.argv) != 3:
-        write_line("Usage: python3 generate_event_pages.py <spec.yaml> <output-dir>")
-        sys.exit(1)
+        raise ScriptError(
+            "Usage: python3 generate_event_pages.py <spec.yaml> <output-dir>"
+        )
 
     spec_path = Path(sys.argv[1])
     output_dir = Path(sys.argv[2])
 
     if not spec_path.exists():
-        write_line(f"❌ OpenAPI spec not found: {spec_path}")
-        sys.exit(1)
+        raise ScriptError(f"❌ OpenAPI spec not found: {spec_path}")
 
     spec = load_spec(spec_path)
     schemas = spec.get("components", {}).get("schemas", {})
@@ -48,8 +49,7 @@ def discover_events(schemas: dict[str, dict[str, Any]]) -> list[EventPage]:
     """Discover event data schemas from the spec."""
     envelope = schemas.get("Event")
     if envelope is None:
-        write_line("❌ Event envelope schema not found in spec")
-        sys.exit(1)
+        raise ScriptError("❌ Event envelope schema not found in spec")
 
     envelope_example = envelope.get("example", {})
     pages = [
@@ -191,4 +191,4 @@ def enum_lines(enum_desc: str, enum_values: list[Any]) -> list[str]:
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(run_script(main))

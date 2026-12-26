@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from output import write_line
+from script import ScriptError, run_script
 from spec import (
     Operation,
     load_spec,
@@ -20,13 +21,11 @@ from spec import (
 
 def main() -> None:
     if len(sys.argv) < 2:
-        write_line("Usage: python3 inject_scopes.py <openapi-spec.yaml>")
-        sys.exit(1)
+        raise ScriptError("Usage: python3 inject_scopes.py <openapi-spec.yaml>")
 
     spec_path = Path(sys.argv[1])
     if not spec_path.exists():
-        write_line(f"File not found: {spec_path}")
-        sys.exit(1)
+        raise ScriptError(f"File not found: {spec_path}")
 
     inject_scopes(spec_path)
 
@@ -89,4 +88,4 @@ def scope_table(scopes: list[dict[str, Any]]) -> str:
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(run_script(main))

@@ -4,6 +4,7 @@ import pytest
 from conftest import MakeSpec, RunScript
 
 from add_powershell_samples import main
+from script import ScriptError
 from spec import read_spec
 
 READ_API: Final = (
@@ -62,8 +63,7 @@ def _sample(source: str) -> dict[str, str]:
     return {"lang": "powershell", "label": "PowerShell (Windows)", "source": source}
 
 
-def test_main_exits_without_paths(make_spec: MakeSpec, run_script: RunScript) -> None:
+def test_main_raises_without_paths(make_spec: MakeSpec, run_script: RunScript) -> None:
     spec_path = make_spec({"servers": [{"url": "http://localhost/v0.3"}]})
-    with pytest.raises(SystemExit) as exit_info:
+    with pytest.raises(ScriptError, match="No 'paths' section"):
         run_script(main, [spec_path])
-    assert exit_info.value.code == 1

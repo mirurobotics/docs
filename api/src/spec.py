@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import sys
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
@@ -9,6 +8,7 @@ from typing import Any, Final
 import yaml
 
 from output import write_line
+from script import ScriptError
 
 METHODS: Final = ("get", "post", "put", "patch", "delete", "head", "options")
 STR_TAG: Final = "tag:yaml.org,2002:str"
@@ -18,12 +18,10 @@ def load_spec(spec_path: Path) -> dict[str, Any]:
     try:
         spec = read_spec(spec_path)
     except (OSError, ValueError, yaml.YAMLError) as err:
-        write_line(f"❌ Error reading {spec_path}: {err}")
-        sys.exit(1)
+        raise ScriptError(f"❌ Error reading {spec_path}: {err}") from err
 
     if not isinstance(spec, dict):
-        write_line(f"❌ {spec_path} does not contain an OpenAPI spec")
-        sys.exit(1)
+        raise ScriptError(f"❌ {spec_path} does not contain an OpenAPI spec")
     return spec
 
 
@@ -36,11 +34,10 @@ def read_spec(spec_path: Path) -> object:
 def server_url(spec: dict[str, Any], spec_path: Path) -> str:
     servers = spec.get("servers", [])
     if not servers or not isinstance(servers, list) or "url" not in servers[0]:
-        write_line(f"❌ No 'servers' section with a 'url' found in {spec_path}")
-        write_line(
+        raise ScriptError(
+            f"❌ No 'servers' section with a 'url' found in {spec_path}\n"
             "   The spec must define servers[0].url (e.g. http://localhost/v0.2)"
         )
-        sys.exit(1)
     url: str = servers[0]["url"]
     return url
 
@@ -83,8 +80,7 @@ def save_spec(
     try:
         write_spec(spec_path, spec, presenter)
     except (OSError, yaml.YAMLError) as err:
-        write_line(f"❌ Error writing {spec_path}: {err}")
-        sys.exit(1)
+        raise ScriptError(f"❌ Error writing {spec_path}: {err}") from err
     write_line(f"\n✅ Updated file: {spec_path}")
 
 
