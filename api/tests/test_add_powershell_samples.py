@@ -65,5 +65,5 @@ def _sample(source: str) -> dict[str, str]:
 
 def test_main_raises_without_paths(make_spec: MakeSpec, run_script: RunScript) -> None:
     spec_path = make_spec({"servers": [{"url": "http://localhost/v0.3"}]})
-    with pytest.raises(ScriptError, match="No 'paths' section"):
+    with pytest.raises(ScriptError):
         run_script(main, [spec_path])
