@@ -124,7 +124,9 @@ Deployments start in the `none` error state. If no errors are encountered, the d
 
 If the agent encounters an error, the deployment transitions to the `retrying` error state. For example, the agent may be unable to write a configuration file, or may not have finished downloading the deployment's configurations.
 
-The agent keeps retrying until the deployment reaches its target status or is replaced, waiting longer after each attempt, [up to 24 hours](/developers/agent/architecture#failure-and-retry). Once the target status is reached, the deployment transitions back to the `none` error state.
+The agent keeps retrying until the deployment reaches its target status or is replaced. The [wait between attempts](/developers/agent/architecture#failure-and-retry) grows after each failure, to at most 24 hours.
+
+Once the target status is reached, the deployment transitions back to the `none` error state.
 
 Hover over the deployment's ID in the device's history to see when the device last reported its status.
 
