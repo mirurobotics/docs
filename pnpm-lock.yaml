@@ -56,8 +56,8 @@ importers:
         specifier: 19.3.1
         version: 19.3.1(react@19.3.1)
       tstools:
-        specifier: github:mirurobotics/tstools#54d7583e283158446c60a5b09a99f05a87789fbd
-        version: https://codeload.github.com/mirurobotics/tstools/tar.gz/54d7583e283158446c60a5b09a99f05a87789fbd(eslint@10.17.0(jiti@1.21.7))
+        specifier: github:mirurobotics/tstools#2ef78c42bca54e73687ff4d6a145dc0f94508dae
+        version: https://codeload.github.com/mirurobotics/tstools/tar.gz/2ef78c42bca54e73687ff4d6a145dc0f94508dae(eslint@10.17.0(jiti@1.21.7))
       typescript:
         specifier: 6.0.3
         version: 6.0.3
@@ -2334,8 +2334,8 @@ packages:
   tslib@2.9.1:
     resolution: {integrity: sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==}
 
-  tstools@https://codeload.github.com/mirurobotics/tstools/tar.gz/54d7583e283158446c60a5b09a99f05a87789fbd:
-    resolution: {tarball: https://codeload.github.com/mirurobotics/tstools/tar.gz/54d7583e283158446c60a5b09a99f05a87789fbd}
+  tstools@https://codeload.github.com/mirurobotics/tstools/tar.gz/2ef78c42bca54e73687ff4d6a145dc0f94508dae:
+    resolution: {tarball: https://codeload.github.com/mirurobotics/tstools/tar.gz/2ef78c42bca54e73687ff4d6a145dc0f94508dae}
     version: 0.0.0
     engines: {node: '>=22.12.0'}
     hasBin: true
@@ -4990,7 +4990,7 @@ snapshots:
   tslib@2.9.1:
     optional: true
 
-  tstools@https://codeload.github.com/mirurobotics/tstools/tar.gz/54d7583e283158446c60a5b09a99f05a87789fbd(eslint@10.17.0(jiti@1.21.7)):
+  tstools@https://codeload.github.com/mirurobotics/tstools/tar.gz/2ef78c42bca54e73687ff4d6a145dc0f94508dae(eslint@10.17.0(jiti@1.21.7)):
     dependencies:
       '@eslint/js': 10.0.1(eslint@10.17.0(jiti@1.21.7))
       globals: 17.15.1
