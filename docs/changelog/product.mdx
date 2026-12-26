@@ -10,6 +10,55 @@ import { LazyVideo } from '/snippets/components/lazy-video.jsx';
 import { Separator } from '/snippets/components/separator.jsx';
 
 <div className="changelog-page">
+  <Update label="November 17, 2026">
+    ## Hardware Manifests
+
+    List the components a kind of robot should have in a
+    [hardware manifest](/cfg-mgmt/concepts/hardware-manifests), such as the arm, cameras, and
+    gripper of a "Picker v2". Choose a manifest for a device to see which of its components
+    are calibrated and which still need to be.
+
+    <Framed background="https://assets.mirurobotics.com/docs/changelog/26-11-17/background.jpeg" image="https://assets.mirurobotics.com/docs/changelog/26-11-17/hardware-manifests.png" borderWidth="28px 28px 0 28px" innerRadius="8px 8px 0 0" />
+
+    Create manifests on the [Manifests page](https://app.mirurobotics.com/settings/manifests),
+    then choose one on the device's **Calibrations** tab.
+
+    ## Invalid Calibrations
+
+    Devices can now mark a component's latest calibration invalid, for example when a power
+    cycle moves an arm out of calibration. The Calibrations tab shows which components are
+    invalid and why, until the device reports a new calibration.
+
+    <Framed background="https://assets.mirurobotics.com/docs/changelog/26-11-17/background.jpeg" image="https://assets.mirurobotics.com/docs/changelog/26-11-17/invalid-calibration.png" borderWidth="24px" innerRadius="8px" />
+
+    An application on the device invalidates a calibration through the Device API, even while
+    the device is offline. The agent uploads the change once the device is online.
+
+    Invalidating calibrations requires [Miru Agent v0.13.0](/changelog/agent#v0-13-0) or later
+    and [Device API v0.3.0](/changelog/device-api#v0-3-0).
+
+    [Invalidate calibrations »](/cfg-mgmt/invalidate-calibrations)
+  </Update>
+
+  <Update label="November 6, 2026">
+    ## Data Backups
+
+    Miru can now back up your workspace to a cloud storage bucket you own. Once a day, it
+    writes a zip archive of your workspace's data, including devices, releases, deployments,
+    configs, and calibrations, to your AWS S3 or Google Cloud Storage bucket.
+
+    Files uploaded through [data uploads](/data-uploads/overview) aren't included.
+
+    <Framed background="https://assets.mirurobotics.com/docs/changelog/26-11-06/background.jpeg" image="https://assets.mirurobotics.com/docs/changelog/26-11-06/data-backups.png" borderWidth="28px 40px 0 40px" innerRadius="8px 8px 0 0" />
+
+    Backups are off by default. To turn them on, a workspace admin chooses a
+    [connected bucket](/data-uploads/concepts/buckets) on the
+    [Backups page](https://app.mirurobotics.com/settings/backups). Miru never deletes a
+    backup, so you control how long each one is kept.
+
+    [Data backups »](/admin/backups/overview)
+  </Update>
+
   <Update label="October 27, 2026">
     ## Calibrations
 
