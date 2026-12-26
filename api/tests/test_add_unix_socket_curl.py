@@ -1,7 +1,6 @@
 from pathlib import Path
 from typing import Any, Final
 
-import pytest
 from conftest import MakeSpec, RunScript
 
 from add_unix_socket_curl import main
@@ -59,6 +58,5 @@ def _curl(source: str) -> dict[str, str]:
 def test_main_skips_empty_spec(tmp_path: Path, run_script: RunScript) -> None:
     spec_path = tmp_path / "api.yaml"
     spec_path.touch()
-    with pytest.raises(SystemExit) as exit_info:
-        run_script(main, [spec_path])
-    assert exit_info.value.code == 0
+    run_script(main, [spec_path])
+    assert spec_path.read_text() == ""

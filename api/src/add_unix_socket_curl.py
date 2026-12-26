@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from output import write_line
+from script import ScriptError, exit_code
 from spec import (
     Operation,
     code_presenter,
@@ -22,21 +23,21 @@ from spec import (
 
 def main() -> None:
     if len(sys.argv) < 2:
-        write_line("Usage: python3 add_unix_socket_curl.py <device-api-spec.yaml>")
-        sys.exit(1)
+        raise ScriptError(
+            "Usage: python3 add_unix_socket_curl.py <device-api-spec.yaml>"
+        )
 
     spec_path = Path(sys.argv[1])
 
     if not spec_path.exists():
-        write_line(f"❌ File not found: {spec_path}")
-        sys.exit(1)
+        raise ScriptError(f"❌ File not found: {spec_path}")
 
     if spec_path.stat().st_size == 0:
         write_line(f"⚠️  File is empty: {spec_path}")
         write_line(
             "   Skipping curl example addition. File may need to be downloaded first."
         )
-        sys.exit(0)
+        return
 
     add_curl_examples_to_spec(spec_path)
 
@@ -105,4 +106,4 @@ def find_curl_index(code_samples: list[Any]) -> int | None:
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(exit_code(main))
