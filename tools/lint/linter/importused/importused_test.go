@@ -36,6 +36,16 @@ func TestCheck_NoViolations(t *testing.T) {
 		}
 	})
 
+	t.Run("name with non-ASCII letter", func(t *testing.T) {
+		content := `import Café from '/snippets/components/cafe.jsx';
+
+<Café />`
+		violations := Check("test.mdx", strings.Split(content, "\n"))
+		if len(violations) != 0 {
+			t.Errorf("expected 0 violations, got %d: %v", len(violations), violations)
+		}
+	})
+
 	t.Run("no imports", func(t *testing.T) {
 		violations := Check("test.mdx", []string{"# Hello"})
 		if len(violations) != 0 {

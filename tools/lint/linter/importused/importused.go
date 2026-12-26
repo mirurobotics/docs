@@ -24,7 +24,9 @@ func Check(file string, lines []string) []analysis.Violation {
 	return violations
 }
 
-func identifierRe() *regexp.Regexp { return regexp.MustCompile(`[\w$]+`) }
+func identifierRe() *regexp.Regexp {
+	return regexp.MustCompile(`[\p{L}\p{M}\p{N}\p{Pc}$]+`)
+}
 
 func checkUsed(
 	file string,
