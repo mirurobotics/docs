@@ -3,6 +3,7 @@ package importused
 import (
 	"fmt"
 	"regexp"
+	"slices"
 	"strings"
 
 	"github.com/mirurobotics/docs/tools/lint/linter/analysis"
@@ -15,24 +16,26 @@ func Check(file string, lines []string) []analysis.Violation {
 		return nil
 	}
 	body := strings.Join(analysis.BodyLines(lines), "\n")
+	identifiers := identifierRe().FindAllString(body, -1)
 	var violations []analysis.Violation
 	for _, imp := range imports {
-		violations = append(violations, checkUsed(file, imp, body)...)
+		violations = append(violations, checkUsed(file, imp, identifiers)...)
 	}
 	return violations
+}
+
+func identifierRe() *regexp.Regexp {
+	return regexp.MustCompile(`[\p{L}\p{M}\p{N}\p{Pc}$]+`)
 }
 
 func checkUsed(
 	file string,
 	imp analysis.ParsedImport,
-	body string,
+	identifiers []string,
 ) []analysis.Violation {
 	var violations []analysis.Violation
 	for _, binding := range imp.Names {
-		pattern := regexp.MustCompile(
-			fmt.Sprintf(`\b%s\b`, regexp.QuoteMeta(binding.Name)),
-		)
-		if pattern.MatchString(body) {
+		if slices.Contains(identifiers, binding.Name) {
 			continue
 		}
 		msg := fmt.Sprintf("import-used: %q is imported but never used", binding.Name)

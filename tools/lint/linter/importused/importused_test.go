@@ -34,6 +34,21 @@ func TestCheck_NoViolations(t *testing.T) {
 	})
 }
 
+func TestCheck_UsedNonWordName(t *testing.T) {
+	for _, name := range []string{"$Framed", "Café"} {
+		t.Run(name, func(t *testing.T) {
+			lines := []string{
+				"import " + name + " from '/snippets/components/framed.jsx';",
+				"<" + name + " />",
+			}
+			violations := Check("test.mdx", lines)
+			if len(violations) != 0 {
+				t.Errorf("expected 0 violations, got %v", violations)
+			}
+		})
+	}
+}
+
 func TestCheck_UnusedDefaultImport(t *testing.T) {
 	t.Run("name not in body", func(t *testing.T) {
 		content := `import Unused from '/snippets/foo.mdx';
@@ -42,6 +57,16 @@ Some text without the component.`
 		violations := Check("test.mdx", strings.Split(content, "\n"))
 		if len(violations) != 1 {
 			t.Errorf("expected 1 violation, got %d", len(violations))
+		}
+	})
+
+	t.Run("name only inside a longer identifier is unused", func(t *testing.T) {
+		content := `import Framed from '/snippets/components/framed.jsx';
+
+<FramedImage /> <$Framed />`
+		violations := Check("test.mdx", strings.Split(content, "\n"))
+		if len(violations) != 1 {
+			t.Errorf("expected 1 violation, got %d: %v", len(violations), violations)
 		}
 	})
 
