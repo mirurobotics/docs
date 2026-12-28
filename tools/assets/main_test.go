@@ -33,10 +33,10 @@ func TestRun_Usage(t *testing.T) {
 
 func TestRun_Preview(t *testing.T) {
 	repository := newRepo(t)
-	commit(t, repository, map[string]string{
+	commit(t, repository, testFiles{
 		"docs/page.mdx": "![n](https://assets.mirurobotics.com/docs/new.png)",
 	})
-	images := imagesBranch(t, repository, map[string]string{"docs/new.png": "png"})
+	images := imagesBranch(t, repository, testFiles{"docs/new.png": "png"})
 	var out bytes.Buffer
 	deps := deps{repo: repository, getenv: os.Getenv}
 	if got := run(t.Context(), deps, []string{"preview", images}, &out); got != 0 {
@@ -71,16 +71,18 @@ func TestRun_Errors(t *testing.T) {
 	}
 }
 
+type envName = string
+
 func TestRun_Publish(t *testing.T) {
 	fake := newFakeR2(t)
 	repository := newRepo(t)
 	base := commit(t, repository, nil)
-	head := commit(t, repository, map[string]string{
+	head := commit(t, repository, testFiles{
 		"docs/page.mdx": "![n](https://assets.mirurobotics.com/docs/new.png)\n" +
 			"![o](https://assets.mirurobotics.com/docs/missing.png)",
 	})
-	images := imagesBranch(t, repository, map[string]string{"docs/new.png": "png"})
-	settings := map[string]string{"R2_ENDPOINT": fake.url, "R2_BUCKET": "bucket"}
+	images := imagesBranch(t, repository, testFiles{"docs/new.png": "png"})
+	settings := map[envName]string{"R2_ENDPOINT": fake.url, "R2_BUCKET": "bucket"}
 	getenv := func(name string) string { return settings[name] }
 	deps := deps{repo: repository, getenv: getenv}
 	var out bytes.Buffer
@@ -100,7 +102,7 @@ func TestRun_PublishErrors(t *testing.T) {
 	fake := newFakeR2(t)
 	repository := newRepo(t)
 	commit(t, repository, nil)
-	settings := map[string]string{"R2_ENDPOINT": fake.url, "R2_BUCKET": "bucket"}
+	settings := map[envName]string{"R2_ENDPOINT": fake.url, "R2_BUCKET": "bucket"}
 	getenv := func(name string) string { return settings[name] }
 	deps := deps{repo: repository, getenv: getenv}
 	t.Run("unknown images ref", func(t *testing.T) {

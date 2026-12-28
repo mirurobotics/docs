@@ -81,7 +81,7 @@ func TestRewriteStaged(t *testing.T) {
 		`![b](https://assets.mirurobotics.com/docs/old.png)`
 	want := `![a](/assets/docs/new.png)` + "\n" +
 		`![b](https://assets.mirurobotics.com/docs/old.png)`
-	got := rewriteStaged(text, map[string]bool{"docs/new.png": true})
+	got := rewriteStaged(text, assetSet{"docs/new.png": true})
 	if got != want {
 		t.Errorf("rewriteStaged() = %q, want %q", got, want)
 	}
@@ -89,7 +89,7 @@ func TestRewriteStaged(t *testing.T) {
 
 func TestSetOf(t *testing.T) {
 	got := setOf([]string{"a", "b", "a"})
-	want := map[string]bool{"a": true, "b": true}
+	want := assetSet{"a": true, "b": true}
 	if !reflect.DeepEqual(got, want) {
 		t.Errorf("setOf() = %v, want %v", got, want)
 	}

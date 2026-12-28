@@ -12,7 +12,7 @@ import (
 func validateFileSystem(
 	fields entryFields,
 	contentRoot string,
-	openAPISources map[string]bool,
+	openAPISources specSet,
 ) []analysis.Violation {
 	var violations []analysis.Violation
 	if strings.HasPrefix(fields.source, "/") {
@@ -28,7 +28,7 @@ func validateFileSystem(
 func validateSource(
 	fields entryFields,
 	contentRoot string,
-	openAPISources map[string]bool,
+	openAPISources specSet,
 ) []analysis.Violation {
 	src := resolvePath(fields.source, contentRoot)
 	var msg string
@@ -75,7 +75,7 @@ func isPageFile(name string) bool {
 func validateDestination(
 	fields entryFields,
 	contentRoot string,
-	openAPISources map[string]bool,
+	openAPISources specSet,
 ) []analysis.Violation {
 	dst := resolvePath(fields.destination, contentRoot)
 	var msg string
@@ -160,7 +160,7 @@ func (r resolvedPath) hasTraversal() bool { return containsTraversalSegment(r.pr
 
 func (r resolvedPath) hasPage() bool { return pageExists(r.fsPath) }
 
-func (r resolvedPath) hasGeneratedPages(openAPISources map[string]bool) bool {
+func (r resolvedPath) hasGeneratedPages(openAPISources specSet) bool {
 	yamlRel := strings.Join(r.prefix, "/") + ".yaml"
 	return openAPISources[yamlRel] && fileExists(r.fsPath+".yaml")
 }

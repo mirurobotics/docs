@@ -60,8 +60,8 @@ func newFakeR2(t *testing.T) *fakeR2 {
 	t.Setenv("AWS_ACCESS_KEY_ID", "test")
 	t.Setenv("AWS_SECRET_ACCESS_KEY", "test")
 	fake := &fakeR2{
-		objects: map[string]string{"docs/old.png": "abc123"},
-		puts:    map[string]string{},
+		objects: map[assetKey]string{"docs/old.png": "abc123"},
+		puts:    map[assetKey]string{},
 	}
 	server := httptest.NewServer(fake)
 	t.Cleanup(server.Close)
@@ -77,8 +77,8 @@ func newFakeR2(t *testing.T) *fakeR2 {
 type fakeR2 struct {
 	url     string
 	store   r2
-	objects map[string]string
-	puts    map[string]string
+	objects map[assetKey]string
+	puts    map[assetKey]string
 }
 
 func (f *fakeR2) ServeHTTP(w http.ResponseWriter, req *http.Request) {

@@ -74,8 +74,10 @@ func mdLinkRe() *regexp.Regexp { return regexp.MustCompile(`\[([^\]]*)\]\([^)]*\
 
 func mdxCommentRe() *regexp.Regexp { return regexp.MustCompile(`(?s)\{/\*.*?\*/\}`) }
 
-func allowlist() map[string]struct{} {
-	return map[string]struct{}{
+type token = string
+
+func allowlist() map[token]struct{} {
+	return map[token]struct{}{
 		"API":     {},
 		"APIs":    {},
 		"CLI":     {},
@@ -140,7 +142,7 @@ type checker struct {
 	title, heading, version *regexp.Regexp
 	inlineCode, htmlTag     *regexp.Regexp
 	mdLink, mdxComment      *regexp.Regexp
-	allow                   map[string]struct{}
+	allow                   map[token]struct{}
 }
 
 func (c *checker) checkTitle(file string, lines []string) []analysis.Violation {

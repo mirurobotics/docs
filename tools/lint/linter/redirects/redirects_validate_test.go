@@ -29,7 +29,7 @@ func TestValidate_RequiredFields(t *testing.T) {
 		{
 			name:     "missing_source",
 			docsJSON: `{"redirects": [{"destination": "/y"}]}`,
-			files:    map[string]string{"y.mdx": "y"},
+			files:    testFiles{"y.mdx": "y"},
 			wants: []wantViolation{
 				{substr: `redirects[0] source "": must be a non-empty string`},
 			},
@@ -44,7 +44,7 @@ func TestValidate_RequiredFields(t *testing.T) {
 		{
 			name:     "source_non_string_scalar",
 			docsJSON: `{"redirects": [{"source": 5, "destination": "/y"}]}`,
-			files:    map[string]string{"y.mdx": "y"},
+			files:    testFiles{"y.mdx": "y"},
 			wants: []wantViolation{
 				{substr: `redirects[0] source "": must be a non-empty string`},
 			},
@@ -52,7 +52,7 @@ func TestValidate_RequiredFields(t *testing.T) {
 		{
 			name:     "source_empty_string",
 			docsJSON: `{"redirects": [{"source": "", "destination": "/y"}]}`,
-			files:    map[string]string{"y.mdx": "y"},
+			files:    testFiles{"y.mdx": "y"},
 			wants: []wantViolation{
 				{substr: `redirects[0] source "": must be a non-empty string`},
 			},
@@ -65,7 +65,7 @@ func TestValidate_PathFormat(t *testing.T) {
 		{
 			name:     "source_no_leading_slash",
 			docsJSON: `{"redirects": [{"source": "x", "destination": "/y"}]}`,
-			files:    map[string]string{"y.mdx": "y"},
+			files:    testFiles{"y.mdx": "y"},
 			wants:    []wantViolation{{substr: `must start with '/'`}},
 		},
 		{

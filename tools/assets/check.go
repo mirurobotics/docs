@@ -31,7 +31,7 @@ func check(
 	return results, nil
 }
 
-func stagedResults(staged []string, used map[string]bool) []result {
+func stagedResults(staged []string, used assetSet) []result {
 	var results []result
 	for _, key := range staged {
 		if outcome := stagedStatus(key, used[key]); outcome != upToDate {

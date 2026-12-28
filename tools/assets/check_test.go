@@ -8,13 +8,13 @@ import (
 func TestCheck(t *testing.T) {
 	repository := newRepo(t)
 	base := commit(t, repository, nil)
-	commit(t, repository, map[string]string{
+	commit(t, repository, testFiles{
 		"docs/page.mdx": "https://assets.mirurobotics.com/docs/new.png\n" +
 			"https://assets.mirurobotics.com/docs/live.png\n" +
 			"https://assets.mirurobotics.com/docs/taken.png\n" +
 			"https://assets.mirurobotics.com/docs/missing.png",
 	})
-	images := imagesBranch(t, repository, map[string]string{
+	images := imagesBranch(t, repository, testFiles{
 		"docs/new.png":   "new",
 		"docs/taken.png": "taken",
 		"docs/notes.txt": "txt",
@@ -39,7 +39,7 @@ func TestCheck(t *testing.T) {
 func TestCheck_Errors(t *testing.T) {
 	repository := newRepo(t)
 	base := commit(t, repository, nil)
-	commit(t, repository, map[string]string{
+	commit(t, repository, testFiles{
 		"docs/page.mdx": "https://assets.mirurobotics.com/docs/broken.png",
 	})
 	tests := []struct {

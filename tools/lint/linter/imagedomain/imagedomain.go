@@ -47,8 +47,10 @@ func attrRe() *regexp.Regexp {
 		`\b(src|image|background|poster)\s*=\s*\{?\s*["']([^"']*)["']`)
 }
 
-func imageExts() map[string]struct{} {
-	return map[string]struct{}{
+type fileExt = string
+
+func imageExts() map[fileExt]struct{} {
+	return map[fileExt]struct{}{
 		".png":  {},
 		".jpg":  {},
 		".jpeg": {},
@@ -70,7 +72,7 @@ type candidate struct {
 
 type checker struct {
 	mdImage, attr *regexp.Regexp
-	exts          map[string]struct{}
+	exts          map[fileExt]struct{}
 }
 
 func (c *checker) checkLine(file string, i int, line string) []analysis.Violation {

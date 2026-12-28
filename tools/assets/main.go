@@ -40,13 +40,15 @@ func run(ctx context.Context, deps deps, args []string, out io.Writer) int {
 	return report(results, out)
 }
 
+type cmdName = string
+
 type command struct {
 	minArgs, maxArgs int
 	run              func(context.Context, deps, []string) ([]result, error)
 }
 
-func commands() map[string]command {
-	return map[string]command{
+func commands() map[cmdName]command {
+	return map[cmdName]command{
 		"check":   {minArgs: 1, maxArgs: 2, run: runCheck},
 		"preview": {minArgs: 1, maxArgs: 1, run: runPreview},
 		"publish": {minArgs: 2, maxArgs: 3, run: runPublish},

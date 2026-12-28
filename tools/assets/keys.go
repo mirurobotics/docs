@@ -13,6 +13,12 @@ const (
 	previewPrefix = "/assets/"
 )
 
+type (
+	assetKey = string
+	assetSet = map[assetKey]bool
+	fileExt  = string
+)
+
 func assetKeys(text string) []string {
 	var keys []string
 	for _, match := range assetURLPattern().FindAllStringSubmatch(text, -1) {
@@ -33,8 +39,8 @@ func supportedExtensions() string {
 	return strings.Join(slices.Sorted(maps.Keys(mimeTypes())), ", ")
 }
 
-func mimeTypes() map[string]string {
-	return map[string]string{
+func mimeTypes() map[fileExt]string {
+	return map[fileExt]string{
 		".png":  "image/png",
 		".jpg":  "image/jpeg",
 		".jpeg": "image/jpeg",
@@ -45,7 +51,7 @@ func mimeTypes() map[string]string {
 	}
 }
 
-func rewriteStaged(text string, staged map[string]bool) string {
+func rewriteStaged(text string, staged assetSet) string {
 	return assetURLPattern().ReplaceAllStringFunc(text, func(url string) string {
 		key := strings.TrimPrefix(url, assetsURL)
 		if !staged[key] {
@@ -61,8 +67,8 @@ func assetURLPattern() *regexp.Regexp {
 	)
 }
 
-func setOf(items []string) map[string]bool {
-	set := make(map[string]bool, len(items))
+func setOf(items []string) assetSet {
+	set := make(assetSet, len(items))
 	for _, item := range items {
 		set[item] = true
 	}
