@@ -10,6 +10,13 @@ import (
 	"github.com/mirurobotics/docs/tools/lint/linter/analysis"
 )
 
+type (
+	fieldName  = string
+	jsonObject = map[fieldName]any
+	specPath   = string
+	specSet    = map[specPath]bool
+)
+
 // Check validates the redirects in contentRoot/docs.json; a missing file is skipped.
 func Check(contentRoot string) []analysis.Violation {
 	docsJSONPath := filepath.Join(contentRoot, "docs.json")
@@ -29,7 +36,7 @@ func Check(contentRoot string) []analysis.Violation {
 }
 
 func validate(docsJSONBytes []byte, contentRoot string) []analysis.Violation {
-	var parsed map[string]any
+	var parsed jsonObject
 	err := json.Unmarshal(docsJSONBytes, &parsed) //nolint:stdjson // core is private
 	if err != nil {
 		return []analysis.Violation{{
@@ -67,16 +74,16 @@ func validate(docsJSONBytes []byte, contentRoot string) []analysis.Violation {
 	return violations
 }
 
-func collectOpenAPISources(parsed map[string]any) map[string]bool {
-	result := map[string]bool{}
+func collectOpenAPISources(parsed jsonObject) specSet {
+	result := specSet{}
 	walkOpenAPISources(parsed, result)
 	return result
 }
 
-func walkOpenAPISources(node any, result map[string]bool) {
+func walkOpenAPISources(node any, result specSet) {
 	switch node := node.(type) {
-	case map[string]any:
-		openapi, _ := node["openapi"].(map[string]any)
+	case jsonObject:
+		openapi, _ := node["openapi"].(jsonObject)
 		if src, ok := openapi["source"].(string); ok {
 			result[src] = true
 		}
@@ -104,9 +111,9 @@ func validateEntry(
 	raw any,
 	line int,
 	contentRoot string,
-	openAPISources map[string]bool,
+	openAPISources specSet,
 ) []analysis.Violation {
-	entry, ok := raw.(map[string]any)
+	entry, ok := raw.(jsonObject)
 	if !ok {
 		return entryViolation(i, line, "entry", "", "not an object")
 	}
@@ -132,7 +139,7 @@ func validateEntry(
 	return append(violations, fsViolations...)
 }
 
-func stringField(entry map[string]any, key string) (string, bool) {
+func stringField(entry jsonObject, key string) (string, bool) {
 	raw, present := entry[key]
 	if !present || raw == nil {
 		return "", false

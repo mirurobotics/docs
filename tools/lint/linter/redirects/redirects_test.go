@@ -20,7 +20,7 @@ func TestCheck_NoViolations(t *testing.T) {
 	})
 
 	t.Run("success_no_violations", func(t *testing.T) {
-		root := setupContentRoot(t, map[string]string{"docs.json": `{"redirects": []}`})
+		root := setupContentRoot(t, testFiles{"docs.json": `{"redirects": []}`})
 		violations := Check(root)
 		if violations != nil {
 			t.Errorf("expected nil, got %v", violations)
@@ -76,7 +76,7 @@ func TestCheck_DelegatesToValidate(t *testing.T) {
     {"source": "/api/foo", "destination": "/missing"}
   ]
 }`
-	root := setupContentRoot(t, map[string]string{"docs.json": docsJSON})
+	root := setupContentRoot(t, testFiles{"docs.json": docsJSON})
 	violations := Check(root)
 	if len(violations) != 1 {
 		t.Fatalf("expected 1 violation, got %d: %v", len(violations), violations)
@@ -104,45 +104,43 @@ func TestValidate_LineNumbers(t *testing.T) {
 
 func TestCollectOpenAPISources_Found(t *testing.T) {
 	t.Run("nav_nested_maps", func(t *testing.T) {
-		input := map[string]any{
-			"nav": map[string]any{"openapi": map[string]any{"source": "api/a.yaml"}},
+		input := jsonObject{
+			"nav": jsonObject{"openapi": jsonObject{"source": "api/a.yaml"}},
 		}
 		got := collectOpenAPISources(input)
-		want := map[string]bool{"api/a.yaml": true}
+		want := specSet{"api/a.yaml": true}
 		if !reflect.DeepEqual(got, want) {
 			t.Errorf("got %v, want %v", got, want)
 		}
 	})
 
 	t.Run("nav_array_of_maps", func(t *testing.T) {
-		input := map[string]any{
+		input := jsonObject{
 			"nav": []any{
-				map[string]any{"openapi": map[string]any{"source": "api/b.yaml"}},
-				map[string]any{"openapi": map[string]any{"source": "api/c.yaml"}},
+				jsonObject{"openapi": jsonObject{"source": "api/b.yaml"}},
+				jsonObject{"openapi": jsonObject{"source": "api/c.yaml"}},
 			},
 		}
 		got := collectOpenAPISources(input)
-		want := map[string]bool{"api/b.yaml": true, "api/c.yaml": true}
+		want := specSet{"api/b.yaml": true, "api/c.yaml": true}
 		if !reflect.DeepEqual(got, want) {
 			t.Errorf("got %v, want %v", got, want)
 		}
 	})
 
 	t.Run("multiple_levels_combined", func(t *testing.T) {
-		input := map[string]any{
+		input := jsonObject{
 			"nav": []any{
-				map[string]any{
+				jsonObject{
 					"groups": []any{
-						map[string]any{
-							"openapi": map[string]any{"source": "api/d.yaml"},
-						},
+						jsonObject{"openapi": jsonObject{"source": "api/d.yaml"}},
 					},
 				},
 			},
-			"openapi": map[string]any{"source": "api/e.yaml"},
+			"openapi": jsonObject{"source": "api/e.yaml"},
 		}
 		got := collectOpenAPISources(input)
-		want := map[string]bool{"api/d.yaml": true, "api/e.yaml": true}
+		want := specSet{"api/d.yaml": true, "api/e.yaml": true}
 		if !reflect.DeepEqual(got, want) {
 			t.Errorf("got %v, want %v", got, want)
 		}
@@ -151,7 +149,7 @@ func TestCollectOpenAPISources_Found(t *testing.T) {
 
 func TestCollectOpenAPISources_Empty(t *testing.T) {
 	t.Run("openapi_non_map_defensive", func(t *testing.T) {
-		input := map[string]any{"openapi": "scalar-not-a-map"}
+		input := jsonObject{"openapi": "scalar-not-a-map"}
 		got := collectOpenAPISources(input)
 		if len(got) != 0 {
 			t.Errorf("expected empty, got %v", got)
@@ -159,7 +157,7 @@ func TestCollectOpenAPISources_Empty(t *testing.T) {
 	})
 
 	t.Run("openapi_source_non_string_defensive", func(t *testing.T) {
-		input := map[string]any{"openapi": map[string]any{"source": 42}}
+		input := jsonObject{"openapi": jsonObject{"source": 42}}
 		got := collectOpenAPISources(input)
 		if len(got) != 0 {
 			t.Errorf("expected empty, got %v", got)
@@ -167,7 +165,7 @@ func TestCollectOpenAPISources_Empty(t *testing.T) {
 	})
 
 	t.Run("no_nav_at_all", func(t *testing.T) {
-		input := map[string]any{"name": "x"}
+		input := jsonObject{"name": "x"}
 		got := collectOpenAPISources(input)
 		if len(got) != 0 {
 			t.Errorf("expected empty, got %v", got)
@@ -175,7 +173,7 @@ func TestCollectOpenAPISources_Empty(t *testing.T) {
 	})
 
 	t.Run("nav_is_scalar", func(t *testing.T) {
-		input := map[string]any{"nav": "scalar"}
+		input := jsonObject{"nav": "scalar"}
 		got := collectOpenAPISources(input)
 		if len(got) != 0 {
 			t.Errorf("expected empty, got %v", got)
@@ -191,6 +189,11 @@ func TestFormatMessage(t *testing.T) {
 	}
 }
 
+type (
+	filePath  = string
+	testFiles = map[filePath]string
+)
+
 type wantViolation struct {
 	line   int
 	substr string
@@ -199,7 +202,7 @@ type wantViolation struct {
 type validateCase struct {
 	name     string
 	docsJSON string
-	files    map[string]string
+	files    testFiles
 	wants    []wantViolation
 }
 
@@ -207,7 +210,7 @@ func runValidateCases(t *testing.T, cases []validateCase) {
 	for _, tc := range cases {
 		tc := tc
 		t.Run(tc.name, func(t *testing.T) {
-			files := map[string]string{}
+			files := testFiles{}
 			for rel, contents := range tc.files {
 				files[rel] = contents
 			}
@@ -236,7 +239,7 @@ func runValidateCases(t *testing.T, cases []validateCase) {
 	}
 }
 
-func setupContentRoot(t *testing.T, files map[string]string) string {
+func setupContentRoot(t *testing.T, files testFiles) string {
 	t.Helper()
 	root := t.TempDir()
 	for rel, contents := range files {

@@ -9,6 +9,11 @@ import (
 	"testing"
 )
 
+type (
+	filePath  = string
+	testFiles = map[filePath]string
+)
+
 func newRepo(t *testing.T) repo {
 	t.Helper()
 	repository := repo{dir: t.TempDir()}
@@ -16,7 +21,7 @@ func newRepo(t *testing.T) repo {
 	return repository
 }
 
-func imagesBranch(t *testing.T, repository repo, files map[string]string) string {
+func imagesBranch(t *testing.T, repository repo, files testFiles) string {
 	t.Helper()
 	head := gitRun(t, repository, "rev-parse", "--abbrev-ref", "HEAD")
 	gitRun(t, repository, "checkout", "--quiet", "--orphan", "images")
@@ -27,7 +32,7 @@ func imagesBranch(t *testing.T, repository repo, files map[string]string) string
 	return "images"
 }
 
-func commit(t *testing.T, repository repo, files map[string]string) string {
+func commit(t *testing.T, repository repo, files testFiles) string {
 	t.Helper()
 	writeFiles(t, repository.dir, files)
 	gitRun(t, repository, "add", "--all", "--force")
@@ -35,7 +40,7 @@ func commit(t *testing.T, repository repo, files map[string]string) string {
 	return gitRun(t, repository, "rev-parse", "HEAD")
 }
 
-func writeFiles(t *testing.T, dir string, files map[string]string) {
+func writeFiles(t *testing.T, dir string, files testFiles) {
 	t.Helper()
 	for name, content := range files {
 		path := filepath.Join(dir, filepath.FromSlash(name))
@@ -63,7 +68,7 @@ func gitRun(t *testing.T, repository repo, args ...string) string {
 	return strings.TrimSpace(string(out))
 }
 
-type fakeSite map[string]bool
+type fakeSite assetSet
 
 func (f fakeSite) has(_ context.Context, key string) (bool, error) {
 	if key == "docs/broken.png" {

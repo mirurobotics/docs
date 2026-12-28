@@ -66,21 +66,21 @@ func TestDirHasPages(t *testing.T) {
 	})
 
 	t.Run("md_extension", func(t *testing.T) {
-		root := setupContentRoot(t, map[string]string{"a.md": "x"})
+		root := setupContentRoot(t, testFiles{"a.md": "x"})
 		if !dirHasPages(root) {
 			t.Error("expected true for dir with .md")
 		}
 	})
 
 	t.Run("non_page_files_only", func(t *testing.T) {
-		root := setupContentRoot(t, map[string]string{"a.txt": "x"})
+		root := setupContentRoot(t, testFiles{"a.txt": "x"})
 		if dirHasPages(root) {
 			t.Error("expected false for dir with .txt only")
 		}
 	})
 
 	t.Run("subdir_no_pages", func(t *testing.T) {
-		root := setupContentRoot(t, map[string]string{"0empty/": "", "z.mdx": "x"})
+		root := setupContentRoot(t, testFiles{"0empty/": "", "z.mdx": "x"})
 		if !dirHasPages(root) {
 			t.Error("expected true for dir with .mdx sibling and empty subdir")
 		}

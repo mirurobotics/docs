@@ -10,8 +10,8 @@ import (
 )
 
 type fakeStore struct {
-	etags map[string]string
-	puts  map[string]string
+	etags map[assetPath]string
+	puts  map[assetPath]string
 }
 
 func (f *fakeStore) find(_ context.Context, key string) (object, error) {
@@ -38,8 +38,8 @@ func TestPublish(t *testing.T) {
 	page := pageWith(
 		"new.png", "same.png", "changed.png", "live.png", "missing.png", "notes.txt",
 	)
-	head := commit(t, repository, map[string]string{"docs/page.mdx": page})
-	staged := map[string]string{
+	head := commit(t, repository, testFiles{"docs/page.mdx": page})
+	staged := testFiles{
 		"docs/new.png":     "new",
 		"docs/same.png":    "same",
 		"docs/changed.png": "changed",
@@ -47,12 +47,12 @@ func TestPublish(t *testing.T) {
 	}
 	images := imagesBranch(t, repository, staged)
 	store := &fakeStore{
-		etags: map[string]string{
+		etags: map[assetPath]string{
 			"docs/same.png":    md5Hex("same"),
 			"docs/changed.png": md5Hex("before"),
 			"docs/live.png":    md5Hex("live"),
 		},
-		puts: map[string]string{},
+		puts: map[assetPath]string{},
 	}
 	pub := publisher{repo: repository, store: store, images: images}
 	got, err := publish(t.Context(), pub, base, head)
@@ -70,7 +70,7 @@ func TestPublish(t *testing.T) {
 	if !reflect.DeepEqual(got, want) {
 		t.Errorf("publish() = %v, want %v", got, want)
 	}
-	wantPuts := map[string]string{"docs/new.png": "image/png:new"}
+	wantPuts := map[assetPath]string{"docs/new.png": "image/png:new"}
 	if !reflect.DeepEqual(store.puts, wantPuts) {
 		t.Errorf("uploads = %v, want %v", store.puts, wantPuts)
 	}
@@ -94,12 +94,12 @@ func TestPublish_Errors(t *testing.T) {
 	}
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
-			files := map[string]string{"docs/page.mdx": pageWith(tc.image[5:])}
+			files := testFiles{"docs/page.mdx": pageWith(tc.image[5:])}
 			if tc.inImage {
 				files[tc.image] = "png"
 			}
 			head := commit(t, repository, files)
-			store := &fakeStore{puts: map[string]string{}}
+			store := &fakeStore{puts: map[assetPath]string{}}
 			pub := publisher{repo: repository, store: store, images: head}
 			if _, err := publish(t.Context(), pub, base, head); err == nil {
 				t.Error("publish(): want error")

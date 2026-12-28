@@ -7,16 +7,16 @@ import (
 
 func TestRepoAddedKeys(t *testing.T) {
 	repository := newRepo(t)
-	base := commit(t, repository, map[string]string{
+	base := commit(t, repository, testFiles{
 		"docs/old.mdx":  "![o](https://assets.mirurobotics.com/docs/old.png)\n",
 		"docs/gone.mdx": "![g](https://assets.mirurobotics.com/docs/gone.png)",
 	})
-	writeFiles(t, repository.dir, map[string]string{
+	writeFiles(t, repository.dir, testFiles{
 		"docs/old.mdx": "![o](https://assets.mirurobotics.com/docs/old.png)\n" +
 			"![e](https://assets.mirurobotics.com/docs/edit.png)\n",
 	})
 	gitRun(t, repository, "rm", "--quiet", "docs/gone.mdx")
-	head := commit(t, repository, map[string]string{
+	head := commit(t, repository, testFiles{
 		"docs/new.mdx":  "![n](https://assets.mirurobotics.com/docs/new.png)",
 		"other/x.mdx":   "![x](https://assets.mirurobotics.com/docs/other.png)",
 		"docs/plain.md": "no images",
@@ -41,8 +41,8 @@ func TestRepoAddedKeys_UnknownHead(t *testing.T) {
 
 func TestRepoImages(t *testing.T) {
 	repository := newRepo(t)
-	commit(t, repository, map[string]string{"docs/page.mdx": "page"})
-	images := imagesBranch(t, repository, map[string]string{
+	commit(t, repository, testFiles{"docs/page.mdx": "page"})
+	images := imagesBranch(t, repository, testFiles{
 		"docs/v04/a.png": "a",
 		"docs/v04/b.png": "b",
 		"README.md":      "outside docs",
@@ -69,7 +69,7 @@ func TestRepoImages(t *testing.T) {
 
 func TestRepoRead(t *testing.T) {
 	repository := newRepo(t)
-	head := commit(t, repository, map[string]string{"docs/a.txt": "content"})
+	head := commit(t, repository, testFiles{"docs/a.txt": "content"})
 	got, err := repository.read(head, "docs/a.txt")
 	if err != nil || string(got) != "content" {
 		t.Errorf("read() = %q, %v, want %q, nil", got, err, "content")

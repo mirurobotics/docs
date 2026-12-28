@@ -35,7 +35,7 @@ func copyStaged(repository repo, images, key string) error {
 	return nil
 }
 
-func rewritePages(root string, staged map[string]bool) error {
+func rewritePages(root string, staged assetSet) error {
 	visit := func(path string, entry fs.DirEntry, err error) error {
 		if err != nil || entry.IsDir() {
 			return err
@@ -45,7 +45,7 @@ func rewritePages(root string, staged map[string]bool) error {
 	return filepath.WalkDir(root, visit)
 }
 
-func rewritePage(path string, staged map[string]bool) error {
+func rewritePage(path string, staged assetSet) error {
 	content, err := os.ReadFile(path)
 	if err != nil {
 		return fmt.Errorf("rewrite %s: %w", path, err)
