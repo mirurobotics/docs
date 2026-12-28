@@ -14,9 +14,9 @@ const (
 )
 
 type (
-	assetPath = string
-	assetSet  = map[assetPath]bool
-	fileExt   = string
+	assetKey = string
+	assetSet = map[assetKey]bool
+	fileExt  = string
 )
 
 func assetKeys(text string) []string {

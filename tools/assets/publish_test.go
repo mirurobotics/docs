@@ -10,8 +10,8 @@ import (
 )
 
 type fakeStore struct {
-	etags map[assetPath]string
-	puts  map[assetPath]string
+	etags map[assetKey]string
+	puts  map[assetKey]string
 }
 
 func (f *fakeStore) find(_ context.Context, key string) (object, error) {
@@ -47,12 +47,12 @@ func TestPublish(t *testing.T) {
 	}
 	images := imagesBranch(t, repository, staged)
 	store := &fakeStore{
-		etags: map[assetPath]string{
+		etags: map[assetKey]string{
 			"docs/same.png":    md5Hex("same"),
 			"docs/changed.png": md5Hex("before"),
 			"docs/live.png":    md5Hex("live"),
 		},
-		puts: map[assetPath]string{},
+		puts: map[assetKey]string{},
 	}
 	pub := publisher{repo: repository, store: store, images: images}
 	got, err := publish(t.Context(), pub, base, head)
@@ -70,7 +70,7 @@ func TestPublish(t *testing.T) {
 	if !reflect.DeepEqual(got, want) {
 		t.Errorf("publish() = %v, want %v", got, want)
 	}
-	wantPuts := map[assetPath]string{"docs/new.png": "image/png:new"}
+	wantPuts := map[assetKey]string{"docs/new.png": "image/png:new"}
 	if !reflect.DeepEqual(store.puts, wantPuts) {
 		t.Errorf("uploads = %v, want %v", store.puts, wantPuts)
 	}
@@ -99,7 +99,7 @@ func TestPublish_Errors(t *testing.T) {
 				files[tc.image] = "png"
 			}
 			head := commit(t, repository, files)
-			store := &fakeStore{puts: map[assetPath]string{}}
+			store := &fakeStore{puts: map[assetKey]string{}}
 			pub := publisher{repo: repository, store: store, images: head}
 			if _, err := publish(t.Context(), pub, base, head); err == nil {
 				t.Error("publish(): want error")
