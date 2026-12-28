@@ -190,8 +190,8 @@ func TestFormatMessage(t *testing.T) {
 }
 
 type (
-	filePath  = string
-	testFiles = map[filePath]string
+	relPath   = string
+	testFiles = map[relPath]string
 )
 
 type wantViolation struct {
